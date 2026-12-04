@@ -192,6 +192,7 @@ class AppointmentHistory extends Table with _Id {
 @DataClassName('DiscomfortLog')
 class DiscomfortLogs extends Table with _Id {
   DateTimeColumn get at => dateTime()();
+  // ignore: recursive_getters
   IntColumn get intensity => integer().check(intensity.isBetweenValues(0, 10))();
   TextColumn get regions => text().withDefault(const Constant(''))(); // CSV
   TextColumn get symptoms => text().withDefault(const Constant(''))(); // CSV

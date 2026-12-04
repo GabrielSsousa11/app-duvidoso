@@ -12,6 +12,7 @@ import 'package:uuid/uuid.dart';
 /// Formato: nonce(12) | ciphertext | mac(16).
 class SecureFileStore {
   SecureFileStore({required this.rootDir, required Future<List<int>> Function() keyProvider})
+      // ignore: prefer_initializing_formals
       : _keyProvider = keyProvider;
 
   final Directory rootDir;

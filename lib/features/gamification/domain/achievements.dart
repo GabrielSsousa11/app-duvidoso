@@ -1,4 +1,4 @@
-import 'package:meta/meta.dart';
+import 'package:flutter/foundation.dart' show immutable;
 
 /// Raridade representa dedicação — nunca condição clínica ou superioridade.
 enum Rarity {

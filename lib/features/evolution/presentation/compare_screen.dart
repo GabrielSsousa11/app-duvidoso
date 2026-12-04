@@ -96,8 +96,8 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
 
   Widget _picker(String label, List<ProgressPhoto> all, ProgressPhoto value, ValueChanged<ProgressPhoto> onChanged) =>
       DropdownButtonFormField<ProgressPhoto>(
-        initialValue: value,
         isExpanded: true,
+        initialValue: value,
         decoration: InputDecoration(labelText: label),
         items: [for (final p in all) DropdownMenuItem(value: p, child: Text(DateFormat('dd/MM/yyyy HH:mm').format(p.takenAt.toLocal())))],
         onChanged: (p) => onChanged(p!),

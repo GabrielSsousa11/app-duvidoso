@@ -80,7 +80,11 @@ class ProgressRing extends StatelessWidget {
           curve: Curves.easeOutCubic,
           builder: (context, v, _) => CustomPaint(
             painter: _RingPainter(v, c, c.withValues(alpha: 0.14), stroke),
-            child: Center(child: center),
+            child: Padding(
+              padding: EdgeInsets.all(stroke + 6),
+              // Com fonte ampliada o conteúdo encolhe em vez de estourar o anel.
+              child: Center(child: center == null ? null : FittedBox(fit: BoxFit.scaleDown, child: center)),
+            ),
           ),
         ),
       ),

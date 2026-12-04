@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:material_ui/material_ui.dart' show ThemeMode;
@@ -7,6 +9,7 @@ import '../core/database/app_database.dart';
 import '../core/providers.dart';
 import '../core/settings/settings_repository.dart';
 import '../core/theme/app_theme.dart';
+import '../core/utils/time_utils.dart';
 import '../features/calendar/data/appointment_repository.dart';
 import '../features/discomfort/data/discomfort_repository.dart';
 import '../features/evolution/data/photo_repository.dart';
@@ -128,8 +131,29 @@ final nextAppointmentProvider =
 
 final routineItemsProvider = StreamProvider<List<RoutineItem>>((ref) => ref.watch(routineRepositoryProvider).watchItems());
 
+/// Emite a chave do dia local e novamente a cada meia-noite, para que o painel
+/// vire o dia mesmo com o app aberto.
+final _dayRolloverProvider = StreamProvider<String>((ref) {
+  final controller = StreamController<String>();
+  Timer? timer;
+  void schedule() {
+    final now = ref.read(clockProvider)();
+    if (!controller.isClosed) controller.add(dayKey(now));
+    final next = DateTime(now.year, now.month, now.day + 1);
+    timer = Timer(next.difference(now) + const Duration(seconds: 1), schedule);
+  }
+
+  schedule();
+  ref.onDispose(() {
+    timer?.cancel();
+    controller.close();
+  });
+  return controller.stream;
+});
+
 /// "Pulso" para recalcular o painel quando algo relevante muda.
 final _todayTriggerProvider = StreamProvider<int>((ref) {
+  ref.watch(_dayRolloverProvider);
   final db = ref.watch(databaseProvider);
   return db
       .tableUpdates(TableUpdateQuery.onAllTables([

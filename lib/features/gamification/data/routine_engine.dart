@@ -129,7 +129,11 @@ class RoutineEngine {
       {int? durationSeconds, String method = 'manual'}) async {
     var out = const EngineOutcome();
     await routine.setCompletion(item.taskKey, day, status: 'done');
-    if (item.kind.hygiene) {
+    // Um registro de higiene por item/dia: toques repetidos ou desfazer + refazer não duplicam.
+    final window = localDayInterval(day);
+    final alreadyLogged = item.kind.hygiene &&
+        (await routine.hygieneLogs(window.start, window.end)).any((l) => l.routineItemId == item.id);
+    if (item.kind.hygiene && !alreadyLogged) {
       await routine.logHygiene(
         type: item.kind,
         at: dayKey(day) == dayKey(now()) ? now() : localDayInterval(day).start.add(Duration(minutes: item.minutesOfDay ?? 720)),
@@ -292,10 +296,10 @@ class RoutineEngine {
   }
 
   /// Executado ao abrir o app: reavalia ontem e hoje (sessões noturnas).
-  Future<void> catchUp() async {
+  Future<EngineOutcome> catchUp() async {
     final n = now();
-    await checkDay(DateTime(n.year, n.month, n.day - 1));
-    await checkDay(n);
+    final y = await checkDay(DateTime(n.year, n.month, n.day - 1));
+    return y.merge(await checkDay(n));
   }
 }
 

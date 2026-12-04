@@ -97,9 +97,14 @@ class _BrushingTimerScreenState extends ConsumerState<BrushingTimerScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Cronômetro de escovação')),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(children: [
+        child: LayoutBuilder(
+          // Rola em telas pequenas/fonte ampliada; centraliza quando há espaço.
+          builder: (context, box) => SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight - 48),
+              child: IntrinsicHeight(
+                child: Column(children: [
             SegmentedButton<int>(
               segments: const [
                 ButtonSegment(value: 120, label: Text('2 min')),
@@ -152,7 +157,10 @@ class _BrushingTimerScreenState extends ConsumerState<BrushingTimerScreen> {
             ]),
             const SizedBox(height: 12),
             const ClinicalNotice(text: 'Escove com suavidade, conforme a técnica orientada pelo seu dentista ou ortodontista.'),
-          ]),
+                ]),
+              ),
+            ),
+          ),
         ),
       ),
     );

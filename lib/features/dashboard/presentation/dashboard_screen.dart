@@ -190,7 +190,7 @@ class _Header extends ConsumerWidget {
           InkWell(
             onTap: () => context.go('/achievements'),
             child: Row(children: [
-              InfoPill(label: 'Nível ${level.level} · ${levelTitle(level.level)}', icon: Icons.bolt_rounded),
+              Flexible(child: InfoPill(label: 'Nível ${level.level} · ${levelTitle(level.level)}', icon: Icons.bolt_rounded)),
             ]),
           ),
         ]),
@@ -559,8 +559,8 @@ class _MascotTip extends ConsumerWidget {
   const _MascotTip();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final prefs = ref.watch(appSettingsProvider).value;
-    if (!(prefs?.mascotEnabled ?? true)) return const SizedBox.shrink();
+    final prefs = ref.watch(appSettingsProvider).value ?? const AppPrefs({});
+    if (!prefs.mascotEnabled) return const SizedBox.shrink();
     final now = ref.watch(clockProvider)();
     final msg = mascotMessages[now.difference(DateTime(2026)).inDays % mascotMessages.length];
     final snap = ref.watch(todaySnapshotProvider).value;
@@ -568,7 +568,7 @@ class _MascotTip extends ConsumerWidget {
     return SectionCard(
       onTap: () => context.push('/mascot'),
       child: Row(children: [
-        OrthoMascot(size: 72, mood: mood, outfit: prefs!.mascotOutfit, accessory: prefs.mascotAccessory),
+        OrthoMascot(size: 72, mood: mood, outfit: prefs.mascotOutfit, accessory: prefs.mascotAccessory),
         const SizedBox(width: 12),
         Expanded(child: Text(msg, style: Theme.of(context).textTheme.bodyMedium)),
       ]),

@@ -143,6 +143,7 @@ class _State extends ConsumerState<ProfileEditScreen> {
             validator: (v) => (v == null || v.trim().isEmpty) ? 'Informe um nome' : null,
           ),
           DropdownButtonFormField<String>(
+            isExpanded: true,
             initialValue: _age,
             decoration: const InputDecoration(labelText: 'Faixa etária'),
             items: const [

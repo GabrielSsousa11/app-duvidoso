@@ -20,9 +20,11 @@ class AlignerSection extends ConsumerWidget {
     return SectionCard(
       title: 'Placas de alinhadores',
       icon: Icons.layers_rounded,
-      trailing: TextButton(
-        onPressed: () => _register(context, ref, current),
-        child: Text(current == null ? 'Registrar placa' : 'Troquei de placa'),
+      trailing: Flexible(
+        child: TextButton(
+          onPressed: () => _register(context, ref, current),
+          child: Text(current == null ? 'Registrar placa' : 'Troquei de placa', textAlign: TextAlign.center),
+        ),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (current == null)

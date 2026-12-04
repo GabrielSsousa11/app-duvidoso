@@ -44,7 +44,7 @@ class ProfileScreen extends ConsumerWidget {
         ]),
         if (streak != null) ...[
           const SizedBox(height: 12),
-          Row(children: [FlameBadge(days: streak.current, milestoneIndex: streak.milestoneIndex), const SizedBox(width: 8), Text('Recorde: ${streak.best} dias')]),
+          Row(children: [FlameBadge(days: streak.current, milestoneIndex: streak.milestoneIndex), const SizedBox(width: 8), Expanded(child: Text('Recorde: ${streak.best} dias'))]),
         ],
         const SizedBox(height: 16),
         SectionCard(

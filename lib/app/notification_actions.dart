@@ -22,6 +22,15 @@ class NotificationActionHandler {
       pending = r;
       return;
     }
+    try {
+      await _handle(r);
+    } on Object {
+      // Falha em ação de notificação nunca derruba o app; abre a tela inicial.
+      router?.go('/home');
+    }
+  }
+
+  Future<void> _handle(NotificationResponse r) async {
     final p = NotificationPayload.decode(r.payload);
     final target = p?.target ?? '';
     final engine = _container.read(routineEngineProvider);
@@ -47,7 +56,10 @@ class NotificationActionHandler {
       final kind = modules.contains(WearKind.removable) ? WearKind.removable : WearKind.retainer;
       await _container.read(wearRepositoryProvider).start(kind);
       if (target.startsWith('routine:')) {
-        await _container.read(routineRepositoryProvider).setCompletion(target, now, status: 'done');
+        // Passa pelo motor para conceder XP/medalhas como qualquer conclusão.
+        final id = target.substring(8);
+        final item = (await _container.read(routineRepositoryProvider).items()).where((i) => i.id == id).firstOrNull;
+        if (item != null) await engine.completeRoutineItem(toSpec(item), now);
       }
       router!.go('/wear/${kind.name}');
       return;

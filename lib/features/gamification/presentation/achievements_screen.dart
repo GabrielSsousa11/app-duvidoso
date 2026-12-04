@@ -28,7 +28,7 @@ class AchievementsScreen extends ConsumerWidget {
     final level = ref.watch(levelProvider);
     final unlocked = {for (final a in ref.watch(achievementsProvider).value ?? const []) a.achievementId: a.unlockedAt};
     final stats = ref.watch(_stats).value;
-    final prefs = ref.watch(appSettingsProvider).value;
+    final prefs = ref.watch(appSettingsProvider).value ?? const AppPrefs({});
     final next = nextTitleMilestone(level.level);
     final streak = ref.watch(hygieneStreakProvider).value;
     return Scaffold(
@@ -36,10 +36,10 @@ class AchievementsScreen extends ConsumerWidget {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
         SectionCard(
           child: Row(children: [
-            if (prefs?.mascotEnabled ?? true)
+            if (prefs.mascotEnabled)
               GestureDetector(
                 onTap: () => context.push('/mascot'),
-                child: OrthoMascot(size: 96, mood: MascotMood.proud, outfit: prefs!.mascotOutfit, accessory: prefs.mascotAccessory, scene: prefs.mascotScene),
+                child: OrthoMascot(size: 96, mood: MascotMood.proud, outfit: prefs.mascotOutfit, accessory: prefs.mascotAccessory, scene: prefs.mascotScene),
               )
             else
               ProgressRing(value: level.progress, size: 80, center: Text('${level.level}', style: t.textTheme.headlineSmall)),

@@ -140,7 +140,9 @@ class WearScreen extends ConsumerWidget {
                       } else {
                         await repo.correct(editing.id, start, end);
                       }
-                      final o = await ref.read(routineEngineProvider).checkDay(start);
+                      final engine = ref.read(routineEngineProvider);
+                      var o = await engine.checkDay(start);
+                      if (end != null && dayKey(end!) != dayKey(start)) o = o.merge(await engine.checkDay(end!));
                       if (c.mounted) Navigator.pop(c);
                       if (context.mounted) await celebrate(context, ref, o);
                     } on ArgumentError catch (e) {
@@ -206,7 +208,8 @@ class _TimerCard extends ConsumerWidget {
                   final repo = ref.read(wearRepositoryProvider);
                   if (running) {
                     await repo.stop(kind);
-                    final o = await ref.read(routineEngineProvider).checkDay(DateTime.now());
+                    // Ontem também: sessões noturnas atravessam a meia-noite.
+                    final o = await ref.read(routineEngineProvider).catchUp();
                     if (context.mounted) await celebrate(context, ref, o);
                   } else {
                     await repo.start(kind);

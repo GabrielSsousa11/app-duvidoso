@@ -113,6 +113,7 @@ class _InstructionFormScreenState extends ConsumerState<InstructionFormScreen> {
           const SizedBox(height: 12),
         ],
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _category,
           decoration: const InputDecoration(labelText: 'Categoria'),
           items: [for (final e in instructionCategories.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],

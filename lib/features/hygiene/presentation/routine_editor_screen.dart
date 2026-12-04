@@ -125,6 +125,7 @@ class _RoutineItemFormState extends ConsumerState<_RoutineItemForm> {
         Text(widget.item == null ? 'Novo item' : 'Editar item', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
         DropdownButtonFormField<RoutineKind>(
+          isExpanded: true,
           initialValue: _kind,
           decoration: const InputDecoration(labelText: 'Tipo'),
           items: [for (final k in RoutineKind.values) DropdownMenuItem(value: k, child: Text(k.label))],

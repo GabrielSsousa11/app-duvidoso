@@ -94,7 +94,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                               borderRadius: BorderRadius.circular(12),
                               border: today && !sel ? Border.all(color: t.colorScheme.primary) : null,
                             ),
-                            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            child: FittedBox(fit: BoxFit.scaleDown, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text('$d', style: TextStyle(color: sel ? t.colorScheme.onPrimary : null, fontWeight: FontWeight.w600)),
                               if (items.isNotEmpty)
                                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -107,7 +107,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                                           color: sel ? t.colorScheme.onPrimary : appointmentColor(a.status), shape: BoxShape.circle),
                                     ),
                                 ]),
-                            ]),
+                            ])),
                           ),
                         );
                       }),

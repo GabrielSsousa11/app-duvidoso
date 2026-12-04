@@ -93,6 +93,7 @@ class _AppointmentFormScreenState extends ConsumerState<AppointmentFormScreen> {
         const ClinicalNotice(text: 'Este é um registro pessoal. A consulta só é confirmada pela clínica quando sincronizada pelo portal profissional.'),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _type,
           decoration: const InputDecoration(labelText: 'Tipo'),
           items: [for (final e in appointmentTypes.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
@@ -112,6 +113,7 @@ class _AppointmentFormScreenState extends ConsumerState<AppointmentFormScreen> {
           },
         ),
         DropdownButtonFormField<int>(
+          isExpanded: true,
           initialValue: _duration,
           decoration: const InputDecoration(labelText: 'Duração estimada'),
           items: [for (final m in [15, 30, 45, 60, 90]) DropdownMenuItem(value: m, child: Text('$m min'))],

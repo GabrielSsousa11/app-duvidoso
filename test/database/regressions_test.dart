@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ortho_life/core/notifications/reminder_planner.dart';
 import 'package:ortho_life/features/discomfort/data/discomfort_repository.dart';
+import 'package:ortho_life/features/dashboard/domain/missions.dart';
+import 'package:ortho_life/features/hygiene/data/routine_repository.dart';
 import 'package:ortho_life/features/wear/data/wear_repository.dart';
 import 'package:ortho_life/features/wear/domain/wear_calculator.dart';
 import 'dart:io';
@@ -48,6 +50,17 @@ void main() {
     await repo.delete(id);
     expect(await File(path).exists(), isFalse);
     expect(await repo.attachments(id), isEmpty);
+  });
+
+  test('concluir a mesma higiene várias vezes gera um único registro', () async {
+    final id = await h.routine.addItem(kind: RoutineKind.brushing, title: 'Escovação', minutesOfDay: 480);
+    final item = toSpec((await h.routine.items()).single);
+    await h.engine.completeRoutineItem(item, h.clock());
+    await h.engine.undo(item.taskKey, h.clock());
+    await h.engine.completeRoutineItem(item, h.clock());
+    await h.engine.completeRoutineItem(item, h.clock());
+    final logs = await h.routine.hygieneLogs(DateTime(2026, 6, 10), DateTime(2026, 6, 11));
+    expect(logs.where((l) => l.routineItemId == id), hasLength(1));
   });
 
   group('lembrete de fotografia', () {

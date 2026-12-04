@@ -1,4 +1,6 @@
 
+import 'dart:isolate';
+
 import 'package:drift/drift.dart';
 
 import '../../../core/audit.dart';
@@ -42,18 +44,24 @@ class PhotoRepository {
     if (!looksLikeSupportedImage(rawBytes)) {
       throw const FormatException('Arquivo não reconhecido como imagem suportada.');
     }
-    final clean = sanitizeImage(rawBytes);
+    // Decodificar/recodificar fotos grandes é pesado: fora da thread da interface.
+    final clean = await Isolate.run(() => sanitizeImage(rawBytes));
     final path = await _files.writeBytes(clean, folder: 'photos', ext: 'jpg');
     final id = newId();
-    await _db.into(_db.progressPhotos).insert(ProgressPhotosCompanion.insert(
-          id: id,
-          takenAt: (takenAt ?? _now()).toUtc(),
-          angle: angle,
-          filePath: path,
-          stageId: Value(stageId),
-          note: Value(note),
-          createdAt: _now().toUtc(),
-        ));
+    try {
+      await _db.into(_db.progressPhotos).insert(ProgressPhotosCompanion.insert(
+            id: id,
+            takenAt: (takenAt ?? _now()).toUtc(),
+            angle: angle,
+            filePath: path,
+            stageId: Value(stageId),
+            note: Value(note),
+            createdAt: _now().toUtc(),
+          ));
+    } on Object {
+      await _files.delete(path); // não deixa arquivo órfão
+      rethrow;
+    }
     await _audit.log('photo.add', 'progress_photos', entityId: id);
     return id;
   }
@@ -61,8 +69,8 @@ class PhotoRepository {
   Future<Uint8List> bytes(ProgressPhoto p) => _files.readBytes(p.filePath);
 
   Future<void> delete(ProgressPhoto p) async {
-    await _files.delete(p.filePath);
     await (_db.delete(_db.progressPhotos)..where((t) => t.id.equals(p.id))).go();
+    await _files.delete(p.filePath);
     await _audit.log('photo.delete', 'progress_photos', entityId: p.id);
   }
 

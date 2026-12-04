@@ -7,7 +7,6 @@ import '../../features/hygiene/data/routine_repository.dart';
 import '../../features/wear/data/wear_repository.dart';
 import '../../features/wear/domain/wear_calculator.dart';
 import '../database/app_database.dart';
-import '../providers.dart';
 import '../settings/settings_repository.dart';
 import 'notification_service.dart';
 import 'reminder_planner.dart';
@@ -53,7 +52,33 @@ class ReminderSync {
     });
   }
 
-  Future<int> resync() async {
+  Future<int>? _inFlight;
+  bool _again = false;
+
+  /// Reagenda os lembretes. Chamadas concorrentes são serializadas para que
+  /// `cancelAll` + novos agendamentos nunca se intercalem.
+  Future<int> resync() {
+    final running = _inFlight;
+    if (running != null) {
+      _again = true;
+      return running;
+    }
+    final f = () async {
+      try {
+        var n = await _resync();
+        while (_again) {
+          _again = false;
+          n = await _resync();
+        }
+        return n;
+      } finally {
+        _inFlight = null;
+      }
+    }();
+    return _inFlight = f;
+  }
+
+  Future<int> _resync() async {
     final s = await settings.getAll();
     final prefs = ReminderPrefs(
       enabled: s.flag(SettingKeys.notifEnabled, fallback: true),
@@ -73,6 +98,9 @@ class ReminderSync {
         .firstOrNull;
     final last = await wear.lastReplacement();
     final allPhotos = await photos.all();
+    // Sem fotos, a âncora é a criação do perfil (estável). Usar "agora"
+    // empurraria o lembrete para frente a cada abertura do app.
+    final profileCreated = (await db.select(db.patientProfiles).getSingleOrNull())?.createdAt;
     final plan = planReminders(
       now: n,
       prefs: prefs,
@@ -99,17 +127,9 @@ class ReminderSync {
       ],
       lastElasticChange: last?.at.toLocal(),
       elasticChangeEveryHours: pres?.changeEveryHours,
-      lastPhoto: allPhotos.isEmpty ? null : allPhotos.last.takenAt.toLocal(),
+      lastPhoto: allPhotos.isEmpty ? profileCreated?.toLocal() : allPhotos.last.takenAt.toLocal(),
     );
     final count = await service.applyPlan(plan, lockScreenDetails: s.flag(SettingKeys.notifLockScreenDetails));
-    await db.into(db.notificationHistory).insert(NotificationHistoryCompanion.insert(
-          id: newId(),
-          notificationId: 0,
-          kind: 'resync',
-          title: '$count lembretes agendados',
-          event: 'scheduled',
-          createdAt: n.toUtc(),
-        ));
     return count;
   }
 

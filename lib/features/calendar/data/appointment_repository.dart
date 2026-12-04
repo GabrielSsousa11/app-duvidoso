@@ -92,6 +92,8 @@ class AppointmentRepository {
         return newIdValue;
       }
       final old = await (_db.select(_db.appointments)..where((t) => t.id.equals(id))).getSingle();
+      // DateTime == também compara UTC/local; o banco devolve horário local.
+      final moved = !old.startAt.isAtSameMomentAs(startAt);
       await (_db.update(_db.appointments)..where((t) => t.id.equals(id))).write(AppointmentsCompanion(
         type: Value(type),
         startAt: Value(startAt.toUtc()),
@@ -102,11 +104,11 @@ class AppointmentRepository {
         notes: Value(notes),
         reminderOffsets: Value(offsets),
         updatedAt: Value(now),
-        status: old.startAt != startAt.toUtc() && old.status != 'scheduled'
+        status: moved && old.status != 'scheduled'
             ? const Value('scheduled')
             : const Value.absent(),
       ));
-      if (old.startAt != startAt.toUtc()) {
+      if (moved) {
         await _history(id, 'Reagendada', old.startAt);
       } else {
         await _history(id, 'Dados atualizados', null);

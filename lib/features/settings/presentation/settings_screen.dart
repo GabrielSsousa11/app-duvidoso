@@ -4,6 +4,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
+import '../../../core/security/auth_guard.dart';
 import '../../../core/settings/settings_repository.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
@@ -139,7 +140,7 @@ class SettingsScreen extends ConsumerWidget {
       return;
     }
     try {
-      final ok = await auth.authenticate(localizedReason: 'Confirme sua identidade para alterar o bloqueio');
+      final ok = await AuthGuard.run(() => auth.authenticate(localizedReason: 'Confirme sua identidade para alterar o bloqueio'));
       if (!ok) return;
     } on Exception {
       if (context.mounted) showSnack(context, 'Não foi possível autenticar.');

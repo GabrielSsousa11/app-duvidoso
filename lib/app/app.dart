@@ -6,6 +6,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/localization/generated/app_localizations.dart';
+import '../core/security/auth_guard.dart';
 import '../core/theme/app_theme.dart';
 import 'bootstrap.dart';
 import 'notification_actions.dart';
@@ -43,11 +44,12 @@ class _OrthoLifeAppState extends ConsumerState<OrthoLifeApp> with WidgetsBinding
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final prefs = ref.read(appSettingsProvider).value;
     if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
-      _backgroundAt ??= DateTime.now();
+      if (!AuthGuard.active) _backgroundAt ??= DateTime.now();
     } else if (state == AppLifecycleState.resumed) {
       final away = _backgroundAt == null ? Duration.zero : DateTime.now().difference(_backgroundAt!);
+      final fromAuthPrompt = AuthGuard.active;
       _backgroundAt = null;
-      if (prefs != null && prefs.biometricLock && away.inMinutes >= prefs.autoLockMinutes) {
+      if (!fromAuthPrompt && prefs != null && prefs.biometricLock && away.inMinutes >= prefs.autoLockMinutes) {
         setState(() => _locked = true);
       }
       ref.invalidate(todaySnapshotProvider);
@@ -119,14 +121,14 @@ class _LockScreenState extends State<LockScreen> {
   Future<void> _unlock() async {
     final l = AppLocalizations.of(context);
     try {
-      final ok = await _auth.authenticate(localizedReason: l.unlockReason);
+      final ok = await AuthGuard.run(() => _auth.authenticate(localizedReason: l.unlockReason));
       if (ok) {
         widget.onUnlocked();
-      } else {
+      } else if (mounted) {
         setState(() => _error = 'Não foi possível confirmar. Tente novamente.');
       }
     } catch (_) {
-      setState(() => _error = 'Biometria indisponível. Use o bloqueio de tela do aparelho.');
+      if (mounted) setState(() => _error = 'Biometria indisponível. Use o bloqueio de tela do aparelho.');
     }
   }
 

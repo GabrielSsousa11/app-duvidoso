@@ -190,7 +190,11 @@ List<PlannedReminder> planReminders({
   if (allowed(ReminderCategory.photos) && prefs.photoEveryDays > 0) {
     final base = lastPhoto ?? now;
     var at = DateTime(base.year, base.month, base.day + prefs.photoEveryDays, 10);
-    if (!at.isAfter(now)) at = DateTime(now.year, now.month, now.day + 1, 10);
+    if (!at.isAfter(now)) {
+      // Atrasado: próximo 10h (hoje, se ainda não passou).
+      at = DateTime(now.year, now.month, now.day, 10);
+      if (!at.isAfter(now)) at = DateTime(now.year, now.month, now.day + 1, 10);
+    }
     final d = deferQuiet(at);
     if (d != null) {
       out.add(PlannedReminder(

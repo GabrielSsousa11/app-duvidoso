@@ -38,7 +38,8 @@ final appointmentRepositoryProvider =
 final instructionRepositoryProvider =
     Provider((ref) => InstructionRepository(ref.watch(databaseProvider), ref.watch(auditProvider), _clock(ref)));
 final discomfortRepositoryProvider =
-    Provider((ref) => DiscomfortRepository(ref.watch(databaseProvider), ref.watch(auditProvider), _clock(ref)));
+    Provider((ref) => DiscomfortRepository(ref.watch(databaseProvider), ref.watch(auditProvider), _clock(ref),
+        deleteFile: ref.watch(secureFileStoreProvider).delete));
 final photoRepositoryProvider = Provider((ref) => PhotoRepository(
     ref.watch(databaseProvider), ref.watch(secureFileStoreProvider), ref.watch(auditProvider), _clock(ref)));
 final journeyRepositoryProvider =

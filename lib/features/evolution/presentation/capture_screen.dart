@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/database/app_database.dart';
+import '../../../core/security/secure_file_store.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../gamification/presentation/celebration.dart';
 import '../data/photo_repository.dart';
@@ -46,9 +47,12 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
       }
       setState(() => _controller = c);
     } on CameraException catch (e) {
+      if (!mounted) return;
       setState(() => _error = e.code == 'CameraAccessDenied'
           ? 'Permissão de câmera negada. Você pode permitir nas configurações do Android ou importar da galeria.'
           : 'Câmera indisponível neste aparelho.');
+    } on Object {
+      if (mounted) setState(() => _error = 'Câmera indisponível neste aparelho.');
     }
   }
 
@@ -64,7 +68,9 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
     setState(() => _busy = true);
     try {
       final x = await c.takePicture();
-      await ref.read(photoRepositoryProvider).add(await x.readAsBytes(), angle: widget.angle);
+      final bytes = await x.readAsBytes();
+      await deleteTempFile(x.path); // não deixa a foto em texto claro no cache
+      await ref.read(photoRepositoryProvider).add(bytes, angle: widget.angle);
       final o = await ref.read(routineEngineProvider).onPhotoAdded();
       if (!mounted) return;
       await celebrate(context, ref, o);

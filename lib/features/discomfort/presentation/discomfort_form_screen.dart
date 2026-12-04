@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -24,35 +26,64 @@ class _DiscomfortFormScreenState extends ConsumerState<DiscomfortFormScreen> {
   final _notes = TextEditingController();
   final List<String> _photoPaths = [];
   bool _saving = false;
+  bool _saved = false;
+  late final _files = ref.read(secureFileStoreProvider);
 
   @override
   void dispose() {
+    // Anexos gravados mas nunca salvos não ficam órfãos no aparelho.
+    if (!_saved) {
+      for (final p in _photoPaths) {
+        _files.delete(p);
+      }
+    }
     _notes.dispose();
     super.dispose();
   }
 
   Future<void> _addPhoto(ImageSource source) async {
-    final x = await ImagePicker().pickImage(source: source, maxWidth: 2400);
-    if (x == null) return;
-    final bytes = await x.readAsBytes();
-    if (!looksLikeSupportedImage(bytes)) {
-      if (mounted) showSnack(context, 'Arquivo não suportado.');
-      return;
+    try {
+      final x = await ImagePicker().pickImage(source: source, maxWidth: 2400);
+      if (x == null) return;
+      final bytes = await x.readAsBytes();
+      await deleteTempFile(x.path); // cópia em texto claro do cache
+      if (!looksLikeSupportedImage(bytes)) {
+        if (mounted) showSnack(context, 'Arquivo não suportado.');
+        return;
+      }
+      final clean = await Isolate.run(() => sanitizeImage(bytes));
+      final path = await _files.writeBytes(clean, folder: 'discomfort', ext: 'jpg');
+      if (!mounted) {
+        await _files.delete(path);
+        return;
+      }
+      setState(() => _photoPaths.add(path));
+    } on FormatException catch (e) {
+      if (mounted) showSnack(context, e.message);
+    } on Object {
+      if (mounted) showSnack(context, 'Não foi possível anexar a foto.');
     }
-    final path = await ref.read(secureFileStoreProvider).writeBytes(sanitizeImage(bytes), folder: 'discomfort', ext: 'jpg');
-    setState(() => _photoPaths.add(path));
   }
 
   Future<void> _save() async {
     setState(() => _saving = true);
-    await ref.read(discomfortRepositoryProvider).add(
-          at: _at,
-          intensity: _intensity,
-          regions: _regions,
-          symptoms: _symptoms,
-          notes: _notes.text,
-          attachmentPaths: _photoPaths,
-        );
+    try {
+      await ref.read(discomfortRepositoryProvider).add(
+            at: _at,
+            intensity: _intensity,
+            regions: _regions,
+            symptoms: _symptoms,
+            notes: _notes.text,
+            attachmentPaths: _photoPaths,
+          );
+    } on Object {
+      if (mounted) {
+        setState(() => _saving = false);
+        showSnack(context, 'Não foi possível salvar o registro. Tente novamente.');
+      }
+      return;
+    }
+    _saved = true;
     if (!mounted) return;
     final g = evaluateSafety(_symptoms, _intensity);
     if (g.level != SafetyLevel.none) {

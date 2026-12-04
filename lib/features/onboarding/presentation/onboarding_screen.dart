@@ -117,52 +117,55 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final db = ref.read(databaseProvider);
     final now = ref.read(clockProvider)();
     try {
-      await ref.read(profileRepositoryProvider).saveProfile(PatientProfilesCompanion(
-            displayName: Value(_name.text.trim()),
-            ageRange: Value(_ageRange),
-            treatmentStart: Value(_treatmentStart?.toUtc()),
-            orthodontistName: Value(_orthodontist.text.trim().isEmpty ? null : _orthodontist.text.trim()),
-            clinicName: Value(_clinic.text.trim().isEmpty ? null : _clinic.text.trim()),
-            wakeMinutes: Value(_wake),
-            sleepMinutes: Value(_sleep),
-            guardianConsent: Value(_guardianConsent),
-          ));
-      await ref.read(profileRepositoryProvider).setDevices(_devices, startDate: _treatmentStart);
-      final routine = ref.read(routineRepositoryProvider);
-      var order = 0;
-      for (final h in _hygiene.where((h) => h.enabled)) {
-        final id = await routine.addItem(kind: h.kind, title: h.title, minutesOfDay: h.minutes);
-        await routine.updateItem(id, RoutineItemsCompanion(sortOrder: Value(order++)));
-      }
-      final wear = ref.read(wearRepositoryProvider);
-      for (final e in _hours.entries) {
-        final hrs = double.tryParse(e.value.text.replaceAll(',', '.'));
-        final change = e.key == WearKind.elastics ? double.tryParse(_elasticChange.text.replaceAll(',', '.')) : null;
-        if (hrs == null && change == null) continue;
-        await wear.savePrescription(kind: e.key, hoursPerDay: hrs, changeEveryHours: change, startDate: now);
-        if (e.key == WearKind.elastics && change != null) {
-          await routine.addItem(kind: RoutineKind.elasticChange, title: 'Troca dos elásticos', origin: TaskOrigin.prescription, remind: false);
+      // Tudo ou nada: falha no meio não deixa registros duplicados ao tentar de novo.
+      await db.transaction(() async {
+        await ref.read(profileRepositoryProvider).saveProfile(PatientProfilesCompanion(
+              displayName: Value(_name.text.trim()),
+              ageRange: Value(_ageRange),
+              treatmentStart: Value(_treatmentStart?.toUtc()),
+              orthodontistName: Value(_orthodontist.text.trim().isEmpty ? null : _orthodontist.text.trim()),
+              clinicName: Value(_clinic.text.trim().isEmpty ? null : _clinic.text.trim()),
+              wakeMinutes: Value(_wake),
+              sleepMinutes: Value(_sleep),
+              guardianConsent: Value(_guardianConsent),
+            ));
+        await ref.read(profileRepositoryProvider).setDevices(_devices, startDate: _treatmentStart);
+        final routine = ref.read(routineRepositoryProvider);
+        var order = 0;
+        for (final h in _hygiene.where((h) => h.enabled)) {
+          final id = await routine.addItem(kind: h.kind, title: h.title, minutesOfDay: h.minutes);
+          await routine.updateItem(id, RoutineItemsCompanion(sortOrder: Value(order++)));
         }
-      }
-      if (_nextAppointment != null) {
-        await ref.read(appointmentRepositoryProvider).save(
-              type: 'maintenance',
-              startAt: _nextAppointment!,
-              professional: _orthodontist.text.trim().isEmpty ? null : _orthodontist.text.trim(),
-              clinic: _clinic.text.trim().isEmpty ? null : _clinic.text.trim(),
-            );
-      }
-      final journey = ref.read(journeyRepositoryProvider);
-      await journey.seedTemplateIfEmpty();
-      for (final c in [
-        ('terms', LegalTexts.version, _acceptTerms),
-        ('privacy_policy', LegalTexts.version, _acceptTerms),
-        ('health_data', LegalTexts.version, _acceptHealthData),
-        if (_ageRange != 'adult') ('guardian_consent', LegalTexts.version, _guardianConsent),
-      ]) {
-        await db.into(db.consentRecords).insert(ConsentRecordsCompanion.insert(
-            id: newId(), consentType: c.$1, documentVersion: c.$2, granted: c.$3, at: now.toUtc()));
-      }
+        final wear = ref.read(wearRepositoryProvider);
+        for (final e in _hours.entries) {
+          final hrs = double.tryParse(e.value.text.replaceAll(',', '.'));
+          final change = e.key == WearKind.elastics ? double.tryParse(_elasticChange.text.replaceAll(',', '.')) : null;
+          if (hrs == null && change == null) continue;
+          await wear.savePrescription(kind: e.key, hoursPerDay: hrs, changeEveryHours: change, startDate: now);
+          if (e.key == WearKind.elastics && change != null) {
+            await routine.addItem(kind: RoutineKind.elasticChange, title: 'Troca dos elásticos', origin: TaskOrigin.prescription, remind: false);
+          }
+        }
+        if (_nextAppointment != null) {
+          await ref.read(appointmentRepositoryProvider).save(
+                type: 'maintenance',
+                startAt: _nextAppointment!,
+                professional: _orthodontist.text.trim().isEmpty ? null : _orthodontist.text.trim(),
+                clinic: _clinic.text.trim().isEmpty ? null : _clinic.text.trim(),
+              );
+        }
+        final journey = ref.read(journeyRepositoryProvider);
+        await journey.seedTemplateIfEmpty();
+        for (final c in [
+          ('terms', LegalTexts.version, _acceptTerms),
+          ('privacy_policy', LegalTexts.version, _acceptTerms),
+          ('health_data', LegalTexts.version, _acceptHealthData),
+          if (_ageRange != 'adult') ('guardian_consent', LegalTexts.version, _guardianConsent),
+        ]) {
+          await db.into(db.consentRecords).insert(ConsentRecordsCompanion.insert(
+              id: newId(), consentType: c.$1, documentVersion: c.$2, granted: c.$3, at: now.toUtc()));
+        }
+      });
       final settings = ref.read(settingsRepositoryProvider);
       await settings.setBool(SettingKeys.notifEnabled, _notifications);
       if (_notifications) await ref.read(notificationServiceProvider).requestPermission();

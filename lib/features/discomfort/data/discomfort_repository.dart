@@ -5,8 +5,10 @@ import '../../../core/database/app_database.dart';
 import '../../../core/providers.dart';
 
 class DiscomfortRepository {
-  DiscomfortRepository(this._db, this._audit, this._now);
+  DiscomfortRepository(this._db, this._audit, this._now, {this.deleteFile});
   final AppDatabase _db;
+  /// Remove o arquivo criptografado de um anexo.
+  final Future<void> Function(String path)? deleteFile;
   final AuditLogger _audit;
   final DateTime Function() _now;
 
@@ -53,7 +55,11 @@ class DiscomfortRepository {
       (_db.select(_db.discomfortAttachments)..where((t) => t.logId.equals(logId))).get();
 
   Future<void> delete(String id) async {
+    final files = await attachments(id);
     await (_db.delete(_db.discomfortLogs)..where((t) => t.id.equals(id))).go();
+    for (final a in files) {
+      await deleteFile?.call(a.filePath);
+    }
     await _audit.log('discomfort.delete', 'discomfort_logs', entityId: id);
   }
 }

@@ -92,6 +92,20 @@ Future<void> _start() async {
 }
 
 /// Tela exibida quando o app não consegue abrir o banco de dados.
+/// Último recurso quando o banco não abre (ex.: chave perdida): apaga banco,
+/// arquivos e chaves locais para permitir um novo começo. Irreversível.
+Future<void> resetLocalData() async {
+  final file = await databaseFile();
+  for (final suffix in ['', '-wal', '-shm', '-journal']) {
+    final f = File('${file.path}$suffix');
+    if (await f.exists()) await f.delete();
+  }
+  final support = await getApplicationSupportDirectory();
+  final secure = Directory(p.join(support.path, 'secure'));
+  if (await secure.exists()) await secure.delete(recursive: true);
+  await KeyManager(const PlatformSecretStore()).destroyAll();
+}
+
 class StartupErrorApp extends StatelessWidget {
   const StartupErrorApp({super.key, required this.errorType, required this.onRetry});
   final String errorType;
@@ -117,6 +131,30 @@ class StartupErrorApp extends StatelessWidget {
                 SelectableText('Código: $errorType', textAlign: TextAlign.center),
                 const SizedBox(height: 24),
                 FilledButton(onPressed: onRetry, child: const Text('Tentar novamente')),
+                const SizedBox(height: 8),
+                Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () async {
+                      final ok = await showDialog<bool>(
+                        context: context,
+                        builder: (c) => AlertDialog(
+                          title: const Text('Apagar dados e recomeçar?'),
+                          content: const Text(
+                              'Use somente se "Tentar novamente" não resolver. Todos os dados deste aparelho serão apagados de forma irreversível.'),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+                            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Apagar tudo')),
+                          ],
+                        ),
+                      );
+                      if (ok == true) {
+                        await resetLocalData();
+                        await onRetry();
+                      }
+                    },
+                    child: const Text('Apagar dados e recomeçar'),
+                  ),
+                ),
               ]),
             ),
           ),

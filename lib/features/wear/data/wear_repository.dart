@@ -81,8 +81,11 @@ class WearRepository {
             'Esta prescrição foi enviada pelo ortodontista e só pode ser alterada por ele.');
       }
       if (current != null) {
+        // A versão anterior continua valendo até a nova entrar em vigor
+        // (início no futuro não pode deixar dias sem meta).
+        final effective = (startDate != null && startDate.toUtc().isAfter(now)) ? startDate.toUtc() : now;
         await (_db.update(_db.prescriptions)..where((t) => t.id.equals(current.id)))
-            .write(PrescriptionsCompanion(supersededAt: Value(now)));
+            .write(PrescriptionsCompanion(supersededAt: Value(effective)));
       }
       await _db.into(_db.prescriptions).insert(PrescriptionsCompanion.insert(
             id: newId(),
@@ -110,7 +113,8 @@ class WearRepository {
     final end = localDayInterval(day).end;
     Prescription? best;
     for (final p in history.where((p) => p.kind == kind.name)) {
-      if ((p.startDate ?? p.createdAt).isAfter(end)) continue;
+      // `end` é exclusivo (00:00 do dia seguinte): início nesse instante vale só a partir de amanhã.
+      if (!(p.startDate ?? p.createdAt).isBefore(end)) continue;
       if (p.supersededAt != null && !p.supersededAt!.isAfter(localDayInterval(day).start)) continue;
       if (best == null || p.version > best.version) best = p;
     }

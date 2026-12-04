@@ -12,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../app/providers.dart';
 import '../../../core/database/app_database.dart';
+import '../../../core/security/secure_file_store.dart';
 import '../../../core/utils/time_utils.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../gamification/presentation/celebration.dart';
@@ -48,14 +49,18 @@ class PhotosScreen extends ConsumerWidget {
       ),
     );
     if (angle == null || !context.mounted) return;
-    final x = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (x == null) return;
     try {
-      await ref.read(photoRepositoryProvider).add(await x.readAsBytes(), angle: angle);
+      final x = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (x == null) return;
+      final bytes = await x.readAsBytes();
+      await deleteTempFile(x.path); // cópia em texto claro do cache
+      await ref.read(photoRepositoryProvider).add(bytes, angle: angle);
       final o = await ref.read(routineEngineProvider).onPhotoAdded();
       if (context.mounted) await celebrate(context, ref, o);
     } on FormatException catch (e) {
       if (context.mounted) showSnack(context, e.message);
+    } on Object {
+      if (context.mounted) showSnack(context, 'Não foi possível importar a foto.');
     }
   }
 
@@ -156,9 +161,12 @@ class PhotosScreen extends ConsumerWidget {
                   final bytes = await ref.read(photoRepositoryProvider).bytes(ph);
                   final dir = await getTemporaryDirectory();
                   final f = File(p.join(dir.path, 'ortholife_${ph.angle}.jpg'));
-                  await f.writeAsBytes(bytes, flush: true);
-                  await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'image/jpeg')]));
-                  if (await f.exists()) await f.delete();
+                  try {
+                    await f.writeAsBytes(bytes, flush: true);
+                    await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'image/jpeg')]));
+                  } finally {
+                    await deleteTempFile(f.path);
+                  }
                 },
               ),
               IconButton(

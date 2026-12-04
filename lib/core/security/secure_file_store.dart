@@ -49,6 +49,17 @@ class SecureFileStore {
   }
 }
 
+/// Apaga cópia temporária em texto claro (cache de câmera/galeria) após o
+/// conteúdo ter sido gravado criptografado. Falhas são ignoradas.
+Future<void> deleteTempFile(String path) async {
+  try {
+    final f = File(path);
+    if (await f.exists()) await f.delete();
+  } on Object {
+    // melhor esforço
+  }
+}
+
 /// Reprocessa a imagem removendo metadados (EXIF, GPS, modelo do aparelho)
 /// e limitando a resolução. Não aplica nenhum filtro estético.
 Uint8List sanitizeImage(Uint8List input, {int maxSide = 2048, int quality = 88}) {

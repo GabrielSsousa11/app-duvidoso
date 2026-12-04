@@ -412,13 +412,13 @@ class _IncidentsCard extends ConsumerWidget {
         builder: (c, set) => AlertDialog(
           title: const Text('Registrar ocorrência'),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
-            for (final e in incidentKinds.entries)
-              RadioListTile<String>(
-                value: e.key,
-                groupValue: kindSel,
-                onChanged: (v) => set(() => kindSel = v!),
-                title: Text(e.value),
-              ),
+            RadioGroup<String>(
+              groupValue: kindSel,
+              onChanged: (v) => set(() => kindSel = v ?? kindSel),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                for (final e in incidentKinds.entries) RadioListTile<String>(value: e.key, title: Text(e.value)),
+              ]),
+            ),
             TextField(controller: note, decoration: const InputDecoration(labelText: 'Observação (opcional)')),
           ]),
           actions: [

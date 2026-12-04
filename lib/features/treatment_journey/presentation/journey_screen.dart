@@ -54,10 +54,10 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
           if (_reorder) {
             return ReorderableListView(
               padding: const EdgeInsets.all(16),
-              onReorder: (a, b) {
+              onReorderItem: (a, b) {
                 final ids = list.map((s) => s.id).toList();
                 final moved = ids.removeAt(a);
-                ids.insert(b > a ? b - 1 : b, moved);
+                ids.insert(b, moved);
                 ref.read(journeyRepositoryProvider).reorder(ids);
               },
               children: [

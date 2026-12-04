@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/notifications/notification_service.dart';
-import '../core/providers.dart';
 import '../features/dashboard/domain/missions.dart';
 import '../features/hygiene/data/routine_repository.dart';
 import '../features/wear/domain/wear_calculator.dart';

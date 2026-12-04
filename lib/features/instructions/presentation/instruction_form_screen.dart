@@ -78,7 +78,7 @@ class _InstructionFormScreenState extends ConsumerState<InstructionFormScreen> {
       }
       if (mounted) Navigator.pop(context);
     } on ArgumentError catch (e) {
-      showSnack(context, '${e.message}');
+      if (mounted) showSnack(context, '${e.message}');
     }
   }
 
@@ -167,7 +167,7 @@ class _InstructionFormScreenState extends ConsumerState<InstructionFormScreen> {
               await ref.read(instructionRepositoryProvider).saveTemplate(_title.text, _body.text, _category);
               if (context.mounted) showSnack(context, 'Modelo salvo para reutilização.');
             } on ArgumentError catch (e) {
-              showSnack(context, '${e.message}');
+              if (context.mounted) showSnack(context, '${e.message}');
             }
           },
           child: const Text('Salvar como modelo reutilizável'),

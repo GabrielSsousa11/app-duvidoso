@@ -11,6 +11,6 @@
 | 6 Assistente | base local + regras de urgência | ✅ (revisão clínica pendente) |
 | 7 Privacidade/config/perfil | exportação, exclusão, consentimentos, tema, biometria, perfil | ✅ |
 | 8 Backend opcional | fila de sync + migrações com RLS | ✅ esquema · ⏳ cliente (credenciais) |
-| 9 Android | manifesto, gradle, R8, ícones, splash | ✅ config · build bloqueado por 429 do Maven |
+| 9 Android | manifesto, gradle, R8, ícones, splash | ✅ APK debug e release (R8) gerados |
 | 10 Documentação | 12 documentos + materiais da loja | ✅ |
 | 11 Publicação | assinatura, Play Console, revisões | ⏳ ação humana |

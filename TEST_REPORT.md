@@ -6,7 +6,8 @@
 |---|---|
 | `flutter analyze` | **No issues found** |
 | `flutter test` | **59 testes, todos aprovados** |
-| `flutter build apk --debug` | ver seção "Build Android" |
+| `flutter build apk --debug` | **sucesso** (`app-debug.apk`) |
+| `flutter build apk --release` | **sucesso** com R8 (`app-release.apk`, 82,1 MB universal; assinado com chave de debug) |
 
 ## Cobertura por arquivo
 | Arquivo | Foco |
@@ -31,4 +32,7 @@ Entrega de notificações agendadas/após reboot, biometria, câmera, Keystore r
 
 ## Build Android
 O build depende do download de artefatos do Maven Central; neste ambiente o repositório
-respondeu **HTTP 429 (Too Many Requests)** repetidamente. Resultado atualizado abaixo.
+respondeu HTTP 429 (Too Many Requests) nas primeiras tentativas; com repetição e menos
+workers, os builds debug e release concluíram. O APK universal inclui todas as ABIs;
+o AAB/`--split-per-abi` reduz o tamanho por aparelho. O APK ainda não foi executado em
+aparelho/emulador.

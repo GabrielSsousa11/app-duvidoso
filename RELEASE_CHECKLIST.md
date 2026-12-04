@@ -19,6 +19,7 @@
 - [x] `allowBackup=false`, regras de extração, `FLAG_SECURE`, cleartext desativado
 - [x] R8 minify/shrink, desugaring
 - [x] Ícone adaptativo e splash
+- [x] `flutter build apk --release` (R8) compila
 - [ ] `flutter build appbundle --release` assinado com chave real
 - [ ] Ícone final por designer (atual é vetorial simples) e capturas de tela
 - [ ] Versão em `pubspec.yaml` (`version: x.y.z+build`)

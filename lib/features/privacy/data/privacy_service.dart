@@ -30,7 +30,7 @@ class PrivacyService {
       final rows = await db.select(t).get();
       tables[t.actualTableName] = [
         for (final r in rows)
-          (r as DataClass).toJson()
+          (r as DataClass).toJson(serializer: const ValueSerializer.defaults(serializeDateTimeValuesAsString: true))
             ..remove('filePath')
             ..remove('photoPath'),
       ];

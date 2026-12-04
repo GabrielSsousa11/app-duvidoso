@@ -112,6 +112,9 @@ class InstructionRepository {
     });
   }
 
+  Future<Instruction?> getById(String id) =>
+      (_db.select(_db.instructions)..where((t) => t.id.equals(id))).getSingleOrNull();
+
   /// Confirmação de leitura. Retorna `true` se foi a primeira leitura.
   Future<bool> markRead(String id) async {
     final updated = await (_db.update(_db.instructions)..where((t) => t.id.equals(id) & t.readAt.isNull()))

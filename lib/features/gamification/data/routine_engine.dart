@@ -187,7 +187,9 @@ class RoutineEngine {
   Future<EngineOutcome> onInstructionRead(String id) async {
     final first = await instructions.markRead(id);
     if (!first) return const EngineOutcome();
-    return (await _award(XpGrant(XpActivity.instructionRead, XpKeys.instruction(id)))).merge(await evaluateAchievements());
+    // Chave pela série: revisar a orientação não gera XP de leitura de novo.
+    final seriesId = (await instructions.getById(id))?.seriesId ?? id;
+    return (await _award(XpGrant(XpActivity.instructionRead, XpKeys.instruction(seriesId)))).merge(await evaluateAchievements());
   }
 
   Future<EngineOutcome> onAppointmentAttended(String id) async {

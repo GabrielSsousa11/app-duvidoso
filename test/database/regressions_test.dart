@@ -63,6 +63,16 @@ void main() {
     expect(logs.where((l) => l.routineItemId == id), hasLength(1));
   });
 
+  test('revisar uma orientação não rende XP de leitura outra vez', () async {
+    final id = await h.instructions.add(title: 'Elásticos', body: 'Conforme orientado', category: 'elastics', source: 'patient');
+    await h.engine.onInstructionRead(id);
+    final xp1 = await h.gamification.totalXp();
+    final id2 = await h.instructions.revise(id, title: 'Elásticos', body: 'Nova redação', category: 'elastics', source: 'patient');
+    await h.engine.onInstructionRead(id2);
+    expect(xp1, greaterThan(0));
+    expect(await h.gamification.totalXp(), xp1);
+  });
+
   group('lembrete de fotografia', () {
     final now = DateTime(2026, 6, 10, 9);
     PlannedReminder? photo(DateTime? last, DateTime at) => planReminders(

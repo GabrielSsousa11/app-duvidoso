@@ -22,6 +22,8 @@ void main() {
     expect((tables['routine_items'] as List).single['title'], 'Escovação');
     expect((tables['discomfort_logs'] as List).single['notes'], 'leve');
     expect(tables.containsKey('sync_queue'), isFalse);
+    final created = (tables['routine_items'] as List).single['createdAt'] as String;
+    expect(DateTime.tryParse(created), isNotNull, reason: 'datas em ISO-8601, legíveis');
     expect(json.contains('filePath'), isFalse);
     await h.dispose();
   });

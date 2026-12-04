@@ -25,9 +25,12 @@ ao OWASP MASVS v2, e os riscos residuais conhecidos.
 - O app usará apenas a chave pública *anon*; **nunca** `service_role`.
 - Todas as permissões são verificadas no servidor por RLS (`supabase/migrations`).
   Escopos por vínculo; profissional só acessa após verificação de CRO; convites com hash
-  SHA‑256 e expiração; trilha `access_audit` legível pelo paciente.
+  SHA‑256 e expiração. `access_audit` (legível pelo paciente) hoje registra apenas o aceite de
+  convites; **leituras de dados por profissionais ainda não são auditadas** (pendência).
 
 ## Riscos residuais
+- Convites: `accept_invite` não limita tentativas; o código gerado pelo cliente deve ter alta
+  entropia (≥ 12 caracteres aleatórios) e curta validade. Adicionar limitação de taxa (Edge Function/pg_net) antes de ativar.
 - Aparelho com root/comprometido pode ler a memória do processo.
 - Exportações (JSON/fotos) saem da proteção do app por decisão do usuário (há aviso).
 - `FLAG_SECURE` impede capturas de tela do app; avaliar com usuários.

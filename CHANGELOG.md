@@ -13,3 +13,11 @@
 - Fila de sincronização com backoff e migrações Supabase com RLS.
 - Configuração Android: `com.ortholife.app`, permissões mínimas, sem backup, FLAG_SECURE,
   R8, desugaring, ícone adaptativo e splash.
+
+## [1.0.0‑dev.1] — 2026‑12‑04
+### Corrigido
+- App travava na tela de abertura na versão release: `shrinkResources` removia o ícone
+  de notificação `ic_stat_ortho` (referenciado só pelo nome), e a inicialização falhava
+  antes de desenhar a interface. Adicionado `res/raw/keep.xml`.
+- Inicialização resiliente: falhas de notificações/lembretes não impedem a abertura;
+  falha fatal (banco) mostra tela de erro com "Tentar novamente".

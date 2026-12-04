@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
@@ -33,13 +34,35 @@ final reminderSyncProvider = Provider<ReminderSync>((ref) {
   return s;
 });
 
+/// Executa uma etapa não essencial sem impedir a abertura do app.
+/// Em caso de erro registra apenas o tipo (nunca dados do usuário).
+Future<T?> _optional<T>(String step, Future<T> Function() run) async {
+  try {
+    return await run();
+  } on Object catch (e) {
+    if (kDebugMode) debugPrint('bootstrap: etapa "$step" falhou (${e.runtimeType})');
+    return null;
+  }
+}
+
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await _start();
+  } on Object catch (e) {
+    if (kDebugMode) debugPrint('bootstrap: falha fatal (${e.runtimeType})');
+    runApp(StartupErrorApp(errorType: e.runtimeType.toString(), onRetry: bootstrap));
+  }
+}
+
+Future<void> _start() async {
   Intl.defaultLocale = 'pt_BR';
   await initializeDateFormatting('pt_BR');
 
   final keys = KeyManager(const PlatformSecretStore());
   final db = openEncryptedDatabase(await databaseFile(), await keys.databaseKeyHex());
+  // Força a abertura agora para que erro de chave/biblioteca seja detectado aqui.
+  await db.customSelect('SELECT 1').get();
   final support = await getApplicationSupportDirectory();
   final files = SecureFileStore(rootDir: Directory(p.join(support.path, 'secure')), keyProvider: keys.fileKey);
 
@@ -52,14 +75,51 @@ Future<void> bootstrap() async {
   ]);
 
   final actions = NotificationActionHandler(container);
-  await notifications.init(onResponse: actions.handle);
-  final sync = container.read(reminderSyncProvider)..start();
-  // Reavaliação de ontem/hoje e reagendamento (também cobre reinicialização
-  // do aparelho e atualização do app).
-  await container.read(routineEngineProvider).catchUp();
-  await sync.resync();
-  final launch = await notifications.launchResponse();
-  if (launch != null) actions.pending = launch;
+  final notificationsReady = await _optional('notificações', () async {
+    await notifications.init(onResponse: actions.handle);
+    return true;
+  });
+  // Reavaliação de ontem/hoje (também cobre reinicialização e atualização).
+  await _optional('catch-up', () => container.read(routineEngineProvider).catchUp());
+  if (notificationsReady == true) {
+    final sync = container.read(reminderSyncProvider)..start();
+    await _optional('lembretes', sync.resync);
+    final launch = await _optional('abertura por notificação', notifications.launchResponse);
+    if (launch != null) actions.pending = launch;
+  }
 
   runApp(UncontrolledProviderScope(container: container, child: OrthoLifeApp(actions: actions)));
+}
+
+/// Tela exibida quando o app não consegue abrir o banco de dados.
+class StartupErrorApp extends StatelessWidget {
+  const StartupErrorApp({super.key, required this.errorType, required this.onRetry});
+  final String errorType;
+  final Future<void> Function() onRetry;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          body: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                const Icon(Icons.error_outline, size: 64),
+                const SizedBox(height: 16),
+                const Text('Não foi possível iniciar o ORTHO LIFE',
+                    textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 12),
+                const Text('Seus dados não foram apagados. Tente novamente; se o problema continuar, '
+                    'reinicie o aparelho ou entre em contato com o suporte informando o código abaixo.',
+                    textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                SelectableText('Código: $errorType', textAlign: TextAlign.center),
+                const SizedBox(height: 24),
+                FilledButton(onPressed: onRetry, child: const Text('Tentar novamente')),
+              ]),
+            ),
+          ),
+        ),
+      );
 }

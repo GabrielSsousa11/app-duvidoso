@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recursos referenciados apenas por nome a partir do Dart (shrinkResources os removeria). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_ortho,@drawable/ic_launcher_foreground,@mipmap/ic_launcher" />

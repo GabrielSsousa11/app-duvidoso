@@ -1,0 +1,19 @@
+{
+  "@@locale": "pt",
+  "appTitle": "ORTHO LIFE",
+  "appTagline": "Smart Orthodontic Care",
+  "navHome": "Início",
+  "navTreatment": "Tratamento",
+  "navEvolution": "Evolução",
+  "navAchievements": "Conquistas",
+  "navProfile": "Perfil",
+  "greetingMorning": "Bom dia, {name}",
+  "@greetingMorning": {"placeholders": {"name": {"type": "String"}}},
+  "greetingAfternoon": "Boa tarde, {name}",
+  "@greetingAfternoon": {"placeholders": {"name": {"type": "String"}}},
+  "greetingEvening": "Boa noite, {name}",
+  "@greetingEvening": {"placeholders": {"name": {"type": "String"}}},
+  "unlockTitle": "ORTHO LIFE está bloqueado",
+  "unlockAction": "Desbloquear",
+  "unlockReason": "Confirme sua identidade para acessar seus dados de tratamento"
+}

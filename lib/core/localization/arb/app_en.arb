@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "ORTHO LIFE",
+  "appTagline": "Smart Orthodontic Care",
+  "navHome": "Home",
+  "navTreatment": "Treatment",
+  "navEvolution": "Progress",
+  "navAchievements": "Achievements",
+  "navProfile": "Profile",
+  "greetingMorning": "Good morning, {name}",
+  "greetingAfternoon": "Good afternoon, {name}",
+  "greetingEvening": "Good evening, {name}",
+  "unlockTitle": "ORTHO LIFE is locked",
+  "unlockAction": "Unlock",
+  "unlockReason": "Confirm your identity to access your treatment data"
+}

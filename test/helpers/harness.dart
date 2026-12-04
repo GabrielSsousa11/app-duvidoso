@@ -13,6 +13,7 @@ import 'package:ortho_life/features/gamification/data/routine_engine.dart';
 import 'package:ortho_life/features/hygiene/data/routine_repository.dart';
 import 'package:ortho_life/features/instructions/data/instruction_repository.dart';
 import 'package:ortho_life/features/profile/data/profile_repository.dart';
+import 'package:ortho_life/features/treatment_journey/data/journey_repository.dart';
 import 'package:ortho_life/features/wear/data/wear_repository.dart';
 
 /// Relógio controlável para testes.
@@ -45,6 +46,7 @@ class Harness {
   late final photos = PhotoRepository(db, files, audit, clock.call);
   late final discomfort = DiscomfortRepository(db, audit, clock.call);
   late final gamification = GamificationRepository(db, clock.call);
+  late final journey = JourneyRepository(db, audit, clock.call);
   late final engine = RoutineEngine(
     routine: routine,
     wear: wear,

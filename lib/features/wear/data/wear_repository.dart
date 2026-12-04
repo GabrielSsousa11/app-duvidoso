@@ -104,12 +104,13 @@ class WearRepository {
     await _audit.log('prescription.save', 'prescriptions', detail: kind.name);
   }
 
-  /// Meta vigente em um dia, considerando o histórico de versões.
+  /// Meta vigente em um dia, considerando o histórico de versões. Cada
+  /// versão vale a partir da data de início informada (ou do registro).
   static double? targetForDay(List<Prescription> history, WearKind kind, DateTime day) {
     final end = localDayInterval(day).end;
     Prescription? best;
     for (final p in history.where((p) => p.kind == kind.name)) {
-      if (p.createdAt.isAfter(end)) continue;
+      if ((p.startDate ?? p.createdAt).isAfter(end)) continue;
       if (p.supersededAt != null && !p.supersededAt!.isAfter(localDayInterval(day).start)) continue;
       if (best == null || p.version > best.version) best = p;
     }

@@ -1,0 +1,34 @@
+# Relatório de testes
+
+**Data:** 2026‑12‑04 · **Ambiente:** Linux (container), Flutter 3.50.1 / Dart 3.14
+
+| Verificação | Resultado |
+|---|---|
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **59 testes, todos aprovados** |
+| `flutter build apk --debug` | ver seção "Build Android" |
+
+## Cobertura por arquivo
+| Arquivo | Foco |
+|---|---|
+| unit/time_and_wear_test | intervalos, divisão à meia‑noite, sobreposição, adesão, validação |
+| unit/gamification_test | curva de níveis, streak com pausas, medalhas |
+| unit/missions_test | missões do dia, estado de higiene |
+| unit/reminder_planner_test | horário silencioso, categorias, consultas, trocas de elástico, sugestão |
+| unit/ics_test | exportação iCalendar |
+| unit/safety_rules_test | alertas do diário de desconforto |
+| unit/assistant_test | urgência, encaminhamento ao profissional, busca |
+| database/encryption_test | banco ilegível sem chave, chave errada rejeitada, AES‑GCM, EXIF |
+| database/engine_test | XP idempotente, desfazer, catch‑up, proteção de prescrição remota |
+| database/report_test | agregação do relatório |
+| database/privacy_test | exportação sem caminhos internos; exclusão de banco, arquivos e chaves |
+| database/sync_test | nada sai sem autorização, backoff, coalescência, lista branca |
+| widget/screens_smoke_test | documentos legais e portal profissional renderizam |
+
+## Não coberto (requer aparelho real)
+Entrega de notificações agendadas/após reboot, biometria, câmera, Keystore real,
+`FLAG_SECURE`, desempenho, acessibilidade com TalkBack.
+
+## Build Android
+O build depende do download de artefatos do Maven Central; neste ambiente o repositório
+respondeu **HTTP 429 (Too Many Requests)** repetidamente. Resultado atualizado abaixo.

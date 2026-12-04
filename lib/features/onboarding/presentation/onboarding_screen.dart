@@ -165,13 +165,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           await db.into(db.consentRecords).insert(ConsentRecordsCompanion.insert(
               id: newId(), consentType: c.$1, documentVersion: c.$2, granted: c.$3, at: now.toUtc()));
         }
+        final settings = ref.read(settingsRepositoryProvider);
+        await settings.setBool(SettingKeys.notifEnabled, _notifications);
+        await ref.read(gamificationRepositoryProvider).unlockItems(
+            mascotCatalog.where((i) => i.minLevel <= 1 && i.achievementId == null).map((i) => i.id));
+        // Por último e na mesma transação: só marca como concluído se tudo foi gravado.
+        await settings.setBool(SettingKeys.onboardingDone, true);
       });
-      final settings = ref.read(settingsRepositoryProvider);
-      await settings.setBool(SettingKeys.notifEnabled, _notifications);
-      if (_notifications) await ref.read(notificationServiceProvider).requestPermission();
-      await ref.read(gamificationRepositoryProvider).unlockItems(
-          mascotCatalog.where((i) => i.minLevel <= 1 && i.achievementId == null).map((i) => i.id));
-      await settings.setBool(SettingKeys.onboardingDone, true);
+      if (_notifications) {
+        // Melhor esforço: a permissão pode ser concedida depois em Configurações.
+        try {
+          await ref.read(notificationServiceProvider).requestPermission();
+        } on Object {
+          // ignorado
+        }
+      }
     } catch (e) {
       if (mounted) {
         setState(() => _saving = false);

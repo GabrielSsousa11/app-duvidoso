@@ -21,3 +21,20 @@
   antes de desenhar a interface. Adicionado `res/raw/keep.xml`.
 - Inicialização resiliente: falhas de notificações/lembretes não impedem a abertura;
   falha fatal (banco) mostra tela de erro com "Tentar novamente".
+
+## [1.0.0‑dev.2] — 2026‑12‑04 (auditoria geral)
+### Corrigido
+- Bloqueio por biometria podia reativar em loop com bloqueio "imediato".
+- Lembrete de fotografia nunca disparava (âncora deslizante) e resync concorrente podia perder lembretes.
+- Consulta: editar sem mudar o horário reagendava e reabria o status (comparação UTC × local).
+- Prescrição: nova versão valia um dia antes da data de início; início futuro deixava dias sem meta.
+- Registros de higiene duplicados ao concluir/desfazer/refazer.
+- Onboarding não era atômico (repetir após falha duplicava registros); agora tudo ou nada.
+- Fotos: cópias temporárias em texto claro no cache agora são apagadas; processamento em isolate;
+  anexos de desconforto removidos ao excluir o registro ou abandonar o formulário.
+- Painel não virava o dia à meia-noite com o app aberto; metas de ontem agora são reavaliadas ao parar o cronômetro.
+- Overflows de layout (dashboard, perfil, formulários, calendário, cronômetro, anéis) com fonte ampliada.
+- `prefs!` nulo no painel/medalhas antes do carregamento; aviso de localização Cupertino.
+### Adicionado
+- Testes de widget para todas as telas e fluxos principais (132 testes no total).
+- Tela de erro de inicialização com "Tentar novamente" e "Apagar dados e recomeçar".

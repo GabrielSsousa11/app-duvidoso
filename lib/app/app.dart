@@ -1,5 +1,5 @@
-// ignore: deprecated_member_use
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations, GlobalCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
@@ -80,7 +80,6 @@ class _OrthoLifeAppState extends ConsumerState<OrthoLifeApp> with WidgetsBinding
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
-        // ignore: deprecated_member_use
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: _router,

@@ -37,6 +37,7 @@ import 'package:ortho_life/features/wear/domain/wear_calculator.dart';
 import 'package:ortho_life/features/wear/presentation/bedtime_screen.dart';
 import 'package:ortho_life/features/wear/presentation/prescription_form_screen.dart';
 import 'package:ortho_life/features/wear/presentation/wear_screen.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:ortho_life/core/database/app_database.dart';
 import 'package:ortho_life/features/treatment/domain/device_type.dart';
@@ -154,6 +155,7 @@ void main() {
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
             ],
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),

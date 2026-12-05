@@ -17,7 +17,9 @@ enum XpActivity {
   appointmentAttended(100, 'Consulta realizada'),
   instructionRead(10, 'Leitura de nova orientação'),
   dailyRoutine(50, 'Rotina diária concluída'),
-  weeklyRoutine(200, 'Rotina semanal concluída');
+  weeklyRoutine(200, 'Rotina semanal concluída'),
+  elasticChallenge7(150, 'Desafio 7 Dias de Elásticos'),
+  elasticChallenge30(500, 'Desafio 30 Dias de Elásticos');
 
   const XpActivity(this.amount, this.label);
   final int amount;
@@ -43,6 +45,8 @@ abstract final class XpKeys {
   static String instruction(String id) => 'instruction:$id';
   static String daily(DateTime day) => 'daily:${dayKey(day)}';
   static String weekly(DateTime day) => 'weekly:${isoWeekKey(day)}';
+  static String elasticChallenge7(String weekKey) => 'challenge:elastic7:$weekKey';
+  static String elasticChallenge30(String runStartKey, int block) => 'challenge:elastic30:$runStartKey:$block';
 }
 
 /// Quantas trocas de elásticos por dia podem gerar XP, conforme a frequência

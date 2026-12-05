@@ -10,7 +10,11 @@ import '../core/providers.dart';
 import '../core/settings/settings_repository.dart';
 import '../core/theme/app_theme.dart';
 import '../core/utils/time_utils.dart';
+import '../features/adherence/data/adherence_repository.dart';
+import '../features/adherence/data/adherence_service.dart';
 import '../features/calendar/data/appointment_repository.dart';
+import '../features/elastics/domain/challenge_engine.dart';
+import '../features/elastics/domain/elastic_schedule_engine.dart';
 import '../features/discomfort/data/discomfort_repository.dart';
 import '../features/evolution/data/photo_repository.dart';
 import '../features/gamification/data/gamification_repository.dart';
@@ -49,6 +53,8 @@ final journeyRepositoryProvider =
     Provider((ref) => JourneyRepository(ref.watch(databaseProvider), ref.watch(auditProvider), _clock(ref)));
 final gamificationRepositoryProvider =
     Provider((ref) => GamificationRepository(ref.watch(databaseProvider), _clock(ref)));
+final adherenceRepositoryProvider =
+    Provider((ref) => AdherenceRepository(ref.watch(databaseProvider), _clock(ref)));
 
 final routineEngineProvider = Provider((ref) => RoutineEngine(
       routine: ref.watch(routineRepositoryProvider),
@@ -58,6 +64,7 @@ final routineEngineProvider = Provider((ref) => RoutineEngine(
       photos: ref.watch(photoRepositoryProvider),
       gamification: ref.watch(gamificationRepositoryProvider),
       now: _clock(ref),
+      adherenceRepo: ref.watch(adherenceRepositoryProvider),
     ));
 
 // ---------------- Preferências ----------------
@@ -166,6 +173,7 @@ final _todayTriggerProvider = StreamProvider<int>((ref) {
         db.xpTransactions,
         db.elasticReplacements,
         db.streakPauses,
+        db.hygieneLogs,
       ]))
       .map((_) => DateTime.now().microsecondsSinceEpoch);
 });
@@ -189,3 +197,39 @@ final weekSummaryProvider = FutureProvider<List<DaySnapshot>>((ref) async {
     for (var i = 6; i >= 0; i--) await engine.snapshot(DateTime(now.year, now.month, now.day - i)),
   ];
 });
+
+// ---------------- Adesão e Central de Elásticos ----------------
+
+/// Adesão de hoje (recalcula a cada mudança relevante e na virada do dia).
+final todayAdherenceProvider = FutureProvider<DayAdherence>((ref) async {
+  ref.watch(_todayTriggerProvider);
+  final now = ref.watch(clockProvider)();
+  return ref.watch(routineEngineProvider).adherence.day(now);
+});
+
+/// Estado do cartão de trocas. A contagem regressiva na tela é só exibição;
+/// a fonte da verdade são os horários persistidos.
+final elasticStatusProvider = FutureProvider<ElasticScheduleStatus>((ref) async {
+  ref.watch(_todayTriggerProvider);
+  return ref.watch(routineEngineProvider).elasticStatus();
+});
+
+/// Desafio 7 Dias de Elásticos (semana atual, segunda a domingo).
+final elasticWeekProvider = FutureProvider<WeeklyChallengeStatus>((ref) async {
+  ref.watch(_todayTriggerProvider);
+  final now = ref.watch(clockProvider)();
+  final monday = ChallengeEngine.mondayOf(now);
+  final days = await ref.watch(routineEngineProvider).adherence.range(monday, now);
+  final byKey = {for (final d in days) dayKey(d.day): d.elastic};
+  return ChallengeEngine.week(today: now, dayInput: (d) => byKey[dayKey(d)] ?? ChallengeDayInput(day: d));
+});
+
+/// Período do histórico de adesão (em dias).
+final adherenceRangeProvider = FutureProvider.family<List<DayAdherence>, int>((ref, days) async {
+  ref.watch(_todayTriggerProvider);
+  final now = ref.watch(clockProvider)();
+  return ref.watch(routineEngineProvider).adherence.range(DateTime(now.year, now.month, now.day - days + 1), now);
+});
+
+final inboxProvider = StreamProvider((ref) => ref.watch(adherenceRepositoryProvider).watchInbox());
+final unreadInboxProvider = StreamProvider<int>((ref) => ref.watch(adherenceRepositoryProvider).watchUnreadCount());

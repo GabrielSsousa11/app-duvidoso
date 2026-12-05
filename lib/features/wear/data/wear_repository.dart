@@ -22,6 +22,28 @@ abstract final class PrescriptionSource {
       };
 }
 
+/// Detalhes dos elásticos e do protocolo de troca (todos opcionais).
+class ElasticDetails {
+  const ElasticDetails({
+    this.type,
+    this.elasticClass,
+    this.size,
+    this.force,
+    this.positioning,
+    this.protocol,
+    this.slots,
+    this.changesPerDay,
+  });
+  final String? type;
+  final String? elasticClass;
+  final String? size;
+  final String? force;
+  final String? positioning;
+  final String? protocol;
+  final String? slots;
+  final int? changesPerDay;
+}
+
 class WearRepository {
   WearRepository(this._db, this._audit, this._now);
   final AppDatabase _db;
@@ -62,7 +84,16 @@ class WearRepository {
     String? notes,
     String source = PrescriptionSource.patientEntered,
     String? authorName,
+    ElasticDetails? elastic,
+    String status = 'active',
+    DateTime? endDate,
   }) async {
+    if (!const {'active', 'paused', 'suspended', 'completed'}.contains(status)) {
+      throw ArgumentError('Situação da prescrição inválida.');
+    }
+    if (elastic?.changesPerDay != null && (elastic!.changesPerDay! < 1 || elastic.changesPerDay! > 12)) {
+      throw ArgumentError('Quantidade de trocas por dia deve estar entre 1 e 12.');
+    }
     if (hoursPerDay != null && (hoursPerDay <= 0 || hoursPerDay > 24)) {
       throw ArgumentError('Horas por dia devem estar entre 0 e 24.');
     }
@@ -102,6 +133,16 @@ class WearRepository {
             source: source,
             authorName: Value(authorName),
             createdAt: now,
+            elasticType: Value(elastic?.type),
+            elasticClass: Value(elastic?.elasticClass),
+            elasticSize: Value(elastic?.size),
+            elasticForce: Value(elastic?.force),
+            positioning: Value(elastic?.positioning),
+            changeProtocol: Value(elastic?.protocol),
+            changeSlots: Value(elastic?.slots),
+            changesPerDay: Value(elastic?.changesPerDay),
+            status: Value(status),
+            endDate: Value(endDate?.toUtc()),
           ));
     });
     await _audit.log('prescription.save', 'prescriptions', detail: kind.name);
@@ -110,15 +151,23 @@ class WearRepository {
   /// Meta vigente em um dia, considerando o histórico de versões. Cada
   /// versão vale a partir da data de início informada (ou do registro).
   static double? targetForDay(List<Prescription> history, WearKind kind, DateTime day) {
-    final end = localDayInterval(day).end;
+    final p = prescriptionForDay(history, kind, day);
+    if (p == null || p.status != 'active') return null;
+    if (p.endDate != null && !p.endDate!.isAfter(localDayInterval(day).start)) return null;
+    return p.hoursPerDay;
+  }
+
+  /// Versão da prescrição vigente em um dia (qualquer situação).
+  static Prescription? prescriptionForDay(List<Prescription> history, WearKind kind, DateTime day) {
+    final w = localDayInterval(day);
     Prescription? best;
     for (final p in history.where((p) => p.kind == kind.name)) {
       // `end` é exclusivo (00:00 do dia seguinte): início nesse instante vale só a partir de amanhã.
-      if (!(p.startDate ?? p.createdAt).isBefore(end)) continue;
-      if (p.supersededAt != null && !p.supersededAt!.isAfter(localDayInterval(day).start)) continue;
+      if (!(p.startDate ?? p.createdAt).isBefore(w.end)) continue;
+      if (p.supersededAt != null && !p.supersededAt!.isAfter(w.start)) continue;
       if (best == null || p.version > best.version) best = p;
     }
-    return best?.hoursPerDay;
+    return best;
   }
 
   // ---------- Sessões ----------
@@ -209,19 +258,73 @@ class WearRepository {
 
   // ---------- Trocas de elásticos ----------
 
-  Future<void> logElasticReplacement({String? note}) => _db.into(_db.elasticReplacements).insert(
-      ElasticReplacementsCompanion.insert(id: newId(), at: _now().toUtc(), note: Value(note)));
+  /// Intervalo mínimo entre dois registros automáticos (toque duplo,
+  /// notificação + botão). Registros manuais com horário informado não usam.
+  static const duplicateWindow = Duration(minutes: 2);
+
+  /// Registra a troca. Retorna o id, ou `null` quando já existe um registro
+  /// nos últimos [duplicateWindow] (proteção contra cliques repetidos).
+  Future<String?> logElasticReplacement({
+    String? note,
+    String origin = 'button',
+    DateTime? at,
+    String? prescriptionId,
+  }) async {
+    final when = (at ?? _now()).toUtc();
+    if (at != null && at.isAfter(_now().add(const Duration(minutes: 1)))) {
+      throw ArgumentError('O horário da troca não pode estar no futuro.');
+    }
+    final id = await _db.transaction(() async {
+      if (at == null) {
+        final recent = await (_db.select(_db.elasticReplacements)
+              ..where((t) =>
+                  t.deletedAt.isNull() &
+                  t.at.isBiggerThanValue(when.subtract(duplicateWindow)) &
+                  t.at.isSmallerOrEqualValue(when.add(const Duration(seconds: 1))))
+              ..limit(1))
+            .getSingleOrNull();
+        if (recent != null) return null;
+      }
+      final id = newId();
+      await _db.into(_db.elasticReplacements).insert(ElasticReplacementsCompanion.insert(
+            id: id,
+            at: when,
+            note: Value(note),
+            origin: Value(at != null ? 'manual' : origin),
+            prescriptionId: Value(prescriptionId),
+          ));
+      return id;
+    });
+    if (id != null) await _audit.log('elastic.change', 'elastic_replacements', entityId: id);
+    return id;
+  }
+
+  Future<void> setReplacementXpKey(String id, String key) =>
+      (_db.update(_db.elasticReplacements)..where((t) => t.id.equals(id)))
+          .write(ElasticReplacementsCompanion(xpKey: Value(key)));
+
+  Future<ElasticReplacement?> replacementById(String id) =>
+      (_db.select(_db.elasticReplacements)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  /// Exclusão lógica (o histórico de correções é preservado).
+  Future<void> deleteReplacement(String id) async {
+    await (_db.update(_db.elasticReplacements)..where((t) => t.id.equals(id)))
+        .write(ElasticReplacementsCompanion(deletedAt: Value(_now().toUtc())));
+    await _audit.log('elastic.delete', 'elastic_replacements', entityId: id);
+  }
 
   Stream<List<ElasticReplacement>> watchReplacements(DateTime from) => (_db.select(_db.elasticReplacements)
-        ..where((t) => t.at.isBiggerOrEqualValue(from.toUtc()))
+        ..where((t) => t.deletedAt.isNull() & t.at.isBiggerOrEqualValue(from.toUtc()))
         ..orderBy([(t) => OrderingTerm.desc(t.at)]))
       .watch();
 
   Future<List<ElasticReplacement>> replacements(DateTime from, DateTime to) => (_db.select(_db.elasticReplacements)
-        ..where((t) => t.at.isBetweenValues(from.toUtc(), to.toUtc())))
+        ..where((t) => t.deletedAt.isNull() & t.at.isBiggerOrEqualValue(from.toUtc()) & t.at.isSmallerThanValue(to.toUtc()))
+        ..orderBy([(t) => OrderingTerm.asc(t.at)]))
       .get();
 
   Future<ElasticReplacement?> lastReplacement() => (_db.select(_db.elasticReplacements)
+        ..where((t) => t.deletedAt.isNull())
         ..orderBy([(t) => OrderingTerm.desc(t.at)])
         ..limit(1))
       .getSingleOrNull();

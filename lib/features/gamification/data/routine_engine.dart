@@ -1,4 +1,9 @@
+import '../../../core/database/app_database.dart';
 import '../../../core/utils/time_utils.dart';
+import '../../adherence/data/adherence_repository.dart';
+import '../../adherence/data/adherence_service.dart';
+import '../../elastics/domain/challenge_engine.dart';
+import '../../elastics/domain/elastic_schedule_engine.dart';
 import '../../calendar/data/appointment_repository.dart';
 import '../../dashboard/domain/missions.dart';
 import '../../evolution/data/photo_repository.dart';
@@ -31,14 +36,32 @@ class DaySnapshot {
 
 /// Resultado de uma ação do paciente, para feedback/celebração.
 class EngineOutcome {
-  const EngineOutcome({this.xpGained = 0, this.newAchievements = const [], this.levelUpTo});
+  const EngineOutcome({
+    this.xpGained = 0,
+    this.newAchievements = const [],
+    this.levelUpTo,
+    this.replacementId,
+    this.duplicate = false,
+    this.challengesCompleted = const [],
+  });
   final int xpGained;
   final List<String> newAchievements;
   final int? levelUpTo;
+
+  /// Troca de elásticos registrada nesta ação (para "Desfazer").
+  final String? replacementId;
+
+  /// A ação foi ignorada por ser repetida (toque duplo/registro em sequência).
+  final bool duplicate;
+  final List<String> challengesCompleted;
+
   EngineOutcome merge(EngineOutcome o) => EngineOutcome(
         xpGained: xpGained + o.xpGained,
         newAchievements: [...newAchievements, ...o.newAchievements],
         levelUpTo: o.levelUpTo ?? levelUpTo,
+        replacementId: o.replacementId ?? replacementId,
+        duplicate: duplicate || o.duplicate,
+        challengesCompleted: [...challengesCompleted, ...o.challengesCompleted],
       );
 }
 
@@ -60,6 +83,7 @@ class RoutineEngine {
     required this.photos,
     required this.gamification,
     required this.now,
+    this.adherenceRepo,
   });
   final RoutineRepository routine;
   final WearRepository wear;
@@ -68,6 +92,15 @@ class RoutineEngine {
   final PhotoRepository photos;
   final GamificationRepository gamification;
   final DateTime Function() now;
+  final AdherenceRepository? adherenceRepo;
+
+  late final adherence = AdherenceService(
+    wear: wear,
+    routine: routine,
+    gamification: gamification,
+    records: adherenceRepo,
+    now: now,
+  );
 
   Future<DaySnapshot> snapshot(DateTime day) async {
     final n = now();
@@ -160,28 +193,121 @@ class RoutineEngine {
 
   Future<void> undo(String taskKey, DateTime day) => routine.clearCompletion(taskKey, day);
 
-  /// Registra troca de elásticos; XP limitado à frequência prescrita.
-  Future<EngineOutcome> logElasticChange({bool fromRoutine = false}) async {
-    await wear.logElasticReplacement();
-    final day = now();
-    final w = localDayInterval(day);
+  /// Prescrição de elásticos vigente agora (ou `null`).
+  Future<Prescription?> activeElasticPrescription() async =>
+      WearRepository.prescriptionForDay(await wear.allPrescriptions(), WearKind.elastics, now());
+
+  /// Registra troca de elásticos. XP só para trocas programadas do dia (no
+  /// máximo a quantidade prescrita); trocas extras legítimas são registradas
+  /// sem XP. Toques repetidos em sequência não criam registros duplicados.
+  Future<EngineOutcome> logElasticChange({bool fromRoutine = false, String origin = 'button', DateTime? at}) async {
+    final p = await activeElasticPrescription();
+    final id = await wear.logElasticReplacement(origin: fromRoutine ? 'routine' : origin, at: at, prescriptionId: p?.id);
+    if (id == null) return const EngineOutcome(duplicate: true);
+    final when = at ?? now();
+    final w = localDayInterval(when);
     final count = (await wear.replacements(w.start, w.end)).length;
-    final p = (await wear.allPrescriptions())
-        .where((x) => x.kind == WearKind.elastics.name && x.supersededAt == null)
-        .firstOrNull;
-    final maxN = maxScoredElasticChanges(changeEveryHours: p?.changeEveryHours, hoursPerDay: p?.hoursPerDay);
-    var out = const EngineOutcome();
-    if (count <= maxN) {
-      out = await _award(XpGrant(XpActivity.elasticChange, XpKeys.elasticChange(day, count)));
+    final plan = (p != null && p.status == 'active') ? elasticPlanFor(p) : null;
+    final maxN = plan?.scheduledPerDay ?? 0;
+    var out = EngineOutcome(replacementId: id);
+    // Registros manuais retroativos não pontuam (evita XP por edição).
+    if (at == null && count <= maxN) {
+      final key = XpKeys.elasticChange(when, count);
+      final o = await _award(XpGrant(XpActivity.elasticChange, key));
+      if (o.xpGained > 0) await wear.setReplacementXpKey(id, key);
+      out = out.merge(o);
     }
-    if (!fromRoutine) {
+    if (!fromRoutine && at == null) {
       // Marca a tarefa de troca do dia, se existir, para não pedir duas vezes.
-      final items = (await routine.items()).map(toSpec).where((r) => r.kind == RoutineKind.elasticChange && r.scheduledOn(day));
-      final comps = {for (final c in await routine.completions(dayKey(day), dayKey(day))) c.taskKey};
+      final items = (await routine.items()).map(toSpec).where((r) => r.kind == RoutineKind.elasticChange && r.scheduledOn(when));
+      final comps = {for (final c in await routine.completions(dayKey(when), dayKey(when))) c.taskKey};
       final pending = items.where((r) => !comps.contains(r.taskKey)).firstOrNull;
-      if (pending != null) await routine.setCompletion(pending.taskKey, day, status: 'done');
+      if (pending != null) await routine.setCompletion(pending.taskKey, when, status: 'done');
     }
-    return out.merge(await checkDay(day));
+    return out.merge(await checkDay(when));
+  }
+
+  /// Desfaz uma troca recém-registrada: remove o registro (exclusão lógica) e
+  /// o XP concedido por ela. Refazer não gera XP em dobro (mesma chave).
+  Future<int> undoElasticChange(String replacementId) async {
+    final r = await wear.replacementById(replacementId);
+    if (r == null || r.deletedAt != null) return 0;
+    await wear.deleteReplacement(replacementId);
+    var revoked = 0;
+    if (r.xpKey != null) revoked = await gamification.revoke(r.xpKey!);
+    if (r.origin != 'routine' && r.origin != 'manual') {
+      final day = r.at.toLocal();
+      final w = localDayInterval(day);
+      final remaining = (await wear.replacements(w.start, w.end)).length;
+      final items = (await routine.items()).map(toSpec).where((i) => i.kind == RoutineKind.elasticChange && i.scheduledOn(day)).toList();
+      final comps = {for (final c in await routine.completions(dayKey(day), dayKey(day))) if (c.status == 'done') c.taskKey};
+      final done = items.where((i) => comps.contains(i.taskKey)).toList();
+      if (done.length > remaining) await routine.clearCompletion(done.last.taskKey, day);
+    }
+    return revoked;
+  }
+
+  /// Estado atual do cartão de trocas (calculado de timestamps persistidos).
+  Future<ElasticScheduleStatus> elasticStatus() async {
+    final n = now();
+    final p = await activeElasticPrescription();
+    final plan = elasticPlanFor(p);
+    final recent = await wear.replacements(DateTime(n.year, n.month, n.day - 2), n.add(const Duration(minutes: 1)));
+    final last = await wear.lastReplacement();
+    final changes = {...recent.map((r) => r.at.toLocal()), if (last != null) last.at.toLocal()}.toList();
+    return ElasticScheduleEngine.evaluate(plan: plan, changes: changes, now: n);
+  }
+
+  /// Avalia os desafios de elásticos (semana atual e sequência de 30 dias).
+  Future<EngineOutcome> evaluateElasticChallenges(DateTime day) async {
+    final t = startOfLocalDay(day);
+    final monday = ChallengeEngine.mondayOf(t);
+    final from = DateTime(t.year, t.month, t.day - 60).isBefore(monday) ? DateTime(t.year, t.month, t.day - 60) : monday;
+    final days = await adherence.range(from, t);
+    final byKey = {for (final d in days) dayKey(d.day): d.elastic};
+    ChallengeDayInput input(DateTime d) => byKey[dayKey(d)] ?? ChallengeDayInput(day: d);
+    if (!days.any((d) => d.elastic.hasPrescription)) return const EngineOutcome();
+
+    var out = const EngineOutcome();
+    final week = ChallengeEngine.week(today: t, dayInput: input);
+    await adherenceRepo?.saveChallenge(
+      challengeId: 'elastic7',
+      periodKey: week.periodKey,
+      startDay: dayKey(week.weekStart),
+      endDay: dayKey(DateTime(monday.year, monday.month, monday.day + 6)),
+      daysMet: week.metCount,
+      daysRequired: WeeklyChallengeStatus.required,
+      completed: week.completed,
+    );
+    if (week.completed) {
+      final o = await _award(XpGrant(XpActivity.elasticChallenge7, XpKeys.elasticChallenge7(week.periodKey)));
+      if (o.xpGained > 0) {
+        out = out.merge(o).merge(const EngineOutcome(challengesCompleted: ['elastic7']));
+        await adherenceRepo?.addInbox(
+          kind: 'challenge',
+          title: 'Desafio 7 Dias de Elásticos concluído',
+          body: '+${XpActivity.elasticChallenge7.amount} XP',
+          route: '/elastics',
+          dedupeKey: 'elastic7:${week.periodKey}',
+        );
+      }
+    }
+    final run = ChallengeEngine.currentRun(today: t, dayInput: input, lookbackDays: 60);
+    if (run.start != null && run.length >= 30) {
+      final block = run.length ~/ 30;
+      final o = await _award(XpGrant(XpActivity.elasticChallenge30, XpKeys.elasticChallenge30(dayKey(run.start!), block)));
+      await adherenceRepo?.saveChallenge(
+        challengeId: 'elastic30',
+        periodKey: '${dayKey(run.start!)}:$block',
+        startDay: dayKey(run.start!),
+        endDay: dayKey(t),
+        daysMet: run.length,
+        daysRequired: 30 * block,
+        completed: true,
+      );
+      if (o.xpGained > 0) out = out.merge(o).merge(const EngineOutcome(challengesCompleted: ['elastic30']));
+    }
+    return out;
   }
 
   Future<EngineOutcome> onInstructionRead(String id) async {
@@ -230,6 +356,10 @@ class RoutineEngine {
         out = out.merge(await _award(XpGrant(XpActivity.weeklyRoutine, XpKeys.weekly(day))));
       }
     }
+    if (adherenceRepo != null) {
+      await adherence.persist([await adherence.day(day)]);
+    }
+    out = out.merge(await evaluateElasticChallenges(day));
     return out.merge(await evaluateAchievements());
   }
 
@@ -283,13 +413,25 @@ class RoutineEngine {
       instructionsTotal: instr.length,
       instructionsRead: instr.where((i) => i.readAt != null).length,
       completePhotoSets: PhotoRepository.completeSets(await photos.all()),
+      elasticChallengesWeekly: (await gamification.keysWithPrefix('challenge:elastic7:')).length,
+      elasticChallengesMonthly: (await gamification.keysWithPrefix('challenge:elastic30:')).length,
     );
   }
 
   Future<EngineOutcome> evaluateAchievements() async {
     final already = await gamification.unlockedIds();
     final fresh = newlyUnlocked(await stats(), already);
-    if (fresh.isNotEmpty) await gamification.unlock(fresh);
+    if (fresh.isNotEmpty) {
+      await gamification.unlock(fresh);
+      for (final id in fresh) {
+        await adherenceRepo?.addInbox(
+          kind: 'achievement',
+          title: 'Nova medalha: ${achievementById(id)?.title ?? id}',
+          route: '/achievements',
+          dedupeKey: 'medal:$id',
+        );
+      }
+    }
     final level = levelFromTotalXp(await gamification.totalXp()).level;
     final all = {...already, ...fresh};
     await gamification.unlockItems(

@@ -25,6 +25,14 @@ class GamificationRepository {
     return inserted != null;
   }
 
+  /// Desfaz uma concessão recém-feita (ex.: "Desfazer" logo após registrar a
+  /// troca). Refazer a ação concede de novo pela mesma chave: nunca duplica.
+  Future<int> revoke(String key) async {
+    final rows = await (_db.select(_db.xpTransactions)..where((t) => t.idempotencyKey.equals(key))).get();
+    await (_db.delete(_db.xpTransactions)..where((t) => t.idempotencyKey.equals(key))).go();
+    return rows.fold<int>(0, (a, r) => a + r.amount);
+  }
+
   Future<bool> hasKey(String key) async =>
       (await (_db.select(_db.xpTransactions)..where((t) => t.idempotencyKey.equals(key))).getSingleOrNull()) != null;
 

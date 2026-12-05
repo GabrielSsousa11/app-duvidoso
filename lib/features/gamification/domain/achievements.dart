@@ -24,6 +24,8 @@ class AchievementStats {
     this.instructionsTotal = 0,
     this.instructionsRead = 0,
     this.completePhotoSets = 0,
+    this.elasticChallengesWeekly = 0,
+    this.elasticChallengesMonthly = 0,
   });
   final int dailyRoutineDays;
   final int hygieneBestStreak;
@@ -35,6 +37,8 @@ class AchievementStats {
   final int instructionsTotal;
   final int instructionsRead;
   final int completePhotoSets;
+  final int elasticChallengesWeekly;
+  final int elasticChallengesMonthly;
 }
 
 class AchievementDef {
@@ -72,9 +76,15 @@ final List<AchievementDef> achievementCatalog = [
   ),
   AchievementDef(
     id: 'mestre_elasticos', title: 'Mestre dos Elásticos',
-    description: 'Cumprir a meta prescrita de elásticos por 7 dias consecutivos.',
+    description: 'Cumprir a meta prescrita de elásticos por 7 dias consecutivos (ou concluir o Desafio 7 Dias).',
     rarity: Rarity.rare, target: 7,
-    progress: (s) => s.elasticBestRun,
+    progress: (s) => s.elasticChallengesWeekly > 0 && s.elasticBestRun < 7 ? 7 : s.elasticBestRun,
+  ),
+  AchievementDef(
+    id: 'elasticos_30', title: 'Constância Elástica',
+    description: 'Concluir o Desafio 30 Dias de Elásticos.',
+    rarity: Rarity.epic, target: 1,
+    progress: (s) => s.elasticChallengesMonthly,
   ),
   AchievementDef(
     id: 'disciplina_ouro', title: 'Disciplina de Ouro',

@@ -5,6 +5,7 @@ import 'package:ortho_life/core/database/app_database.dart';
 import 'package:ortho_life/core/database/database_opener.dart';
 import 'package:ortho_life/core/security/key_manager.dart';
 import 'package:ortho_life/core/security/secure_file_store.dart';
+import 'package:ortho_life/features/adherence/data/adherence_repository.dart';
 import 'package:ortho_life/features/calendar/data/appointment_repository.dart';
 import 'package:ortho_life/features/discomfort/data/discomfort_repository.dart';
 import 'package:ortho_life/features/evolution/data/photo_repository.dart';
@@ -47,6 +48,7 @@ class Harness {
   late final discomfort = DiscomfortRepository(db, audit, clock.call);
   late final gamification = GamificationRepository(db, clock.call);
   late final journey = JourneyRepository(db, audit, clock.call);
+  late final adherence = AdherenceRepository(db, clock.call);
   late final engine = RoutineEngine(
     routine: routine,
     wear: wear,
@@ -55,6 +57,7 @@ class Harness {
     photos: photos,
     gamification: gamification,
     now: clock.call,
+    adherenceRepo: adherence,
   );
 
   Future<void> dispose() async {

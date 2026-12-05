@@ -4,6 +4,8 @@ import 'package:drift/drift.dart' show TableUpdateQuery;
 import '../../features/calendar/data/appointment_repository.dart';
 import '../../features/evolution/data/photo_repository.dart';
 import '../../features/hygiene/data/routine_repository.dart';
+import '../../features/adherence/data/adherence_service.dart';
+import '../../features/elastics/domain/elastic_schedule_engine.dart';
 import '../../features/wear/data/wear_repository.dart';
 import '../../features/wear/domain/wear_calculator.dart';
 import '../database/app_database.dart';
@@ -94,10 +96,14 @@ class ReminderSync {
     final n = now();
     final items = await routine.items();
     final appts = (await appointments.all()).where((a) => a.status == 'scheduled' && a.startAt.isAfter(n.toUtc()));
-    final pres = (await wear.allPrescriptions())
-        .where((p) => p.kind == WearKind.elastics.name && p.supersededAt == null)
-        .firstOrNull;
+    final pres = WearRepository.prescriptionForDay(await wear.allPrescriptions(), WearKind.elastics, n);
     final last = await wear.lastReplacement();
+    final recent = await wear.replacements(DateTime(n.year, n.month, n.day - 1), n.add(const Duration(days: 2)));
+    final upcoming = ElasticScheduleEngine.upcoming(
+      plan: elasticPlanFor(pres),
+      changes: {...recent.map((r) => r.at.toLocal()), if (last != null) last.at.toLocal()}.toList(),
+      now: n,
+    );
     final allPhotos = await photos.all();
     // Sem fotos, a âncora é a criação do perfil (estável). Usar "agora"
     // empurraria o lembrete para frente a cada abertura do app.
@@ -126,8 +132,7 @@ class ReminderSync {
             offsetsMinutes: a.reminderOffsets.split(',').map(int.tryParse).whereType<int>().toList(),
           ),
       ],
-      lastElasticChange: last?.at.toLocal(),
-      elasticChangeEveryHours: pres?.changeEveryHours,
+      elasticUpcoming: upcoming.map((u) => u.at).toList(),
       lastPhoto: allPhotos.isEmpty ? profileCreated?.toLocal() : allPhotos.last.takenAt.toLocal(),
     );
     // Notificações discretas por padrão (Segurança e acesso).
@@ -147,8 +152,4 @@ class ReminderSync {
     _debounce?.cancel();
     _sub?.cancel();
   }
-}
-
-extension<T> on Iterable<T> {
-  T? get firstOrNull => isEmpty ? null : first;
 }

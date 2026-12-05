@@ -8,6 +8,7 @@ IconData achievementIcon(String id) => switch (id) {
       'primeiros_passos' => Icons.flag_rounded,
       'sorriso_em_chamas' => Icons.local_fire_department_rounded,
       'mestre_elasticos' => Icons.all_inclusive_rounded,
+      'elasticos_30' => Icons.military_tech_rounded,
       'disciplina_ouro' => Icons.workspace_premium_rounded,
       'guardiao_noturno' => Icons.nightlight_round,
       'mestre_contencao' => Icons.shield_rounded,

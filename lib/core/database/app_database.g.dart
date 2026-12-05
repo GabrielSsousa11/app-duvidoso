@@ -1419,6 +1419,115 @@ class $PrescriptionsTable extends Prescriptions
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _elasticTypeMeta = const VerificationMeta(
+    'elasticType',
+  );
+  @override
+  late final GeneratedColumn<String> elasticType = GeneratedColumn<String>(
+    'elastic_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _elasticClassMeta = const VerificationMeta(
+    'elasticClass',
+  );
+  @override
+  late final GeneratedColumn<String> elasticClass = GeneratedColumn<String>(
+    'elastic_class',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _elasticSizeMeta = const VerificationMeta(
+    'elasticSize',
+  );
+  @override
+  late final GeneratedColumn<String> elasticSize = GeneratedColumn<String>(
+    'elastic_size',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _elasticForceMeta = const VerificationMeta(
+    'elasticForce',
+  );
+  @override
+  late final GeneratedColumn<String> elasticForce = GeneratedColumn<String>(
+    'elastic_force',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _positioningMeta = const VerificationMeta(
+    'positioning',
+  );
+  @override
+  late final GeneratedColumn<String> positioning = GeneratedColumn<String>(
+    'positioning',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _changeProtocolMeta = const VerificationMeta(
+    'changeProtocol',
+  );
+  @override
+  late final GeneratedColumn<String> changeProtocol = GeneratedColumn<String>(
+    'change_protocol',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _changeSlotsMeta = const VerificationMeta(
+    'changeSlots',
+  );
+  @override
+  late final GeneratedColumn<String> changeSlots = GeneratedColumn<String>(
+    'change_slots',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _changesPerDayMeta = const VerificationMeta(
+    'changesPerDay',
+  );
+  @override
+  late final GeneratedColumn<int> changesPerDay = GeneratedColumn<int>(
+    'changes_per_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endDate = GeneratedColumn<DateTime>(
+    'end_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1436,6 +1545,16 @@ class $PrescriptionsTable extends Prescriptions
     authorName,
     createdAt,
     supersededAt,
+    elasticType,
+    elasticClass,
+    elasticSize,
+    elasticForce,
+    positioning,
+    changeProtocol,
+    changeSlots,
+    changesPerDay,
+    status,
+    endDate,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1558,6 +1677,90 @@ class $PrescriptionsTable extends Prescriptions
         ),
       );
     }
+    if (data.containsKey('elastic_type')) {
+      context.handle(
+        _elasticTypeMeta,
+        elasticType.isAcceptableOrUnknown(
+          data['elastic_type']!,
+          _elasticTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('elastic_class')) {
+      context.handle(
+        _elasticClassMeta,
+        elasticClass.isAcceptableOrUnknown(
+          data['elastic_class']!,
+          _elasticClassMeta,
+        ),
+      );
+    }
+    if (data.containsKey('elastic_size')) {
+      context.handle(
+        _elasticSizeMeta,
+        elasticSize.isAcceptableOrUnknown(
+          data['elastic_size']!,
+          _elasticSizeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('elastic_force')) {
+      context.handle(
+        _elasticForceMeta,
+        elasticForce.isAcceptableOrUnknown(
+          data['elastic_force']!,
+          _elasticForceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('positioning')) {
+      context.handle(
+        _positioningMeta,
+        positioning.isAcceptableOrUnknown(
+          data['positioning']!,
+          _positioningMeta,
+        ),
+      );
+    }
+    if (data.containsKey('change_protocol')) {
+      context.handle(
+        _changeProtocolMeta,
+        changeProtocol.isAcceptableOrUnknown(
+          data['change_protocol']!,
+          _changeProtocolMeta,
+        ),
+      );
+    }
+    if (data.containsKey('change_slots')) {
+      context.handle(
+        _changeSlotsMeta,
+        changeSlots.isAcceptableOrUnknown(
+          data['change_slots']!,
+          _changeSlotsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('changes_per_day')) {
+      context.handle(
+        _changesPerDayMeta,
+        changesPerDay.isAcceptableOrUnknown(
+          data['changes_per_day']!,
+          _changesPerDayMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    }
     return context;
   }
 
@@ -1627,6 +1830,46 @@ class $PrescriptionsTable extends Prescriptions
         DriftSqlType.dateTime,
         data['${effectivePrefix}superseded_at'],
       ),
+      elasticType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}elastic_type'],
+      ),
+      elasticClass: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}elastic_class'],
+      ),
+      elasticSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}elastic_size'],
+      ),
+      elasticForce: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}elastic_force'],
+      ),
+      positioning: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}positioning'],
+      ),
+      changeProtocol: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}change_protocol'],
+      ),
+      changeSlots: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}change_slots'],
+      ),
+      changesPerDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changes_per_day'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end_date'],
+      ),
     );
   }
 
@@ -1652,6 +1895,16 @@ class Prescription extends DataClass implements Insertable<Prescription> {
   final String? authorName;
   final DateTime createdAt;
   final DateTime? supersededAt;
+  final String? elasticType;
+  final String? elasticClass;
+  final String? elasticSize;
+  final String? elasticForce;
+  final String? positioning;
+  final String? changeProtocol;
+  final String? changeSlots;
+  final int? changesPerDay;
+  final String status;
+  final DateTime? endDate;
   const Prescription({
     required this.id,
     required this.seriesId,
@@ -1668,6 +1921,16 @@ class Prescription extends DataClass implements Insertable<Prescription> {
     this.authorName,
     required this.createdAt,
     this.supersededAt,
+    this.elasticType,
+    this.elasticClass,
+    this.elasticSize,
+    this.elasticForce,
+    this.positioning,
+    this.changeProtocol,
+    this.changeSlots,
+    this.changesPerDay,
+    required this.status,
+    this.endDate,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1704,6 +1967,34 @@ class Prescription extends DataClass implements Insertable<Prescription> {
     map['created_at'] = Variable<DateTime>(createdAt);
     if (!nullToAbsent || supersededAt != null) {
       map['superseded_at'] = Variable<DateTime>(supersededAt);
+    }
+    if (!nullToAbsent || elasticType != null) {
+      map['elastic_type'] = Variable<String>(elasticType);
+    }
+    if (!nullToAbsent || elasticClass != null) {
+      map['elastic_class'] = Variable<String>(elasticClass);
+    }
+    if (!nullToAbsent || elasticSize != null) {
+      map['elastic_size'] = Variable<String>(elasticSize);
+    }
+    if (!nullToAbsent || elasticForce != null) {
+      map['elastic_force'] = Variable<String>(elasticForce);
+    }
+    if (!nullToAbsent || positioning != null) {
+      map['positioning'] = Variable<String>(positioning);
+    }
+    if (!nullToAbsent || changeProtocol != null) {
+      map['change_protocol'] = Variable<String>(changeProtocol);
+    }
+    if (!nullToAbsent || changeSlots != null) {
+      map['change_slots'] = Variable<String>(changeSlots);
+    }
+    if (!nullToAbsent || changesPerDay != null) {
+      map['changes_per_day'] = Variable<int>(changesPerDay);
+    }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<DateTime>(endDate);
     }
     return map;
   }
@@ -1743,6 +2034,34 @@ class Prescription extends DataClass implements Insertable<Prescription> {
       supersededAt: supersededAt == null && nullToAbsent
           ? const Value.absent()
           : Value(supersededAt),
+      elasticType: elasticType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(elasticType),
+      elasticClass: elasticClass == null && nullToAbsent
+          ? const Value.absent()
+          : Value(elasticClass),
+      elasticSize: elasticSize == null && nullToAbsent
+          ? const Value.absent()
+          : Value(elasticSize),
+      elasticForce: elasticForce == null && nullToAbsent
+          ? const Value.absent()
+          : Value(elasticForce),
+      positioning: positioning == null && nullToAbsent
+          ? const Value.absent()
+          : Value(positioning),
+      changeProtocol: changeProtocol == null && nullToAbsent
+          ? const Value.absent()
+          : Value(changeProtocol),
+      changeSlots: changeSlots == null && nullToAbsent
+          ? const Value.absent()
+          : Value(changeSlots),
+      changesPerDay: changesPerDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(changesPerDay),
+      status: Value(status),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
     );
   }
 
@@ -1767,6 +2086,16 @@ class Prescription extends DataClass implements Insertable<Prescription> {
       authorName: serializer.fromJson<String?>(json['authorName']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       supersededAt: serializer.fromJson<DateTime?>(json['supersededAt']),
+      elasticType: serializer.fromJson<String?>(json['elasticType']),
+      elasticClass: serializer.fromJson<String?>(json['elasticClass']),
+      elasticSize: serializer.fromJson<String?>(json['elasticSize']),
+      elasticForce: serializer.fromJson<String?>(json['elasticForce']),
+      positioning: serializer.fromJson<String?>(json['positioning']),
+      changeProtocol: serializer.fromJson<String?>(json['changeProtocol']),
+      changeSlots: serializer.fromJson<String?>(json['changeSlots']),
+      changesPerDay: serializer.fromJson<int?>(json['changesPerDay']),
+      status: serializer.fromJson<String>(json['status']),
+      endDate: serializer.fromJson<DateTime?>(json['endDate']),
     );
   }
   @override
@@ -1788,6 +2117,16 @@ class Prescription extends DataClass implements Insertable<Prescription> {
       'authorName': serializer.toJson<String?>(authorName),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'supersededAt': serializer.toJson<DateTime?>(supersededAt),
+      'elasticType': serializer.toJson<String?>(elasticType),
+      'elasticClass': serializer.toJson<String?>(elasticClass),
+      'elasticSize': serializer.toJson<String?>(elasticSize),
+      'elasticForce': serializer.toJson<String?>(elasticForce),
+      'positioning': serializer.toJson<String?>(positioning),
+      'changeProtocol': serializer.toJson<String?>(changeProtocol),
+      'changeSlots': serializer.toJson<String?>(changeSlots),
+      'changesPerDay': serializer.toJson<int?>(changesPerDay),
+      'status': serializer.toJson<String>(status),
+      'endDate': serializer.toJson<DateTime?>(endDate),
     };
   }
 
@@ -1807,6 +2146,16 @@ class Prescription extends DataClass implements Insertable<Prescription> {
     Value<String?> authorName = const Value.absent(),
     DateTime? createdAt,
     Value<DateTime?> supersededAt = const Value.absent(),
+    Value<String?> elasticType = const Value.absent(),
+    Value<String?> elasticClass = const Value.absent(),
+    Value<String?> elasticSize = const Value.absent(),
+    Value<String?> elasticForce = const Value.absent(),
+    Value<String?> positioning = const Value.absent(),
+    Value<String?> changeProtocol = const Value.absent(),
+    Value<String?> changeSlots = const Value.absent(),
+    Value<int?> changesPerDay = const Value.absent(),
+    String? status,
+    Value<DateTime?> endDate = const Value.absent(),
   }) => Prescription(
     id: id ?? this.id,
     seriesId: seriesId ?? this.seriesId,
@@ -1825,6 +2174,20 @@ class Prescription extends DataClass implements Insertable<Prescription> {
     authorName: authorName.present ? authorName.value : this.authorName,
     createdAt: createdAt ?? this.createdAt,
     supersededAt: supersededAt.present ? supersededAt.value : this.supersededAt,
+    elasticType: elasticType.present ? elasticType.value : this.elasticType,
+    elasticClass: elasticClass.present ? elasticClass.value : this.elasticClass,
+    elasticSize: elasticSize.present ? elasticSize.value : this.elasticSize,
+    elasticForce: elasticForce.present ? elasticForce.value : this.elasticForce,
+    positioning: positioning.present ? positioning.value : this.positioning,
+    changeProtocol: changeProtocol.present
+        ? changeProtocol.value
+        : this.changeProtocol,
+    changeSlots: changeSlots.present ? changeSlots.value : this.changeSlots,
+    changesPerDay: changesPerDay.present
+        ? changesPerDay.value
+        : this.changesPerDay,
+    status: status ?? this.status,
+    endDate: endDate.present ? endDate.value : this.endDate,
   );
   Prescription copyWithCompanion(PrescriptionsCompanion data) {
     return Prescription(
@@ -1857,6 +2220,32 @@ class Prescription extends DataClass implements Insertable<Prescription> {
       supersededAt: data.supersededAt.present
           ? data.supersededAt.value
           : this.supersededAt,
+      elasticType: data.elasticType.present
+          ? data.elasticType.value
+          : this.elasticType,
+      elasticClass: data.elasticClass.present
+          ? data.elasticClass.value
+          : this.elasticClass,
+      elasticSize: data.elasticSize.present
+          ? data.elasticSize.value
+          : this.elasticSize,
+      elasticForce: data.elasticForce.present
+          ? data.elasticForce.value
+          : this.elasticForce,
+      positioning: data.positioning.present
+          ? data.positioning.value
+          : this.positioning,
+      changeProtocol: data.changeProtocol.present
+          ? data.changeProtocol.value
+          : this.changeProtocol,
+      changeSlots: data.changeSlots.present
+          ? data.changeSlots.value
+          : this.changeSlots,
+      changesPerDay: data.changesPerDay.present
+          ? data.changesPerDay.value
+          : this.changesPerDay,
+      status: data.status.present ? data.status.value : this.status,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
     );
   }
 
@@ -1877,13 +2266,23 @@ class Prescription extends DataClass implements Insertable<Prescription> {
           ..write('source: $source, ')
           ..write('authorName: $authorName, ')
           ..write('createdAt: $createdAt, ')
-          ..write('supersededAt: $supersededAt')
+          ..write('supersededAt: $supersededAt, ')
+          ..write('elasticType: $elasticType, ')
+          ..write('elasticClass: $elasticClass, ')
+          ..write('elasticSize: $elasticSize, ')
+          ..write('elasticForce: $elasticForce, ')
+          ..write('positioning: $positioning, ')
+          ..write('changeProtocol: $changeProtocol, ')
+          ..write('changeSlots: $changeSlots, ')
+          ..write('changesPerDay: $changesPerDay, ')
+          ..write('status: $status, ')
+          ..write('endDate: $endDate')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     seriesId,
     version,
@@ -1899,7 +2298,17 @@ class Prescription extends DataClass implements Insertable<Prescription> {
     authorName,
     createdAt,
     supersededAt,
-  );
+    elasticType,
+    elasticClass,
+    elasticSize,
+    elasticForce,
+    positioning,
+    changeProtocol,
+    changeSlots,
+    changesPerDay,
+    status,
+    endDate,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1918,7 +2327,17 @@ class Prescription extends DataClass implements Insertable<Prescription> {
           other.source == this.source &&
           other.authorName == this.authorName &&
           other.createdAt == this.createdAt &&
-          other.supersededAt == this.supersededAt);
+          other.supersededAt == this.supersededAt &&
+          other.elasticType == this.elasticType &&
+          other.elasticClass == this.elasticClass &&
+          other.elasticSize == this.elasticSize &&
+          other.elasticForce == this.elasticForce &&
+          other.positioning == this.positioning &&
+          other.changeProtocol == this.changeProtocol &&
+          other.changeSlots == this.changeSlots &&
+          other.changesPerDay == this.changesPerDay &&
+          other.status == this.status &&
+          other.endDate == this.endDate);
 }
 
 class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
@@ -1937,6 +2356,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
   final Value<String?> authorName;
   final Value<DateTime> createdAt;
   final Value<DateTime?> supersededAt;
+  final Value<String?> elasticType;
+  final Value<String?> elasticClass;
+  final Value<String?> elasticSize;
+  final Value<String?> elasticForce;
+  final Value<String?> positioning;
+  final Value<String?> changeProtocol;
+  final Value<String?> changeSlots;
+  final Value<int?> changesPerDay;
+  final Value<String> status;
+  final Value<DateTime?> endDate;
   final Value<int> rowid;
   const PrescriptionsCompanion({
     this.id = const Value.absent(),
@@ -1954,6 +2383,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
     this.authorName = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.supersededAt = const Value.absent(),
+    this.elasticType = const Value.absent(),
+    this.elasticClass = const Value.absent(),
+    this.elasticSize = const Value.absent(),
+    this.elasticForce = const Value.absent(),
+    this.positioning = const Value.absent(),
+    this.changeProtocol = const Value.absent(),
+    this.changeSlots = const Value.absent(),
+    this.changesPerDay = const Value.absent(),
+    this.status = const Value.absent(),
+    this.endDate = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PrescriptionsCompanion.insert({
@@ -1972,6 +2411,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
     this.authorName = const Value.absent(),
     required DateTime createdAt,
     this.supersededAt = const Value.absent(),
+    this.elasticType = const Value.absent(),
+    this.elasticClass = const Value.absent(),
+    this.elasticSize = const Value.absent(),
+    this.elasticForce = const Value.absent(),
+    this.positioning = const Value.absent(),
+    this.changeProtocol = const Value.absent(),
+    this.changeSlots = const Value.absent(),
+    this.changesPerDay = const Value.absent(),
+    this.status = const Value.absent(),
+    this.endDate = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        seriesId = Value(seriesId),
@@ -1994,6 +2443,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
     Expression<String>? authorName,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? supersededAt,
+    Expression<String>? elasticType,
+    Expression<String>? elasticClass,
+    Expression<String>? elasticSize,
+    Expression<String>? elasticForce,
+    Expression<String>? positioning,
+    Expression<String>? changeProtocol,
+    Expression<String>? changeSlots,
+    Expression<int>? changesPerDay,
+    Expression<String>? status,
+    Expression<DateTime>? endDate,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2012,6 +2471,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
       if (authorName != null) 'author_name': authorName,
       if (createdAt != null) 'created_at': createdAt,
       if (supersededAt != null) 'superseded_at': supersededAt,
+      if (elasticType != null) 'elastic_type': elasticType,
+      if (elasticClass != null) 'elastic_class': elasticClass,
+      if (elasticSize != null) 'elastic_size': elasticSize,
+      if (elasticForce != null) 'elastic_force': elasticForce,
+      if (positioning != null) 'positioning': positioning,
+      if (changeProtocol != null) 'change_protocol': changeProtocol,
+      if (changeSlots != null) 'change_slots': changeSlots,
+      if (changesPerDay != null) 'changes_per_day': changesPerDay,
+      if (status != null) 'status': status,
+      if (endDate != null) 'end_date': endDate,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2032,6 +2501,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
     Value<String?>? authorName,
     Value<DateTime>? createdAt,
     Value<DateTime?>? supersededAt,
+    Value<String?>? elasticType,
+    Value<String?>? elasticClass,
+    Value<String?>? elasticSize,
+    Value<String?>? elasticForce,
+    Value<String?>? positioning,
+    Value<String?>? changeProtocol,
+    Value<String?>? changeSlots,
+    Value<int?>? changesPerDay,
+    Value<String>? status,
+    Value<DateTime?>? endDate,
     Value<int>? rowid,
   }) {
     return PrescriptionsCompanion(
@@ -2050,6 +2529,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
       authorName: authorName ?? this.authorName,
       createdAt: createdAt ?? this.createdAt,
       supersededAt: supersededAt ?? this.supersededAt,
+      elasticType: elasticType ?? this.elasticType,
+      elasticClass: elasticClass ?? this.elasticClass,
+      elasticSize: elasticSize ?? this.elasticSize,
+      elasticForce: elasticForce ?? this.elasticForce,
+      positioning: positioning ?? this.positioning,
+      changeProtocol: changeProtocol ?? this.changeProtocol,
+      changeSlots: changeSlots ?? this.changeSlots,
+      changesPerDay: changesPerDay ?? this.changesPerDay,
+      status: status ?? this.status,
+      endDate: endDate ?? this.endDate,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2102,6 +2591,36 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
     if (supersededAt.present) {
       map['superseded_at'] = Variable<DateTime>(supersededAt.value);
     }
+    if (elasticType.present) {
+      map['elastic_type'] = Variable<String>(elasticType.value);
+    }
+    if (elasticClass.present) {
+      map['elastic_class'] = Variable<String>(elasticClass.value);
+    }
+    if (elasticSize.present) {
+      map['elastic_size'] = Variable<String>(elasticSize.value);
+    }
+    if (elasticForce.present) {
+      map['elastic_force'] = Variable<String>(elasticForce.value);
+    }
+    if (positioning.present) {
+      map['positioning'] = Variable<String>(positioning.value);
+    }
+    if (changeProtocol.present) {
+      map['change_protocol'] = Variable<String>(changeProtocol.value);
+    }
+    if (changeSlots.present) {
+      map['change_slots'] = Variable<String>(changeSlots.value);
+    }
+    if (changesPerDay.present) {
+      map['changes_per_day'] = Variable<int>(changesPerDay.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<DateTime>(endDate.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2126,6 +2645,16 @@ class PrescriptionsCompanion extends UpdateCompanion<Prescription> {
           ..write('authorName: $authorName, ')
           ..write('createdAt: $createdAt, ')
           ..write('supersededAt: $supersededAt, ')
+          ..write('elasticType: $elasticType, ')
+          ..write('elasticClass: $elasticClass, ')
+          ..write('elasticSize: $elasticSize, ')
+          ..write('elasticForce: $elasticForce, ')
+          ..write('positioning: $positioning, ')
+          ..write('changeProtocol: $changeProtocol, ')
+          ..write('changeSlots: $changeSlots, ')
+          ..write('changesPerDay: $changesPerDay, ')
+          ..write('status: $status, ')
+          ..write('endDate: $endDate, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2717,8 +3246,57 @@ class $ElasticReplacementsTable extends ElasticReplacements
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _originMeta = const VerificationMeta('origin');
   @override
-  List<GeneratedColumn> get $columns => [id, at, note];
+  late final GeneratedColumn<String> origin = GeneratedColumn<String>(
+    'origin',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('button'),
+  );
+  static const VerificationMeta _xpKeyMeta = const VerificationMeta('xpKey');
+  @override
+  late final GeneratedColumn<String> xpKey = GeneratedColumn<String>(
+    'xp_key',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _prescriptionIdMeta = const VerificationMeta(
+    'prescriptionId',
+  );
+  @override
+  late final GeneratedColumn<String> prescriptionId = GeneratedColumn<String>(
+    'prescription_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    at,
+    note,
+    origin,
+    xpKey,
+    prescriptionId,
+    deletedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2747,6 +3325,33 @@ class $ElasticReplacementsTable extends ElasticReplacements
         note.isAcceptableOrUnknown(data['note']!, _noteMeta),
       );
     }
+    if (data.containsKey('origin')) {
+      context.handle(
+        _originMeta,
+        origin.isAcceptableOrUnknown(data['origin']!, _originMeta),
+      );
+    }
+    if (data.containsKey('xp_key')) {
+      context.handle(
+        _xpKeyMeta,
+        xpKey.isAcceptableOrUnknown(data['xp_key']!, _xpKeyMeta),
+      );
+    }
+    if (data.containsKey('prescription_id')) {
+      context.handle(
+        _prescriptionIdMeta,
+        prescriptionId.isAcceptableOrUnknown(
+          data['prescription_id']!,
+          _prescriptionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -2768,6 +3373,22 @@ class $ElasticReplacementsTable extends ElasticReplacements
         DriftSqlType.string,
         data['${effectivePrefix}note'],
       ),
+      origin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin'],
+      )!,
+      xpKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}xp_key'],
+      ),
+      prescriptionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prescription_id'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
     );
   }
 
@@ -2782,7 +3403,19 @@ class ElasticReplacement extends DataClass
   final String id;
   final DateTime at;
   final String? note;
-  const ElasticReplacement({required this.id, required this.at, this.note});
+  final String origin;
+  final String? xpKey;
+  final String? prescriptionId;
+  final DateTime? deletedAt;
+  const ElasticReplacement({
+    required this.id,
+    required this.at,
+    this.note,
+    required this.origin,
+    this.xpKey,
+    this.prescriptionId,
+    this.deletedAt,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2790,6 +3423,16 @@ class ElasticReplacement extends DataClass
     map['at'] = Variable<DateTime>(at);
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
+    }
+    map['origin'] = Variable<String>(origin);
+    if (!nullToAbsent || xpKey != null) {
+      map['xp_key'] = Variable<String>(xpKey);
+    }
+    if (!nullToAbsent || prescriptionId != null) {
+      map['prescription_id'] = Variable<String>(prescriptionId);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
     }
     return map;
   }
@@ -2799,6 +3442,16 @@ class ElasticReplacement extends DataClass
       id: Value(id),
       at: Value(at),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      origin: Value(origin),
+      xpKey: xpKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(xpKey),
+      prescriptionId: prescriptionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(prescriptionId),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
     );
   }
 
@@ -2811,6 +3464,10 @@ class ElasticReplacement extends DataClass
       id: serializer.fromJson<String>(json['id']),
       at: serializer.fromJson<DateTime>(json['at']),
       note: serializer.fromJson<String?>(json['note']),
+      origin: serializer.fromJson<String>(json['origin']),
+      xpKey: serializer.fromJson<String?>(json['xpKey']),
+      prescriptionId: serializer.fromJson<String?>(json['prescriptionId']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
     );
   }
   @override
@@ -2820,6 +3477,10 @@ class ElasticReplacement extends DataClass
       'id': serializer.toJson<String>(id),
       'at': serializer.toJson<DateTime>(at),
       'note': serializer.toJson<String?>(note),
+      'origin': serializer.toJson<String>(origin),
+      'xpKey': serializer.toJson<String?>(xpKey),
+      'prescriptionId': serializer.toJson<String?>(prescriptionId),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
     };
   }
 
@@ -2827,16 +3488,32 @@ class ElasticReplacement extends DataClass
     String? id,
     DateTime? at,
     Value<String?> note = const Value.absent(),
+    String? origin,
+    Value<String?> xpKey = const Value.absent(),
+    Value<String?> prescriptionId = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
   }) => ElasticReplacement(
     id: id ?? this.id,
     at: at ?? this.at,
     note: note.present ? note.value : this.note,
+    origin: origin ?? this.origin,
+    xpKey: xpKey.present ? xpKey.value : this.xpKey,
+    prescriptionId: prescriptionId.present
+        ? prescriptionId.value
+        : this.prescriptionId,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
   );
   ElasticReplacement copyWithCompanion(ElasticReplacementsCompanion data) {
     return ElasticReplacement(
       id: data.id.present ? data.id.value : this.id,
       at: data.at.present ? data.at.value : this.at,
       note: data.note.present ? data.note.value : this.note,
+      origin: data.origin.present ? data.origin.value : this.origin,
+      xpKey: data.xpKey.present ? data.xpKey.value : this.xpKey,
+      prescriptionId: data.prescriptionId.present
+          ? data.prescriptionId.value
+          : this.prescriptionId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
     );
   }
 
@@ -2845,37 +3522,58 @@ class ElasticReplacement extends DataClass
     return (StringBuffer('ElasticReplacement(')
           ..write('id: $id, ')
           ..write('at: $at, ')
-          ..write('note: $note')
+          ..write('note: $note, ')
+          ..write('origin: $origin, ')
+          ..write('xpKey: $xpKey, ')
+          ..write('prescriptionId: $prescriptionId, ')
+          ..write('deletedAt: $deletedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, at, note);
+  int get hashCode =>
+      Object.hash(id, at, note, origin, xpKey, prescriptionId, deletedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ElasticReplacement &&
           other.id == this.id &&
           other.at == this.at &&
-          other.note == this.note);
+          other.note == this.note &&
+          other.origin == this.origin &&
+          other.xpKey == this.xpKey &&
+          other.prescriptionId == this.prescriptionId &&
+          other.deletedAt == this.deletedAt);
 }
 
 class ElasticReplacementsCompanion extends UpdateCompanion<ElasticReplacement> {
   final Value<String> id;
   final Value<DateTime> at;
   final Value<String?> note;
+  final Value<String> origin;
+  final Value<String?> xpKey;
+  final Value<String?> prescriptionId;
+  final Value<DateTime?> deletedAt;
   final Value<int> rowid;
   const ElasticReplacementsCompanion({
     this.id = const Value.absent(),
     this.at = const Value.absent(),
     this.note = const Value.absent(),
+    this.origin = const Value.absent(),
+    this.xpKey = const Value.absent(),
+    this.prescriptionId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ElasticReplacementsCompanion.insert({
     required String id,
     required DateTime at,
     this.note = const Value.absent(),
+    this.origin = const Value.absent(),
+    this.xpKey = const Value.absent(),
+    this.prescriptionId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        at = Value(at);
@@ -2883,12 +3581,20 @@ class ElasticReplacementsCompanion extends UpdateCompanion<ElasticReplacement> {
     Expression<String>? id,
     Expression<DateTime>? at,
     Expression<String>? note,
+    Expression<String>? origin,
+    Expression<String>? xpKey,
+    Expression<String>? prescriptionId,
+    Expression<DateTime>? deletedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (at != null) 'at': at,
       if (note != null) 'note': note,
+      if (origin != null) 'origin': origin,
+      if (xpKey != null) 'xp_key': xpKey,
+      if (prescriptionId != null) 'prescription_id': prescriptionId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2897,12 +3603,20 @@ class ElasticReplacementsCompanion extends UpdateCompanion<ElasticReplacement> {
     Value<String>? id,
     Value<DateTime>? at,
     Value<String?>? note,
+    Value<String>? origin,
+    Value<String?>? xpKey,
+    Value<String?>? prescriptionId,
+    Value<DateTime?>? deletedAt,
     Value<int>? rowid,
   }) {
     return ElasticReplacementsCompanion(
       id: id ?? this.id,
       at: at ?? this.at,
       note: note ?? this.note,
+      origin: origin ?? this.origin,
+      xpKey: xpKey ?? this.xpKey,
+      prescriptionId: prescriptionId ?? this.prescriptionId,
+      deletedAt: deletedAt ?? this.deletedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2919,6 +3633,18 @@ class ElasticReplacementsCompanion extends UpdateCompanion<ElasticReplacement> {
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
+    if (origin.present) {
+      map['origin'] = Variable<String>(origin.value);
+    }
+    if (xpKey.present) {
+      map['xp_key'] = Variable<String>(xpKey.value);
+    }
+    if (prescriptionId.present) {
+      map['prescription_id'] = Variable<String>(prescriptionId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2931,6 +3657,10 @@ class ElasticReplacementsCompanion extends UpdateCompanion<ElasticReplacement> {
           ..write('id: $id, ')
           ..write('at: $at, ')
           ..write('note: $note, ')
+          ..write('origin: $origin, ')
+          ..write('xpKey: $xpKey, ')
+          ..write('prescriptionId: $prescriptionId, ')
+          ..write('deletedAt: $deletedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -11366,6 +12096,33 @@ class $NotificationHistoryTable extends NotificationHistory
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _routeMeta = const VerificationMeta('route');
+  @override
+  late final GeneratedColumn<String> route = GeneratedColumn<String>(
+    'route',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _readAtMeta = const VerificationMeta('readAt');
+  @override
+  late final GeneratedColumn<DateTime> readAt = GeneratedColumn<DateTime>(
+    'read_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -11375,6 +12132,9 @@ class $NotificationHistoryTable extends NotificationHistory
     scheduledFor,
     event,
     createdAt,
+    body,
+    route,
+    readAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -11445,6 +12205,24 @@ class $NotificationHistoryTable extends NotificationHistory
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    }
+    if (data.containsKey('route')) {
+      context.handle(
+        _routeMeta,
+        route.isAcceptableOrUnknown(data['route']!, _routeMeta),
+      );
+    }
+    if (data.containsKey('read_at')) {
+      context.handle(
+        _readAtMeta,
+        readAt.isAcceptableOrUnknown(data['read_at']!, _readAtMeta),
+      );
+    }
     return context;
   }
 
@@ -11482,6 +12260,18 @@ class $NotificationHistoryTable extends NotificationHistory
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      ),
+      route: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route'],
+      ),
+      readAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}read_at'],
+      ),
     );
   }
 
@@ -11500,6 +12290,9 @@ class NotificationRecord extends DataClass
   final DateTime? scheduledFor;
   final String event;
   final DateTime createdAt;
+  final String? body;
+  final String? route;
+  final DateTime? readAt;
   const NotificationRecord({
     required this.id,
     required this.notificationId,
@@ -11508,6 +12301,9 @@ class NotificationRecord extends DataClass
     this.scheduledFor,
     required this.event,
     required this.createdAt,
+    this.body,
+    this.route,
+    this.readAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -11521,6 +12317,15 @@ class NotificationRecord extends DataClass
     }
     map['event'] = Variable<String>(event);
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || body != null) {
+      map['body'] = Variable<String>(body);
+    }
+    if (!nullToAbsent || route != null) {
+      map['route'] = Variable<String>(route);
+    }
+    if (!nullToAbsent || readAt != null) {
+      map['read_at'] = Variable<DateTime>(readAt);
+    }
     return map;
   }
 
@@ -11535,6 +12340,13 @@ class NotificationRecord extends DataClass
           : Value(scheduledFor),
       event: Value(event),
       createdAt: Value(createdAt),
+      body: body == null && nullToAbsent ? const Value.absent() : Value(body),
+      route: route == null && nullToAbsent
+          ? const Value.absent()
+          : Value(route),
+      readAt: readAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readAt),
     );
   }
 
@@ -11551,6 +12363,9 @@ class NotificationRecord extends DataClass
       scheduledFor: serializer.fromJson<DateTime?>(json['scheduledFor']),
       event: serializer.fromJson<String>(json['event']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      body: serializer.fromJson<String?>(json['body']),
+      route: serializer.fromJson<String?>(json['route']),
+      readAt: serializer.fromJson<DateTime?>(json['readAt']),
     );
   }
   @override
@@ -11564,6 +12379,9 @@ class NotificationRecord extends DataClass
       'scheduledFor': serializer.toJson<DateTime?>(scheduledFor),
       'event': serializer.toJson<String>(event),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'body': serializer.toJson<String?>(body),
+      'route': serializer.toJson<String?>(route),
+      'readAt': serializer.toJson<DateTime?>(readAt),
     };
   }
 
@@ -11575,6 +12393,9 @@ class NotificationRecord extends DataClass
     Value<DateTime?> scheduledFor = const Value.absent(),
     String? event,
     DateTime? createdAt,
+    Value<String?> body = const Value.absent(),
+    Value<String?> route = const Value.absent(),
+    Value<DateTime?> readAt = const Value.absent(),
   }) => NotificationRecord(
     id: id ?? this.id,
     notificationId: notificationId ?? this.notificationId,
@@ -11583,6 +12404,9 @@ class NotificationRecord extends DataClass
     scheduledFor: scheduledFor.present ? scheduledFor.value : this.scheduledFor,
     event: event ?? this.event,
     createdAt: createdAt ?? this.createdAt,
+    body: body.present ? body.value : this.body,
+    route: route.present ? route.value : this.route,
+    readAt: readAt.present ? readAt.value : this.readAt,
   );
   NotificationRecord copyWithCompanion(NotificationHistoryCompanion data) {
     return NotificationRecord(
@@ -11597,6 +12421,9 @@ class NotificationRecord extends DataClass
           : this.scheduledFor,
       event: data.event.present ? data.event.value : this.event,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      body: data.body.present ? data.body.value : this.body,
+      route: data.route.present ? data.route.value : this.route,
+      readAt: data.readAt.present ? data.readAt.value : this.readAt,
     );
   }
 
@@ -11609,7 +12436,10 @@ class NotificationRecord extends DataClass
           ..write('title: $title, ')
           ..write('scheduledFor: $scheduledFor, ')
           ..write('event: $event, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('body: $body, ')
+          ..write('route: $route, ')
+          ..write('readAt: $readAt')
           ..write(')'))
         .toString();
   }
@@ -11623,6 +12453,9 @@ class NotificationRecord extends DataClass
     scheduledFor,
     event,
     createdAt,
+    body,
+    route,
+    readAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -11634,7 +12467,10 @@ class NotificationRecord extends DataClass
           other.title == this.title &&
           other.scheduledFor == this.scheduledFor &&
           other.event == this.event &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.body == this.body &&
+          other.route == this.route &&
+          other.readAt == this.readAt);
 }
 
 class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
@@ -11645,6 +12481,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
   final Value<DateTime?> scheduledFor;
   final Value<String> event;
   final Value<DateTime> createdAt;
+  final Value<String?> body;
+  final Value<String?> route;
+  final Value<DateTime?> readAt;
   final Value<int> rowid;
   const NotificationHistoryCompanion({
     this.id = const Value.absent(),
@@ -11654,6 +12493,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
     this.scheduledFor = const Value.absent(),
     this.event = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.body = const Value.absent(),
+    this.route = const Value.absent(),
+    this.readAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   NotificationHistoryCompanion.insert({
@@ -11664,6 +12506,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
     this.scheduledFor = const Value.absent(),
     required String event,
     required DateTime createdAt,
+    this.body = const Value.absent(),
+    this.route = const Value.absent(),
+    this.readAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        notificationId = Value(notificationId),
@@ -11679,6 +12524,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
     Expression<DateTime>? scheduledFor,
     Expression<String>? event,
     Expression<DateTime>? createdAt,
+    Expression<String>? body,
+    Expression<String>? route,
+    Expression<DateTime>? readAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -11689,6 +12537,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
       if (scheduledFor != null) 'scheduled_for': scheduledFor,
       if (event != null) 'event': event,
       if (createdAt != null) 'created_at': createdAt,
+      if (body != null) 'body': body,
+      if (route != null) 'route': route,
+      if (readAt != null) 'read_at': readAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -11701,6 +12552,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
     Value<DateTime?>? scheduledFor,
     Value<String>? event,
     Value<DateTime>? createdAt,
+    Value<String?>? body,
+    Value<String?>? route,
+    Value<DateTime?>? readAt,
     Value<int>? rowid,
   }) {
     return NotificationHistoryCompanion(
@@ -11711,6 +12565,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
       scheduledFor: scheduledFor ?? this.scheduledFor,
       event: event ?? this.event,
       createdAt: createdAt ?? this.createdAt,
+      body: body ?? this.body,
+      route: route ?? this.route,
+      readAt: readAt ?? this.readAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -11739,6 +12596,15 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (route.present) {
+      map['route'] = Variable<String>(route.value);
+    }
+    if (readAt.present) {
+      map['read_at'] = Variable<DateTime>(readAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -11755,6 +12621,9 @@ class NotificationHistoryCompanion extends UpdateCompanion<NotificationRecord> {
           ..write('scheduledFor: $scheduledFor, ')
           ..write('event: $event, ')
           ..write('createdAt: $createdAt, ')
+          ..write('body: $body, ')
+          ..write('route: $route, ')
+          ..write('readAt: $readAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -15033,6 +15902,1317 @@ class SecurityEventsCompanion extends UpdateCompanion<SecurityEvent> {
   }
 }
 
+class $DailyAdherenceRecordsTable extends DailyAdherenceRecords
+    with TableInfo<$DailyAdherenceRecordsTable, DailyAdherenceRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyAdherenceRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayKeyMeta = const VerificationMeta('dayKey');
+  @override
+  late final GeneratedColumn<String> dayKey = GeneratedColumn<String>(
+    'day_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _goalStateMeta = const VerificationMeta(
+    'goalState',
+  );
+  @override
+  late final GeneratedColumn<String> goalState = GeneratedColumn<String>(
+    'goal_state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _goalValueMeta = const VerificationMeta(
+    'goalValue',
+  );
+  @override
+  late final GeneratedColumn<double> goalValue = GeneratedColumn<double>(
+    'goal_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _registeredValueMeta = const VerificationMeta(
+    'registeredValue',
+  );
+  @override
+  late final GeneratedColumn<double> registeredValue = GeneratedColumn<double>(
+    'registered_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _percentMeta = const VerificationMeta(
+    'percent',
+  );
+  @override
+  late final GeneratedColumn<double> percent = GeneratedColumn<double>(
+    'percent',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _goalVersionIdMeta = const VerificationMeta(
+    'goalVersionId',
+  );
+  @override
+  late final GeneratedColumn<String> goalVersionId = GeneratedColumn<String>(
+    'goal_version_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hasRecordsMeta = const VerificationMeta(
+    'hasRecords',
+  );
+  @override
+  late final GeneratedColumn<bool> hasRecords = GeneratedColumn<bool>(
+    'has_records',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("has_records" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _finalizedMeta = const VerificationMeta(
+    'finalized',
+  );
+  @override
+  late final GeneratedColumn<bool> finalized = GeneratedColumn<bool>(
+    'finalized',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("finalized" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _computedAtMeta = const VerificationMeta(
+    'computedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> computedAt = GeneratedColumn<DateTime>(
+    'computed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    dayKey,
+    category,
+    goalState,
+    goalValue,
+    registeredValue,
+    percent,
+    goalVersionId,
+    hasRecords,
+    finalized,
+    computedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_adherence_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyAdherenceRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('day_key')) {
+      context.handle(
+        _dayKeyMeta,
+        dayKey.isAcceptableOrUnknown(data['day_key']!, _dayKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayKeyMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('goal_state')) {
+      context.handle(
+        _goalStateMeta,
+        goalState.isAcceptableOrUnknown(data['goal_state']!, _goalStateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_goalStateMeta);
+    }
+    if (data.containsKey('goal_value')) {
+      context.handle(
+        _goalValueMeta,
+        goalValue.isAcceptableOrUnknown(data['goal_value']!, _goalValueMeta),
+      );
+    }
+    if (data.containsKey('registered_value')) {
+      context.handle(
+        _registeredValueMeta,
+        registeredValue.isAcceptableOrUnknown(
+          data['registered_value']!,
+          _registeredValueMeta,
+        ),
+      );
+    }
+    if (data.containsKey('percent')) {
+      context.handle(
+        _percentMeta,
+        percent.isAcceptableOrUnknown(data['percent']!, _percentMeta),
+      );
+    }
+    if (data.containsKey('goal_version_id')) {
+      context.handle(
+        _goalVersionIdMeta,
+        goalVersionId.isAcceptableOrUnknown(
+          data['goal_version_id']!,
+          _goalVersionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('has_records')) {
+      context.handle(
+        _hasRecordsMeta,
+        hasRecords.isAcceptableOrUnknown(data['has_records']!, _hasRecordsMeta),
+      );
+    }
+    if (data.containsKey('finalized')) {
+      context.handle(
+        _finalizedMeta,
+        finalized.isAcceptableOrUnknown(data['finalized']!, _finalizedMeta),
+      );
+    }
+    if (data.containsKey('computed_at')) {
+      context.handle(
+        _computedAtMeta,
+        computedAt.isAcceptableOrUnknown(data['computed_at']!, _computedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_computedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {dayKey, category},
+  ];
+  @override
+  DailyAdherenceRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyAdherenceRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      dayKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day_key'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      goalState: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}goal_state'],
+      )!,
+      goalValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}goal_value'],
+      ),
+      registeredValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}registered_value'],
+      ),
+      percent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}percent'],
+      ),
+      goalVersionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}goal_version_id'],
+      ),
+      hasRecords: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}has_records'],
+      )!,
+      finalized: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}finalized'],
+      )!,
+      computedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}computed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyAdherenceRecordsTable createAlias(String alias) {
+    return $DailyAdherenceRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class DailyAdherenceRecord extends DataClass
+    implements Insertable<DailyAdherenceRecord> {
+  final String id;
+  final String dayKey;
+  final String category;
+  final String goalState;
+  final double? goalValue;
+  final double? registeredValue;
+  final double? percent;
+  final String? goalVersionId;
+  final bool hasRecords;
+  final bool finalized;
+  final DateTime computedAt;
+  const DailyAdherenceRecord({
+    required this.id,
+    required this.dayKey,
+    required this.category,
+    required this.goalState,
+    this.goalValue,
+    this.registeredValue,
+    this.percent,
+    this.goalVersionId,
+    required this.hasRecords,
+    required this.finalized,
+    required this.computedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['day_key'] = Variable<String>(dayKey);
+    map['category'] = Variable<String>(category);
+    map['goal_state'] = Variable<String>(goalState);
+    if (!nullToAbsent || goalValue != null) {
+      map['goal_value'] = Variable<double>(goalValue);
+    }
+    if (!nullToAbsent || registeredValue != null) {
+      map['registered_value'] = Variable<double>(registeredValue);
+    }
+    if (!nullToAbsent || percent != null) {
+      map['percent'] = Variable<double>(percent);
+    }
+    if (!nullToAbsent || goalVersionId != null) {
+      map['goal_version_id'] = Variable<String>(goalVersionId);
+    }
+    map['has_records'] = Variable<bool>(hasRecords);
+    map['finalized'] = Variable<bool>(finalized);
+    map['computed_at'] = Variable<DateTime>(computedAt);
+    return map;
+  }
+
+  DailyAdherenceRecordsCompanion toCompanion(bool nullToAbsent) {
+    return DailyAdherenceRecordsCompanion(
+      id: Value(id),
+      dayKey: Value(dayKey),
+      category: Value(category),
+      goalState: Value(goalState),
+      goalValue: goalValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(goalValue),
+      registeredValue: registeredValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(registeredValue),
+      percent: percent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(percent),
+      goalVersionId: goalVersionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(goalVersionId),
+      hasRecords: Value(hasRecords),
+      finalized: Value(finalized),
+      computedAt: Value(computedAt),
+    );
+  }
+
+  factory DailyAdherenceRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyAdherenceRecord(
+      id: serializer.fromJson<String>(json['id']),
+      dayKey: serializer.fromJson<String>(json['dayKey']),
+      category: serializer.fromJson<String>(json['category']),
+      goalState: serializer.fromJson<String>(json['goalState']),
+      goalValue: serializer.fromJson<double?>(json['goalValue']),
+      registeredValue: serializer.fromJson<double?>(json['registeredValue']),
+      percent: serializer.fromJson<double?>(json['percent']),
+      goalVersionId: serializer.fromJson<String?>(json['goalVersionId']),
+      hasRecords: serializer.fromJson<bool>(json['hasRecords']),
+      finalized: serializer.fromJson<bool>(json['finalized']),
+      computedAt: serializer.fromJson<DateTime>(json['computedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'dayKey': serializer.toJson<String>(dayKey),
+      'category': serializer.toJson<String>(category),
+      'goalState': serializer.toJson<String>(goalState),
+      'goalValue': serializer.toJson<double?>(goalValue),
+      'registeredValue': serializer.toJson<double?>(registeredValue),
+      'percent': serializer.toJson<double?>(percent),
+      'goalVersionId': serializer.toJson<String?>(goalVersionId),
+      'hasRecords': serializer.toJson<bool>(hasRecords),
+      'finalized': serializer.toJson<bool>(finalized),
+      'computedAt': serializer.toJson<DateTime>(computedAt),
+    };
+  }
+
+  DailyAdherenceRecord copyWith({
+    String? id,
+    String? dayKey,
+    String? category,
+    String? goalState,
+    Value<double?> goalValue = const Value.absent(),
+    Value<double?> registeredValue = const Value.absent(),
+    Value<double?> percent = const Value.absent(),
+    Value<String?> goalVersionId = const Value.absent(),
+    bool? hasRecords,
+    bool? finalized,
+    DateTime? computedAt,
+  }) => DailyAdherenceRecord(
+    id: id ?? this.id,
+    dayKey: dayKey ?? this.dayKey,
+    category: category ?? this.category,
+    goalState: goalState ?? this.goalState,
+    goalValue: goalValue.present ? goalValue.value : this.goalValue,
+    registeredValue: registeredValue.present
+        ? registeredValue.value
+        : this.registeredValue,
+    percent: percent.present ? percent.value : this.percent,
+    goalVersionId: goalVersionId.present
+        ? goalVersionId.value
+        : this.goalVersionId,
+    hasRecords: hasRecords ?? this.hasRecords,
+    finalized: finalized ?? this.finalized,
+    computedAt: computedAt ?? this.computedAt,
+  );
+  DailyAdherenceRecord copyWithCompanion(DailyAdherenceRecordsCompanion data) {
+    return DailyAdherenceRecord(
+      id: data.id.present ? data.id.value : this.id,
+      dayKey: data.dayKey.present ? data.dayKey.value : this.dayKey,
+      category: data.category.present ? data.category.value : this.category,
+      goalState: data.goalState.present ? data.goalState.value : this.goalState,
+      goalValue: data.goalValue.present ? data.goalValue.value : this.goalValue,
+      registeredValue: data.registeredValue.present
+          ? data.registeredValue.value
+          : this.registeredValue,
+      percent: data.percent.present ? data.percent.value : this.percent,
+      goalVersionId: data.goalVersionId.present
+          ? data.goalVersionId.value
+          : this.goalVersionId,
+      hasRecords: data.hasRecords.present
+          ? data.hasRecords.value
+          : this.hasRecords,
+      finalized: data.finalized.present ? data.finalized.value : this.finalized,
+      computedAt: data.computedAt.present
+          ? data.computedAt.value
+          : this.computedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyAdherenceRecord(')
+          ..write('id: $id, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('category: $category, ')
+          ..write('goalState: $goalState, ')
+          ..write('goalValue: $goalValue, ')
+          ..write('registeredValue: $registeredValue, ')
+          ..write('percent: $percent, ')
+          ..write('goalVersionId: $goalVersionId, ')
+          ..write('hasRecords: $hasRecords, ')
+          ..write('finalized: $finalized, ')
+          ..write('computedAt: $computedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    dayKey,
+    category,
+    goalState,
+    goalValue,
+    registeredValue,
+    percent,
+    goalVersionId,
+    hasRecords,
+    finalized,
+    computedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyAdherenceRecord &&
+          other.id == this.id &&
+          other.dayKey == this.dayKey &&
+          other.category == this.category &&
+          other.goalState == this.goalState &&
+          other.goalValue == this.goalValue &&
+          other.registeredValue == this.registeredValue &&
+          other.percent == this.percent &&
+          other.goalVersionId == this.goalVersionId &&
+          other.hasRecords == this.hasRecords &&
+          other.finalized == this.finalized &&
+          other.computedAt == this.computedAt);
+}
+
+class DailyAdherenceRecordsCompanion
+    extends UpdateCompanion<DailyAdherenceRecord> {
+  final Value<String> id;
+  final Value<String> dayKey;
+  final Value<String> category;
+  final Value<String> goalState;
+  final Value<double?> goalValue;
+  final Value<double?> registeredValue;
+  final Value<double?> percent;
+  final Value<String?> goalVersionId;
+  final Value<bool> hasRecords;
+  final Value<bool> finalized;
+  final Value<DateTime> computedAt;
+  final Value<int> rowid;
+  const DailyAdherenceRecordsCompanion({
+    this.id = const Value.absent(),
+    this.dayKey = const Value.absent(),
+    this.category = const Value.absent(),
+    this.goalState = const Value.absent(),
+    this.goalValue = const Value.absent(),
+    this.registeredValue = const Value.absent(),
+    this.percent = const Value.absent(),
+    this.goalVersionId = const Value.absent(),
+    this.hasRecords = const Value.absent(),
+    this.finalized = const Value.absent(),
+    this.computedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyAdherenceRecordsCompanion.insert({
+    required String id,
+    required String dayKey,
+    required String category,
+    required String goalState,
+    this.goalValue = const Value.absent(),
+    this.registeredValue = const Value.absent(),
+    this.percent = const Value.absent(),
+    this.goalVersionId = const Value.absent(),
+    this.hasRecords = const Value.absent(),
+    this.finalized = const Value.absent(),
+    required DateTime computedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       dayKey = Value(dayKey),
+       category = Value(category),
+       goalState = Value(goalState),
+       computedAt = Value(computedAt);
+  static Insertable<DailyAdherenceRecord> custom({
+    Expression<String>? id,
+    Expression<String>? dayKey,
+    Expression<String>? category,
+    Expression<String>? goalState,
+    Expression<double>? goalValue,
+    Expression<double>? registeredValue,
+    Expression<double>? percent,
+    Expression<String>? goalVersionId,
+    Expression<bool>? hasRecords,
+    Expression<bool>? finalized,
+    Expression<DateTime>? computedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (dayKey != null) 'day_key': dayKey,
+      if (category != null) 'category': category,
+      if (goalState != null) 'goal_state': goalState,
+      if (goalValue != null) 'goal_value': goalValue,
+      if (registeredValue != null) 'registered_value': registeredValue,
+      if (percent != null) 'percent': percent,
+      if (goalVersionId != null) 'goal_version_id': goalVersionId,
+      if (hasRecords != null) 'has_records': hasRecords,
+      if (finalized != null) 'finalized': finalized,
+      if (computedAt != null) 'computed_at': computedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyAdherenceRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? dayKey,
+    Value<String>? category,
+    Value<String>? goalState,
+    Value<double?>? goalValue,
+    Value<double?>? registeredValue,
+    Value<double?>? percent,
+    Value<String?>? goalVersionId,
+    Value<bool>? hasRecords,
+    Value<bool>? finalized,
+    Value<DateTime>? computedAt,
+    Value<int>? rowid,
+  }) {
+    return DailyAdherenceRecordsCompanion(
+      id: id ?? this.id,
+      dayKey: dayKey ?? this.dayKey,
+      category: category ?? this.category,
+      goalState: goalState ?? this.goalState,
+      goalValue: goalValue ?? this.goalValue,
+      registeredValue: registeredValue ?? this.registeredValue,
+      percent: percent ?? this.percent,
+      goalVersionId: goalVersionId ?? this.goalVersionId,
+      hasRecords: hasRecords ?? this.hasRecords,
+      finalized: finalized ?? this.finalized,
+      computedAt: computedAt ?? this.computedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (dayKey.present) {
+      map['day_key'] = Variable<String>(dayKey.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (goalState.present) {
+      map['goal_state'] = Variable<String>(goalState.value);
+    }
+    if (goalValue.present) {
+      map['goal_value'] = Variable<double>(goalValue.value);
+    }
+    if (registeredValue.present) {
+      map['registered_value'] = Variable<double>(registeredValue.value);
+    }
+    if (percent.present) {
+      map['percent'] = Variable<double>(percent.value);
+    }
+    if (goalVersionId.present) {
+      map['goal_version_id'] = Variable<String>(goalVersionId.value);
+    }
+    if (hasRecords.present) {
+      map['has_records'] = Variable<bool>(hasRecords.value);
+    }
+    if (finalized.present) {
+      map['finalized'] = Variable<bool>(finalized.value);
+    }
+    if (computedAt.present) {
+      map['computed_at'] = Variable<DateTime>(computedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyAdherenceRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('dayKey: $dayKey, ')
+          ..write('category: $category, ')
+          ..write('goalState: $goalState, ')
+          ..write('goalValue: $goalValue, ')
+          ..write('registeredValue: $registeredValue, ')
+          ..write('percent: $percent, ')
+          ..write('goalVersionId: $goalVersionId, ')
+          ..write('hasRecords: $hasRecords, ')
+          ..write('finalized: $finalized, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ChallengeProgressTable extends ChallengeProgress
+    with TableInfo<$ChallengeProgressTable, ChallengeProgressRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ChallengeProgressTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _challengeIdMeta = const VerificationMeta(
+    'challengeId',
+  );
+  @override
+  late final GeneratedColumn<String> challengeId = GeneratedColumn<String>(
+    'challenge_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _periodKeyMeta = const VerificationMeta(
+    'periodKey',
+  );
+  @override
+  late final GeneratedColumn<String> periodKey = GeneratedColumn<String>(
+    'period_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDayMeta = const VerificationMeta(
+    'startDay',
+  );
+  @override
+  late final GeneratedColumn<String> startDay = GeneratedColumn<String>(
+    'start_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDayMeta = const VerificationMeta('endDay');
+  @override
+  late final GeneratedColumn<String> endDay = GeneratedColumn<String>(
+    'end_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _daysMetMeta = const VerificationMeta(
+    'daysMet',
+  );
+  @override
+  late final GeneratedColumn<int> daysMet = GeneratedColumn<int>(
+    'days_met',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _daysRequiredMeta = const VerificationMeta(
+    'daysRequired',
+  );
+  @override
+  late final GeneratedColumn<int> daysRequired = GeneratedColumn<int>(
+    'days_required',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    challengeId,
+    periodKey,
+    startDay,
+    endDay,
+    daysMet,
+    daysRequired,
+    status,
+    completedAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'challenge_progress';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ChallengeProgressRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('challenge_id')) {
+      context.handle(
+        _challengeIdMeta,
+        challengeId.isAcceptableOrUnknown(
+          data['challenge_id']!,
+          _challengeIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_challengeIdMeta);
+    }
+    if (data.containsKey('period_key')) {
+      context.handle(
+        _periodKeyMeta,
+        periodKey.isAcceptableOrUnknown(data['period_key']!, _periodKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_periodKeyMeta);
+    }
+    if (data.containsKey('start_day')) {
+      context.handle(
+        _startDayMeta,
+        startDay.isAcceptableOrUnknown(data['start_day']!, _startDayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDayMeta);
+    }
+    if (data.containsKey('end_day')) {
+      context.handle(
+        _endDayMeta,
+        endDay.isAcceptableOrUnknown(data['end_day']!, _endDayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endDayMeta);
+    }
+    if (data.containsKey('days_met')) {
+      context.handle(
+        _daysMetMeta,
+        daysMet.isAcceptableOrUnknown(data['days_met']!, _daysMetMeta),
+      );
+    }
+    if (data.containsKey('days_required')) {
+      context.handle(
+        _daysRequiredMeta,
+        daysRequired.isAcceptableOrUnknown(
+          data['days_required']!,
+          _daysRequiredMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_daysRequiredMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {challengeId, periodKey},
+  ];
+  @override
+  ChallengeProgressRecord map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ChallengeProgressRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      challengeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}challenge_id'],
+      )!,
+      periodKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period_key'],
+      )!,
+      startDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_day'],
+      )!,
+      endDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_day'],
+      )!,
+      daysMet: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days_met'],
+      )!,
+      daysRequired: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days_required'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ChallengeProgressTable createAlias(String alias) {
+    return $ChallengeProgressTable(attachedDatabase, alias);
+  }
+}
+
+class ChallengeProgressRecord extends DataClass
+    implements Insertable<ChallengeProgressRecord> {
+  final String id;
+  final String challengeId;
+  final String periodKey;
+  final String startDay;
+  final String endDay;
+  final int daysMet;
+  final int daysRequired;
+  final String status;
+  final DateTime? completedAt;
+  final DateTime updatedAt;
+  const ChallengeProgressRecord({
+    required this.id,
+    required this.challengeId,
+    required this.periodKey,
+    required this.startDay,
+    required this.endDay,
+    required this.daysMet,
+    required this.daysRequired,
+    required this.status,
+    this.completedAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['challenge_id'] = Variable<String>(challengeId);
+    map['period_key'] = Variable<String>(periodKey);
+    map['start_day'] = Variable<String>(startDay);
+    map['end_day'] = Variable<String>(endDay);
+    map['days_met'] = Variable<int>(daysMet);
+    map['days_required'] = Variable<int>(daysRequired);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<DateTime>(completedAt);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ChallengeProgressCompanion toCompanion(bool nullToAbsent) {
+    return ChallengeProgressCompanion(
+      id: Value(id),
+      challengeId: Value(challengeId),
+      periodKey: Value(periodKey),
+      startDay: Value(startDay),
+      endDay: Value(endDay),
+      daysMet: Value(daysMet),
+      daysRequired: Value(daysRequired),
+      status: Value(status),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ChallengeProgressRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ChallengeProgressRecord(
+      id: serializer.fromJson<String>(json['id']),
+      challengeId: serializer.fromJson<String>(json['challengeId']),
+      periodKey: serializer.fromJson<String>(json['periodKey']),
+      startDay: serializer.fromJson<String>(json['startDay']),
+      endDay: serializer.fromJson<String>(json['endDay']),
+      daysMet: serializer.fromJson<int>(json['daysMet']),
+      daysRequired: serializer.fromJson<int>(json['daysRequired']),
+      status: serializer.fromJson<String>(json['status']),
+      completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'challengeId': serializer.toJson<String>(challengeId),
+      'periodKey': serializer.toJson<String>(periodKey),
+      'startDay': serializer.toJson<String>(startDay),
+      'endDay': serializer.toJson<String>(endDay),
+      'daysMet': serializer.toJson<int>(daysMet),
+      'daysRequired': serializer.toJson<int>(daysRequired),
+      'status': serializer.toJson<String>(status),
+      'completedAt': serializer.toJson<DateTime?>(completedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ChallengeProgressRecord copyWith({
+    String? id,
+    String? challengeId,
+    String? periodKey,
+    String? startDay,
+    String? endDay,
+    int? daysMet,
+    int? daysRequired,
+    String? status,
+    Value<DateTime?> completedAt = const Value.absent(),
+    DateTime? updatedAt,
+  }) => ChallengeProgressRecord(
+    id: id ?? this.id,
+    challengeId: challengeId ?? this.challengeId,
+    periodKey: periodKey ?? this.periodKey,
+    startDay: startDay ?? this.startDay,
+    endDay: endDay ?? this.endDay,
+    daysMet: daysMet ?? this.daysMet,
+    daysRequired: daysRequired ?? this.daysRequired,
+    status: status ?? this.status,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ChallengeProgressRecord copyWithCompanion(ChallengeProgressCompanion data) {
+    return ChallengeProgressRecord(
+      id: data.id.present ? data.id.value : this.id,
+      challengeId: data.challengeId.present
+          ? data.challengeId.value
+          : this.challengeId,
+      periodKey: data.periodKey.present ? data.periodKey.value : this.periodKey,
+      startDay: data.startDay.present ? data.startDay.value : this.startDay,
+      endDay: data.endDay.present ? data.endDay.value : this.endDay,
+      daysMet: data.daysMet.present ? data.daysMet.value : this.daysMet,
+      daysRequired: data.daysRequired.present
+          ? data.daysRequired.value
+          : this.daysRequired,
+      status: data.status.present ? data.status.value : this.status,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChallengeProgressRecord(')
+          ..write('id: $id, ')
+          ..write('challengeId: $challengeId, ')
+          ..write('periodKey: $periodKey, ')
+          ..write('startDay: $startDay, ')
+          ..write('endDay: $endDay, ')
+          ..write('daysMet: $daysMet, ')
+          ..write('daysRequired: $daysRequired, ')
+          ..write('status: $status, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    challengeId,
+    periodKey,
+    startDay,
+    endDay,
+    daysMet,
+    daysRequired,
+    status,
+    completedAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChallengeProgressRecord &&
+          other.id == this.id &&
+          other.challengeId == this.challengeId &&
+          other.periodKey == this.periodKey &&
+          other.startDay == this.startDay &&
+          other.endDay == this.endDay &&
+          other.daysMet == this.daysMet &&
+          other.daysRequired == this.daysRequired &&
+          other.status == this.status &&
+          other.completedAt == this.completedAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ChallengeProgressCompanion
+    extends UpdateCompanion<ChallengeProgressRecord> {
+  final Value<String> id;
+  final Value<String> challengeId;
+  final Value<String> periodKey;
+  final Value<String> startDay;
+  final Value<String> endDay;
+  final Value<int> daysMet;
+  final Value<int> daysRequired;
+  final Value<String> status;
+  final Value<DateTime?> completedAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ChallengeProgressCompanion({
+    this.id = const Value.absent(),
+    this.challengeId = const Value.absent(),
+    this.periodKey = const Value.absent(),
+    this.startDay = const Value.absent(),
+    this.endDay = const Value.absent(),
+    this.daysMet = const Value.absent(),
+    this.daysRequired = const Value.absent(),
+    this.status = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ChallengeProgressCompanion.insert({
+    required String id,
+    required String challengeId,
+    required String periodKey,
+    required String startDay,
+    required String endDay,
+    this.daysMet = const Value.absent(),
+    required int daysRequired,
+    required String status,
+    this.completedAt = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       challengeId = Value(challengeId),
+       periodKey = Value(periodKey),
+       startDay = Value(startDay),
+       endDay = Value(endDay),
+       daysRequired = Value(daysRequired),
+       status = Value(status),
+       updatedAt = Value(updatedAt);
+  static Insertable<ChallengeProgressRecord> custom({
+    Expression<String>? id,
+    Expression<String>? challengeId,
+    Expression<String>? periodKey,
+    Expression<String>? startDay,
+    Expression<String>? endDay,
+    Expression<int>? daysMet,
+    Expression<int>? daysRequired,
+    Expression<String>? status,
+    Expression<DateTime>? completedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (challengeId != null) 'challenge_id': challengeId,
+      if (periodKey != null) 'period_key': periodKey,
+      if (startDay != null) 'start_day': startDay,
+      if (endDay != null) 'end_day': endDay,
+      if (daysMet != null) 'days_met': daysMet,
+      if (daysRequired != null) 'days_required': daysRequired,
+      if (status != null) 'status': status,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ChallengeProgressCompanion copyWith({
+    Value<String>? id,
+    Value<String>? challengeId,
+    Value<String>? periodKey,
+    Value<String>? startDay,
+    Value<String>? endDay,
+    Value<int>? daysMet,
+    Value<int>? daysRequired,
+    Value<String>? status,
+    Value<DateTime?>? completedAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ChallengeProgressCompanion(
+      id: id ?? this.id,
+      challengeId: challengeId ?? this.challengeId,
+      periodKey: periodKey ?? this.periodKey,
+      startDay: startDay ?? this.startDay,
+      endDay: endDay ?? this.endDay,
+      daysMet: daysMet ?? this.daysMet,
+      daysRequired: daysRequired ?? this.daysRequired,
+      status: status ?? this.status,
+      completedAt: completedAt ?? this.completedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (challengeId.present) {
+      map['challenge_id'] = Variable<String>(challengeId.value);
+    }
+    if (periodKey.present) {
+      map['period_key'] = Variable<String>(periodKey.value);
+    }
+    if (startDay.present) {
+      map['start_day'] = Variable<String>(startDay.value);
+    }
+    if (endDay.present) {
+      map['end_day'] = Variable<String>(endDay.value);
+    }
+    if (daysMet.present) {
+      map['days_met'] = Variable<int>(daysMet.value);
+    }
+    if (daysRequired.present) {
+      map['days_required'] = Variable<int>(daysRequired.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ChallengeProgressCompanion(')
+          ..write('id: $id, ')
+          ..write('challengeId: $challengeId, ')
+          ..write('periodKey: $periodKey, ')
+          ..write('startDay: $startDay, ')
+          ..write('endDay: $endDay, ')
+          ..write('daysMet: $daysMet, ')
+          ..write('daysRequired: $daysRequired, ')
+          ..write('status: $status, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -15087,6 +17267,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SecurityPreferencesTable securityPreferences =
       $SecurityPreferencesTable(this);
   late final $SecurityEventsTable securityEvents = $SecurityEventsTable(this);
+  late final $DailyAdherenceRecordsTable dailyAdherenceRecords =
+      $DailyAdherenceRecordsTable(this);
+  late final $ChallengeProgressTable challengeProgress =
+      $ChallengeProgressTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -15124,6 +17308,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     reportShares,
     securityPreferences,
     securityEvents,
+    dailyAdherenceRecords,
+    challengeProgress,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -15806,6 +17992,16 @@ typedef $$PrescriptionsTableCreateCompanionBuilder =
       Value<String?> authorName,
       required DateTime createdAt,
       Value<DateTime?> supersededAt,
+      Value<String?> elasticType,
+      Value<String?> elasticClass,
+      Value<String?> elasticSize,
+      Value<String?> elasticForce,
+      Value<String?> positioning,
+      Value<String?> changeProtocol,
+      Value<String?> changeSlots,
+      Value<int?> changesPerDay,
+      Value<String> status,
+      Value<DateTime?> endDate,
       Value<int> rowid,
     });
 typedef $$PrescriptionsTableUpdateCompanionBuilder =
@@ -15825,6 +18021,16 @@ typedef $$PrescriptionsTableUpdateCompanionBuilder =
       Value<String?> authorName,
       Value<DateTime> createdAt,
       Value<DateTime?> supersededAt,
+      Value<String?> elasticType,
+      Value<String?> elasticClass,
+      Value<String?> elasticSize,
+      Value<String?> elasticForce,
+      Value<String?> positioning,
+      Value<String?> changeProtocol,
+      Value<String?> changeSlots,
+      Value<int?> changesPerDay,
+      Value<String> status,
+      Value<DateTime?> endDate,
       Value<int> rowid,
     });
 
@@ -15909,6 +18115,56 @@ class $$PrescriptionsTableFilterComposer
 
   ColumnFilters<DateTime> get supersededAt => $composableBuilder(
     column: $table.supersededAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get elasticType => $composableBuilder(
+    column: $table.elasticType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get elasticClass => $composableBuilder(
+    column: $table.elasticClass,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get elasticSize => $composableBuilder(
+    column: $table.elasticSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get elasticForce => $composableBuilder(
+    column: $table.elasticForce,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get positioning => $composableBuilder(
+    column: $table.positioning,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changeProtocol => $composableBuilder(
+    column: $table.changeProtocol,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changeSlots => $composableBuilder(
+    column: $table.changeSlots,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changesPerDay => $composableBuilder(
+    column: $table.changesPerDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -15996,6 +18252,56 @@ class $$PrescriptionsTableOrderingComposer
     column: $table.supersededAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get elasticType => $composableBuilder(
+    column: $table.elasticType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get elasticClass => $composableBuilder(
+    column: $table.elasticClass,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get elasticSize => $composableBuilder(
+    column: $table.elasticSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get elasticForce => $composableBuilder(
+    column: $table.elasticForce,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get positioning => $composableBuilder(
+    column: $table.positioning,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changeProtocol => $composableBuilder(
+    column: $table.changeProtocol,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changeSlots => $composableBuilder(
+    column: $table.changeSlots,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changesPerDay => $composableBuilder(
+    column: $table.changesPerDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PrescriptionsTableAnnotationComposer
@@ -16065,6 +18371,52 @@ class $$PrescriptionsTableAnnotationComposer
     column: $table.supersededAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get elasticType => $composableBuilder(
+    column: $table.elasticType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get elasticClass => $composableBuilder(
+    column: $table.elasticClass,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get elasticSize => $composableBuilder(
+    column: $table.elasticSize,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get elasticForce => $composableBuilder(
+    column: $table.elasticForce,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get positioning => $composableBuilder(
+    column: $table.positioning,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get changeProtocol => $composableBuilder(
+    column: $table.changeProtocol,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get changeSlots => $composableBuilder(
+    column: $table.changeSlots,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get changesPerDay => $composableBuilder(
+    column: $table.changesPerDay,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
 }
 
 class $$PrescriptionsTableTableManager
@@ -16113,6 +18465,16 @@ class $$PrescriptionsTableTableManager
                 Value<String?> authorName = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime?> supersededAt = const Value.absent(),
+                Value<String?> elasticType = const Value.absent(),
+                Value<String?> elasticClass = const Value.absent(),
+                Value<String?> elasticSize = const Value.absent(),
+                Value<String?> elasticForce = const Value.absent(),
+                Value<String?> positioning = const Value.absent(),
+                Value<String?> changeProtocol = const Value.absent(),
+                Value<String?> changeSlots = const Value.absent(),
+                Value<int?> changesPerDay = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> endDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrescriptionsCompanion(
                 id: id,
@@ -16130,6 +18492,16 @@ class $$PrescriptionsTableTableManager
                 authorName: authorName,
                 createdAt: createdAt,
                 supersededAt: supersededAt,
+                elasticType: elasticType,
+                elasticClass: elasticClass,
+                elasticSize: elasticSize,
+                elasticForce: elasticForce,
+                positioning: positioning,
+                changeProtocol: changeProtocol,
+                changeSlots: changeSlots,
+                changesPerDay: changesPerDay,
+                status: status,
+                endDate: endDate,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -16149,6 +18521,16 @@ class $$PrescriptionsTableTableManager
                 Value<String?> authorName = const Value.absent(),
                 required DateTime createdAt,
                 Value<DateTime?> supersededAt = const Value.absent(),
+                Value<String?> elasticType = const Value.absent(),
+                Value<String?> elasticClass = const Value.absent(),
+                Value<String?> elasticSize = const Value.absent(),
+                Value<String?> elasticForce = const Value.absent(),
+                Value<String?> positioning = const Value.absent(),
+                Value<String?> changeProtocol = const Value.absent(),
+                Value<String?> changeSlots = const Value.absent(),
+                Value<int?> changesPerDay = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> endDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PrescriptionsCompanion.insert(
                 id: id,
@@ -16166,6 +18548,16 @@ class $$PrescriptionsTableTableManager
                 authorName: authorName,
                 createdAt: createdAt,
                 supersededAt: supersededAt,
+                elasticType: elasticType,
+                elasticClass: elasticClass,
+                elasticSize: elasticSize,
+                elasticForce: elasticForce,
+                positioning: positioning,
+                changeProtocol: changeProtocol,
+                changeSlots: changeSlots,
+                changesPerDay: changesPerDay,
+                status: status,
+                endDate: endDate,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -16492,6 +18884,10 @@ typedef $$ElasticReplacementsTableCreateCompanionBuilder =
       required String id,
       required DateTime at,
       Value<String?> note,
+      Value<String> origin,
+      Value<String?> xpKey,
+      Value<String?> prescriptionId,
+      Value<DateTime?> deletedAt,
       Value<int> rowid,
     });
 typedef $$ElasticReplacementsTableUpdateCompanionBuilder =
@@ -16499,6 +18895,10 @@ typedef $$ElasticReplacementsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<DateTime> at,
       Value<String?> note,
+      Value<String> origin,
+      Value<String?> xpKey,
+      Value<String?> prescriptionId,
+      Value<DateTime?> deletedAt,
       Value<int> rowid,
     });
 
@@ -16523,6 +18923,26 @@ class $$ElasticReplacementsTableFilterComposer
 
   ColumnFilters<String> get note => $composableBuilder(
     column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get origin => $composableBuilder(
+    column: $table.origin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get xpKey => $composableBuilder(
+    column: $table.xpKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get prescriptionId => $composableBuilder(
+    column: $table.prescriptionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -16550,6 +18970,26 @@ class $$ElasticReplacementsTableOrderingComposer
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get origin => $composableBuilder(
+    column: $table.origin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get xpKey => $composableBuilder(
+    column: $table.xpKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get prescriptionId => $composableBuilder(
+    column: $table.prescriptionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ElasticReplacementsTableAnnotationComposer
@@ -16569,6 +19009,20 @@ class $$ElasticReplacementsTableAnnotationComposer
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get origin =>
+      $composableBuilder(column: $table.origin, builder: (column) => column);
+
+  GeneratedColumn<String> get xpKey =>
+      $composableBuilder(column: $table.xpKey, builder: (column) => column);
+
+  GeneratedColumn<String> get prescriptionId => $composableBuilder(
+    column: $table.prescriptionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 }
 
 class $$ElasticReplacementsTableTableManager
@@ -16617,11 +19071,19 @@ class $$ElasticReplacementsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<DateTime> at = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<String> origin = const Value.absent(),
+                Value<String?> xpKey = const Value.absent(),
+                Value<String?> prescriptionId = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ElasticReplacementsCompanion(
                 id: id,
                 at: at,
                 note: note,
+                origin: origin,
+                xpKey: xpKey,
+                prescriptionId: prescriptionId,
+                deletedAt: deletedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -16629,11 +19091,19 @@ class $$ElasticReplacementsTableTableManager
                 required String id,
                 required DateTime at,
                 Value<String?> note = const Value.absent(),
+                Value<String> origin = const Value.absent(),
+                Value<String?> xpKey = const Value.absent(),
+                Value<String?> prescriptionId = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ElasticReplacementsCompanion.insert(
                 id: id,
                 at: at,
                 note: note,
+                origin: origin,
+                xpKey: xpKey,
+                prescriptionId: prescriptionId,
+                deletedAt: deletedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -21992,6 +24462,9 @@ typedef $$NotificationHistoryTableCreateCompanionBuilder =
       Value<DateTime?> scheduledFor,
       required String event,
       required DateTime createdAt,
+      Value<String?> body,
+      Value<String?> route,
+      Value<DateTime?> readAt,
       Value<int> rowid,
     });
 typedef $$NotificationHistoryTableUpdateCompanionBuilder =
@@ -22003,6 +24476,9 @@ typedef $$NotificationHistoryTableUpdateCompanionBuilder =
       Value<DateTime?> scheduledFor,
       Value<String> event,
       Value<DateTime> createdAt,
+      Value<String?> body,
+      Value<String?> route,
+      Value<DateTime?> readAt,
       Value<int> rowid,
     });
 
@@ -22047,6 +24523,21 @@ class $$NotificationHistoryTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get route => $composableBuilder(
+    column: $table.route,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get readAt => $composableBuilder(
+    column: $table.readAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -22094,6 +24585,21 @@ class $$NotificationHistoryTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get route => $composableBuilder(
+    column: $table.route,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get readAt => $composableBuilder(
+    column: $table.readAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$NotificationHistoryTableAnnotationComposer
@@ -22129,6 +24635,15 @@ class $$NotificationHistoryTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<String> get route =>
+      $composableBuilder(column: $table.route, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get readAt =>
+      $composableBuilder(column: $table.readAt, builder: (column) => column);
 }
 
 class $$NotificationHistoryTableTableManager
@@ -22181,6 +24696,9 @@ class $$NotificationHistoryTableTableManager
                 Value<DateTime?> scheduledFor = const Value.absent(),
                 Value<String> event = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> body = const Value.absent(),
+                Value<String?> route = const Value.absent(),
+                Value<DateTime?> readAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NotificationHistoryCompanion(
                 id: id,
@@ -22190,6 +24708,9 @@ class $$NotificationHistoryTableTableManager
                 scheduledFor: scheduledFor,
                 event: event,
                 createdAt: createdAt,
+                body: body,
+                route: route,
+                readAt: readAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -22201,6 +24722,9 @@ class $$NotificationHistoryTableTableManager
                 Value<DateTime?> scheduledFor = const Value.absent(),
                 required String event,
                 required DateTime createdAt,
+                Value<String?> body = const Value.absent(),
+                Value<String?> route = const Value.absent(),
+                Value<DateTime?> readAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NotificationHistoryCompanion.insert(
                 id: id,
@@ -22210,6 +24734,9 @@ class $$NotificationHistoryTableTableManager
                 scheduledFor: scheduledFor,
                 event: event,
                 createdAt: createdAt,
+                body: body,
+                route: route,
+                readAt: readAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -24198,6 +26725,684 @@ typedef $$SecurityEventsTableProcessedTableManager =
       SecurityEvent,
       PrefetchHooks Function()
     >;
+typedef $$DailyAdherenceRecordsTableCreateCompanionBuilder =
+    DailyAdherenceRecordsCompanion Function({
+      required String id,
+      required String dayKey,
+      required String category,
+      required String goalState,
+      Value<double?> goalValue,
+      Value<double?> registeredValue,
+      Value<double?> percent,
+      Value<String?> goalVersionId,
+      Value<bool> hasRecords,
+      Value<bool> finalized,
+      required DateTime computedAt,
+      Value<int> rowid,
+    });
+typedef $$DailyAdherenceRecordsTableUpdateCompanionBuilder =
+    DailyAdherenceRecordsCompanion Function({
+      Value<String> id,
+      Value<String> dayKey,
+      Value<String> category,
+      Value<String> goalState,
+      Value<double?> goalValue,
+      Value<double?> registeredValue,
+      Value<double?> percent,
+      Value<String?> goalVersionId,
+      Value<bool> hasRecords,
+      Value<bool> finalized,
+      Value<DateTime> computedAt,
+      Value<int> rowid,
+    });
+
+class $$DailyAdherenceRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyAdherenceRecordsTable> {
+  $$DailyAdherenceRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dayKey => $composableBuilder(
+    column: $table.dayKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get goalState => $composableBuilder(
+    column: $table.goalState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get goalValue => $composableBuilder(
+    column: $table.goalValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get registeredValue => $composableBuilder(
+    column: $table.registeredValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get percent => $composableBuilder(
+    column: $table.percent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get goalVersionId => $composableBuilder(
+    column: $table.goalVersionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hasRecords => $composableBuilder(
+    column: $table.hasRecords,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get finalized => $composableBuilder(
+    column: $table.finalized,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DailyAdherenceRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyAdherenceRecordsTable> {
+  $$DailyAdherenceRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dayKey => $composableBuilder(
+    column: $table.dayKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get goalState => $composableBuilder(
+    column: $table.goalState,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get goalValue => $composableBuilder(
+    column: $table.goalValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get registeredValue => $composableBuilder(
+    column: $table.registeredValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get percent => $composableBuilder(
+    column: $table.percent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get goalVersionId => $composableBuilder(
+    column: $table.goalVersionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hasRecords => $composableBuilder(
+    column: $table.hasRecords,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get finalized => $composableBuilder(
+    column: $table.finalized,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DailyAdherenceRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyAdherenceRecordsTable> {
+  $$DailyAdherenceRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get dayKey =>
+      $composableBuilder(column: $table.dayKey, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get goalState =>
+      $composableBuilder(column: $table.goalState, builder: (column) => column);
+
+  GeneratedColumn<double> get goalValue =>
+      $composableBuilder(column: $table.goalValue, builder: (column) => column);
+
+  GeneratedColumn<double> get registeredValue => $composableBuilder(
+    column: $table.registeredValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get percent =>
+      $composableBuilder(column: $table.percent, builder: (column) => column);
+
+  GeneratedColumn<String> get goalVersionId => $composableBuilder(
+    column: $table.goalVersionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get hasRecords => $composableBuilder(
+    column: $table.hasRecords,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get finalized =>
+      $composableBuilder(column: $table.finalized, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$DailyAdherenceRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyAdherenceRecordsTable,
+          DailyAdherenceRecord,
+          $$DailyAdherenceRecordsTableFilterComposer,
+          $$DailyAdherenceRecordsTableOrderingComposer,
+          $$DailyAdherenceRecordsTableAnnotationComposer,
+          $$DailyAdherenceRecordsTableCreateCompanionBuilder,
+          $$DailyAdherenceRecordsTableUpdateCompanionBuilder,
+          (
+            DailyAdherenceRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $DailyAdherenceRecordsTable,
+              DailyAdherenceRecord
+            >,
+          ),
+          DailyAdherenceRecord,
+          PrefetchHooks Function()
+        > {
+  $$DailyAdherenceRecordsTableTableManager(
+    _$AppDatabase db,
+    $DailyAdherenceRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyAdherenceRecordsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$DailyAdherenceRecordsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$DailyAdherenceRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> dayKey = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> goalState = const Value.absent(),
+                Value<double?> goalValue = const Value.absent(),
+                Value<double?> registeredValue = const Value.absent(),
+                Value<double?> percent = const Value.absent(),
+                Value<String?> goalVersionId = const Value.absent(),
+                Value<bool> hasRecords = const Value.absent(),
+                Value<bool> finalized = const Value.absent(),
+                Value<DateTime> computedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyAdherenceRecordsCompanion(
+                id: id,
+                dayKey: dayKey,
+                category: category,
+                goalState: goalState,
+                goalValue: goalValue,
+                registeredValue: registeredValue,
+                percent: percent,
+                goalVersionId: goalVersionId,
+                hasRecords: hasRecords,
+                finalized: finalized,
+                computedAt: computedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String dayKey,
+                required String category,
+                required String goalState,
+                Value<double?> goalValue = const Value.absent(),
+                Value<double?> registeredValue = const Value.absent(),
+                Value<double?> percent = const Value.absent(),
+                Value<String?> goalVersionId = const Value.absent(),
+                Value<bool> hasRecords = const Value.absent(),
+                Value<bool> finalized = const Value.absent(),
+                required DateTime computedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DailyAdherenceRecordsCompanion.insert(
+                id: id,
+                dayKey: dayKey,
+                category: category,
+                goalState: goalState,
+                goalValue: goalValue,
+                registeredValue: registeredValue,
+                percent: percent,
+                goalVersionId: goalVersionId,
+                hasRecords: hasRecords,
+                finalized: finalized,
+                computedAt: computedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $DailyAdherenceRecordsTable,
+                    DailyAdherenceRecord
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DailyAdherenceRecordsTable,
+                    DailyAdherenceRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DailyAdherenceRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyAdherenceRecordsTable,
+      DailyAdherenceRecord,
+      $$DailyAdherenceRecordsTableFilterComposer,
+      $$DailyAdherenceRecordsTableOrderingComposer,
+      $$DailyAdherenceRecordsTableAnnotationComposer,
+      $$DailyAdherenceRecordsTableCreateCompanionBuilder,
+      $$DailyAdherenceRecordsTableUpdateCompanionBuilder,
+      (
+        DailyAdherenceRecord,
+        BaseReferences<
+          _$AppDatabase,
+          $DailyAdherenceRecordsTable,
+          DailyAdherenceRecord
+        >,
+      ),
+      DailyAdherenceRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$ChallengeProgressTableCreateCompanionBuilder =
+    ChallengeProgressCompanion Function({
+      required String id,
+      required String challengeId,
+      required String periodKey,
+      required String startDay,
+      required String endDay,
+      Value<int> daysMet,
+      required int daysRequired,
+      required String status,
+      Value<DateTime?> completedAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ChallengeProgressTableUpdateCompanionBuilder =
+    ChallengeProgressCompanion Function({
+      Value<String> id,
+      Value<String> challengeId,
+      Value<String> periodKey,
+      Value<String> startDay,
+      Value<String> endDay,
+      Value<int> daysMet,
+      Value<int> daysRequired,
+      Value<String> status,
+      Value<DateTime?> completedAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$ChallengeProgressTableFilterComposer
+    extends Composer<_$AppDatabase, $ChallengeProgressTable> {
+  $$ChallengeProgressTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get challengeId => $composableBuilder(
+    column: $table.challengeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get periodKey => $composableBuilder(
+    column: $table.periodKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDay => $composableBuilder(
+    column: $table.startDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDay => $composableBuilder(
+    column: $table.endDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get daysMet => $composableBuilder(
+    column: $table.daysMet,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get daysRequired => $composableBuilder(
+    column: $table.daysRequired,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ChallengeProgressTableOrderingComposer
+    extends Composer<_$AppDatabase, $ChallengeProgressTable> {
+  $$ChallengeProgressTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get challengeId => $composableBuilder(
+    column: $table.challengeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get periodKey => $composableBuilder(
+    column: $table.periodKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDay => $composableBuilder(
+    column: $table.startDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDay => $composableBuilder(
+    column: $table.endDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get daysMet => $composableBuilder(
+    column: $table.daysMet,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get daysRequired => $composableBuilder(
+    column: $table.daysRequired,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ChallengeProgressTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ChallengeProgressTable> {
+  $$ChallengeProgressTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get challengeId => $composableBuilder(
+    column: $table.challengeId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get periodKey =>
+      $composableBuilder(column: $table.periodKey, builder: (column) => column);
+
+  GeneratedColumn<String> get startDay =>
+      $composableBuilder(column: $table.startDay, builder: (column) => column);
+
+  GeneratedColumn<String> get endDay =>
+      $composableBuilder(column: $table.endDay, builder: (column) => column);
+
+  GeneratedColumn<int> get daysMet =>
+      $composableBuilder(column: $table.daysMet, builder: (column) => column);
+
+  GeneratedColumn<int> get daysRequired => $composableBuilder(
+    column: $table.daysRequired,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$ChallengeProgressTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ChallengeProgressTable,
+          ChallengeProgressRecord,
+          $$ChallengeProgressTableFilterComposer,
+          $$ChallengeProgressTableOrderingComposer,
+          $$ChallengeProgressTableAnnotationComposer,
+          $$ChallengeProgressTableCreateCompanionBuilder,
+          $$ChallengeProgressTableUpdateCompanionBuilder,
+          (
+            ChallengeProgressRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $ChallengeProgressTable,
+              ChallengeProgressRecord
+            >,
+          ),
+          ChallengeProgressRecord,
+          PrefetchHooks Function()
+        > {
+  $$ChallengeProgressTableTableManager(
+    _$AppDatabase db,
+    $ChallengeProgressTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ChallengeProgressTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ChallengeProgressTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ChallengeProgressTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> challengeId = const Value.absent(),
+                Value<String> periodKey = const Value.absent(),
+                Value<String> startDay = const Value.absent(),
+                Value<String> endDay = const Value.absent(),
+                Value<int> daysMet = const Value.absent(),
+                Value<int> daysRequired = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ChallengeProgressCompanion(
+                id: id,
+                challengeId: challengeId,
+                periodKey: periodKey,
+                startDay: startDay,
+                endDay: endDay,
+                daysMet: daysMet,
+                daysRequired: daysRequired,
+                status: status,
+                completedAt: completedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String challengeId,
+                required String periodKey,
+                required String startDay,
+                required String endDay,
+                Value<int> daysMet = const Value.absent(),
+                required int daysRequired,
+                required String status,
+                Value<DateTime?> completedAt = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ChallengeProgressCompanion.insert(
+                id: id,
+                challengeId: challengeId,
+                periodKey: periodKey,
+                startDay: startDay,
+                endDay: endDay,
+                daysMet: daysMet,
+                daysRequired: daysRequired,
+                status: status,
+                completedAt: completedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ChallengeProgressTable, ChallengeProgressRecord>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ChallengeProgressTable,
+                    ChallengeProgressRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ChallengeProgressTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ChallengeProgressTable,
+      ChallengeProgressRecord,
+      $$ChallengeProgressTableFilterComposer,
+      $$ChallengeProgressTableOrderingComposer,
+      $$ChallengeProgressTableAnnotationComposer,
+      $$ChallengeProgressTableCreateCompanionBuilder,
+      $$ChallengeProgressTableUpdateCompanionBuilder,
+      (
+        ChallengeProgressRecord,
+        BaseReferences<
+          _$AppDatabase,
+          $ChallengeProgressTable,
+          ChallengeProgressRecord
+        >,
+      ),
+      ChallengeProgressRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -24269,4 +27474,8 @@ class $AppDatabaseManager {
       $$SecurityPreferencesTableTableManager(_db, _db.securityPreferences);
   $$SecurityEventsTableTableManager get securityEvents =>
       $$SecurityEventsTableTableManager(_db, _db.securityEvents);
+  $$DailyAdherenceRecordsTableTableManager get dailyAdherenceRecords =>
+      $$DailyAdherenceRecordsTableTableManager(_db, _db.dailyAdherenceRecords);
+  $$ChallengeProgressTableTableManager get challengeProgress =>
+      $$ChallengeProgressTableTableManager(_db, _db.challengeProgress);
 }

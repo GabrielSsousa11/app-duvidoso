@@ -46,7 +46,9 @@ class NotificationActionHandler {
         final item = (await _container.read(routineRepositoryProvider).items()).where((i) => i.id == id).firstOrNull;
         if (item != null) await engine.completeRoutineItem(toSpec(item), now);
       } else if (target == 'elastic_change') {
-        await engine.logElasticChange();
+        // Registro rápido pela notificação: mesmas regras do botão (sem
+        // duplicar, XP limitado). A tela continua atrás do bloqueio do app.
+        await engine.logElasticChange(origin: 'notification');
       }
       router!.go('/home');
       return;
@@ -68,7 +70,7 @@ class NotificationActionHandler {
     if (target.startsWith('appointment:')) {
       router!.push('/appointment/${target.substring(12)}');
     } else if (target == 'elastic_change') {
-      router!.push('/wear/elastics');
+      router!.push('/elastics');
     } else if (target == 'photo') {
       router!.push('/photos');
     } else if (target.startsWith('routine:')) {

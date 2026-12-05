@@ -117,6 +117,7 @@ List<PlannedReminder> planReminders({
   List<ReminderAppointmentInput> appointments = const [],
   DateTime? lastElasticChange,
   double? elasticChangeEveryHours,
+  List<DateTime>? elasticUpcoming,
   DateTime? lastPhoto,
 }) {
   if (!prefs.enabled) return const [];
@@ -169,7 +170,26 @@ List<PlannedReminder> planReminders({
     }
   }
 
-  if (allowed(ReminderCategory.elastics) &&
+  if (allowed(ReminderCategory.elastics) && elasticUpcoming != null) {
+    // Próximas trocas calculadas pelo ElasticScheduleEngine (horários,
+    // momentos ou intervalo). Uma notificação por horário, sem duplicatas.
+    final seen = <String>{};
+    for (final (i, at) in elasticUpcoming.take(6).indexed) {
+      final d = deferQuiet(at);
+      if (d == null || !d.isAfter(now)) continue;
+      final key = 'elastic_change:${d.toUtc().millisecondsSinceEpoch ~/ 60000}';
+      if (!seen.add(key)) continue;
+      out.add(PlannedReminder(
+        key: i == 0 ? 'elastic_change:next' : key,
+        category: ReminderCategory.elastics,
+        title: 'Troca de elásticos',
+        body: 'Está no horário da troca conforme a orientação registrada.',
+        at: d,
+        payload: 'elastic_change',
+        actions: const ['done', 'snooze'],
+      ));
+    }
+  } else if (allowed(ReminderCategory.elastics) &&
       lastElasticChange != null &&
       elasticChangeEveryHours != null &&
       elasticChangeEveryHours > 0) {

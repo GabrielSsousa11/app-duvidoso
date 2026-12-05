@@ -51,6 +51,18 @@ class Prescriptions extends Table with _Id {
   TextColumn get authorName => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get supersededAt => dateTime().nullable()();
+  // v3 — detalhes dos elásticos e protocolo de troca (todos opcionais:
+  // só existem se foram informados/orientados).
+  TextColumn get elasticType => text().nullable()(); // ex.: intermaxilar
+  TextColumn get elasticClass => text().nullable()(); // ex.: Classe II
+  TextColumn get elasticSize => text().nullable()(); // ex.: 1/4"
+  TextColumn get elasticForce => text().nullable()(); // ex.: Médio
+  TextColumn get positioning => text().nullable()();
+  TextColumn get changeProtocol => text().nullable()(); // interval | times | moments | free
+  TextColumn get changeSlots => text().nullable()(); // "rótulo@minutos;..." (times/moments)
+  IntColumn get changesPerDay => integer().nullable()();
+  TextColumn get status => text().withDefault(const Constant('active'))(); // active | paused | suspended | completed
+  DateTimeColumn get endDate => dateTime().nullable()();
 }
 
 /// Sessões de uso unificadas (elásticos, contenção, aparelho móvel, alinhadores).
@@ -70,6 +82,11 @@ class WearSessions extends Table with _Id {
 class ElasticReplacements extends Table with _Id {
   DateTimeColumn get at => dateTime()();
   TextColumn get note => text().nullable()();
+  // v3
+  TextColumn get origin => text().withDefault(const Constant('button'))(); // button | notification | routine | manual
+  TextColumn get xpKey => text().nullable()(); // chave de XP concedida (para desfazer)
+  TextColumn get prescriptionId => text().nullable()(); // versão vigente no registro
+  DateTimeColumn get deletedAt => dateTime().nullable()();
 }
 
 /// Ocorrências: esquecimento, perda, quebra, problema.
@@ -277,8 +294,52 @@ class NotificationHistory extends Table with _Id {
   TextColumn get kind => text()();
   TextColumn get title => text()();
   DateTimeColumn get scheduledFor => dateTime().nullable()();
-  TextColumn get event => text()(); // scheduled | shown | action | snoozed
+  TextColumn get event => text()(); // scheduled | shown | action | snoozed | inbox
   DateTimeColumn get createdAt => dateTime()();
+  // v3 — central de notificações no app (texto genérico, sem dados clínicos).
+  TextColumn get body => text().nullable()();
+  TextColumn get route => text().nullable()();
+  DateTimeColumn get readAt => dateTime().nullable()();
+}
+
+/// v3 — adesão diária consolidada por categoria. Guarda a meta e a versão da
+/// prescrição usadas no cálculo, para que mudanças futuras não sejam retroativas.
+@DataClassName('DailyAdherenceRecord')
+class DailyAdherenceRecords extends Table with _Id {
+  TextColumn get dayKey => text()();
+  TextColumn get category => text()(); // AdherenceCategory.name
+  TextColumn get goalState => text()(); // GoalState.name
+  RealColumn get goalValue => real().nullable()();
+  RealColumn get registeredValue => real().nullable()();
+  RealColumn get percent => real().nullable()();
+  TextColumn get goalVersionId => text().nullable()();
+  BoolColumn get hasRecords => boolean().withDefault(const Constant(false))();
+  BoolColumn get finalized => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get computedAt => dateTime()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {dayKey, category},
+      ];
+}
+
+/// v3 — progresso de desafios (ex.: 7 dias de elásticos).
+@DataClassName('ChallengeProgressRecord')
+class ChallengeProgress extends Table with _Id {
+  TextColumn get challengeId => text()(); // elastic7 | elastic30
+  TextColumn get periodKey => text()(); // semana ISO ou início da sequência
+  TextColumn get startDay => text()();
+  TextColumn get endDay => text()();
+  IntColumn get daysMet => integer().withDefault(const Constant(0))();
+  IntColumn get daysRequired => integer()();
+  TextColumn get status => text()(); // active | completed | expired
+  DateTimeColumn get completedAt => dateTime().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {challengeId, periodKey},
+      ];
 }
 
 @DataClassName('ConsentRecord')

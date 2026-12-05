@@ -45,6 +45,7 @@ class ReminderSync {
           db.elasticReplacements,
           db.appSettings,
           db.progressPhotos,
+          db.securityPreferences,
         ]))
         .listen((_) {
       _debounce?.cancel();
@@ -129,7 +130,11 @@ class ReminderSync {
       elasticChangeEveryHours: pres?.changeEveryHours,
       lastPhoto: allPhotos.isEmpty ? profileCreated?.toLocal() : allPhotos.last.takenAt.toLocal(),
     );
-    final count = await service.applyPlan(plan, lockScreenDetails: s.flag(SettingKeys.notifLockScreenDetails));
+    // Notificações discretas por padrão (Segurança e acesso).
+    final security = await db.select(db.securityPreferences).get();
+    final hide = security.isEmpty || security.first.hideNotificationContent;
+    final count = await service.applyPlan(hide ? plan.map(discreet).toList() : plan,
+        lockScreenDetails: s.flag(SettingKeys.notifLockScreenDetails));
     return count;
   }
 

@@ -13,17 +13,30 @@ abstract interface class SecretStore {
 /// Implementação Android/iOS: flutter_secure_storage cifra os valores com
 /// chaves mantidas no Android Keystore / iOS Keychain.
 class PlatformSecretStore implements SecretStore {
-  const PlatformSecretStore();
+  const PlatformSecretStore() : _credentials = false;
+
+  /// Cofre dos verificadores de PIN/senha e contadores de tentativas. No iOS
+  /// só é legível com o aparelho desbloqueado e nunca migra para outro
+  /// aparelho via backup (`unlocked_this_device`).
+  const PlatformSecretStore.credentials() : _credentials = true;
+  final bool _credentials;
+
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(),
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
   );
+  static const _credentialStorage = FlutterSecureStorage(
+    aOptions: AndroidOptions(),
+    iOptions: IOSOptions(accessibility: KeychainAccessibility.unlocked_this_device),
+  );
+  FlutterSecureStorage get _s => _credentials ? _credentialStorage : _storage;
+
   @override
-  Future<String?> read(String key) => _storage.read(key: key);
+  Future<String?> read(String key) => _s.read(key: key);
   @override
-  Future<void> write(String key, String value) => _storage.write(key: key, value: value);
+  Future<void> write(String key, String value) => _s.write(key: key, value: value);
   @override
-  Future<void> delete(String key) => _storage.delete(key: key);
+  Future<void> delete(String key) => _s.delete(key: key);
 }
 
 class InMemorySecretStore implements SecretStore {

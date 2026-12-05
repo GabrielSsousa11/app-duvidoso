@@ -325,3 +325,34 @@ class ReportShares extends Table with _Id {
   TextColumn get channel => text()(); // native_share | email | whatsapp | internal
   DateTimeColumn get at => dateTime()();
 }
+
+/// Preferências de segurança e acesso (uma linha por usuário local).
+/// Nunca contém PIN, senha, código de recuperação ou dado biométrico: os
+/// verificadores ficam no cofre do sistema (Keystore/Keychain).
+@DataClassName('SecurityPreferenceRow')
+class SecurityPreferences extends Table {
+  TextColumn get userId => text()();
+  BoolColumn get appLockEnabled => boolean().withDefault(const Constant(false))();
+  TextColumn get authenticationMethod => text().withDefault(const Constant('none'))(); // biometric | pin | password | device | none
+  BoolColumn get biometricEnabled => boolean().withDefault(const Constant(false))();
+  TextColumn get fallbackMethod => text().nullable()(); // pin | password | device
+  IntColumn get autoLockSeconds => integer().withDefault(const Constant(0))();
+  BoolColumn get protectRecentApps => boolean().withDefault(const Constant(true))();
+  BoolColumn get protectSensitiveScreens => boolean().withDefault(const Constant(true))();
+  BoolColumn get hideNotificationContent => boolean().withDefault(const Constant(true))();
+  BoolColumn get allowDeviceRecovery => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {userId};
+}
+
+/// Histórico local de eventos de acesso (retenção limitada). Sem credenciais.
+@DataClassName('SecurityEvent')
+class SecurityEvents extends Table with _Id {
+  TextColumn get userId => text()();
+  TextColumn get eventType => text()(); // SecurityEventType.name
+  TextColumn get authenticationMethod => text().nullable()(); // AuthMethodUsed.name
+  BoolColumn get success => boolean()();
+  DateTimeColumn get createdAt => dateTime()();
+}

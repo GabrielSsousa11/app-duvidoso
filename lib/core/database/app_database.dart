@@ -35,6 +35,8 @@ part 'app_database.g.dart';
   SyncQueue,
   Reports,
   ReportShares,
+  SecurityPreferences,
+  SecurityEvents,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
@@ -42,7 +44,7 @@ class AppDatabase extends _$AppDatabase {
   /// Incrementar a cada alteração de esquema e adicionar o passo em
   /// [migration]. Os esquemas exportados ficam em `drift_schemas/`.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,8 +53,15 @@ class AppDatabase extends _$AppDatabase {
           await _createIndexes();
         },
         onUpgrade: (m, from, to) async {
-          // Migrações versionadas futuras: `if (from < 2) { ... }`.
           // Nunca apagar tabelas com dados do paciente em uma atualização.
+          if (from < 2) {
+            // v2: Central de Segurança. Só cria tabelas novas; as
+            // preferências antigas (security.*) são migradas pelo
+            // SecurityPreferencesRepository na primeira leitura.
+            await m.createTable(securityPreferences);
+            await m.createTable(securityEvents);
+          }
+          await _createIndexes();
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -70,6 +79,7 @@ class AppDatabase extends _$AppDatabase {
       'CREATE INDEX IF NOT EXISTS idx_xp_at ON xp_transactions (at)',
       'CREATE INDEX IF NOT EXISTS idx_prescription_series ON prescriptions (series_id, version)',
       'CREATE INDEX IF NOT EXISTS idx_sync_next ON sync_queue (next_attempt_at)',
+      'CREATE INDEX IF NOT EXISTS idx_security_events_at ON security_events (created_at)',
     ];
     for (final s in stmts) {
       await customStatement(s);

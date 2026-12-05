@@ -210,6 +210,28 @@ List<PlannedReminder> planReminders({
   return out;
 }
 
+/// Versão discreta (padrão): o texto da notificação não revela detalhes do
+/// tratamento, nem na tela de bloqueio nem na central de notificações.
+PlannedReminder discreet(PlannedReminder r) {
+  final body = switch (r.category) {
+    ReminderCategory.bedtime => 'Está na hora da sua rotina noturna.',
+    ReminderCategory.instructions => 'Você recebeu uma nova orientação.',
+    ReminderCategory.appointments => 'Você tem um compromisso agendado no ORTHO LIFE.',
+    _ => 'Você possui uma tarefa pendente no ORTHO LIFE.',
+  };
+  return PlannedReminder(
+    key: r.key,
+    category: r.category,
+    title: 'ORTHO LIFE',
+    body: body,
+    minutesOfDay: r.minutesOfDay,
+    daysMask: r.daysMask,
+    at: r.at,
+    payload: r.payload,
+    actions: r.actions,
+  );
+}
+
 String _fmtDateTime(DateTime t) {
   final l = t.toLocal();
   String two(int v) => v.toString().padLeft(2, '0');

@@ -13819,6 +13819,1220 @@ class ReportSharesCompanion extends UpdateCompanion<ReportShare> {
   }
 }
 
+class $SecurityPreferencesTable extends SecurityPreferences
+    with TableInfo<$SecurityPreferencesTable, SecurityPreferenceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SecurityPreferencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _appLockEnabledMeta = const VerificationMeta(
+    'appLockEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> appLockEnabled = GeneratedColumn<bool>(
+    'app_lock_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("app_lock_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _authenticationMethodMeta =
+      const VerificationMeta('authenticationMethod');
+  @override
+  late final GeneratedColumn<String> authenticationMethod =
+      GeneratedColumn<String>(
+        'authentication_method',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('none'),
+      );
+  static const VerificationMeta _biometricEnabledMeta = const VerificationMeta(
+    'biometricEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> biometricEnabled = GeneratedColumn<bool>(
+    'biometric_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("biometric_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _fallbackMethodMeta = const VerificationMeta(
+    'fallbackMethod',
+  );
+  @override
+  late final GeneratedColumn<String> fallbackMethod = GeneratedColumn<String>(
+    'fallback_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _autoLockSecondsMeta = const VerificationMeta(
+    'autoLockSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> autoLockSeconds = GeneratedColumn<int>(
+    'auto_lock_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _protectRecentAppsMeta = const VerificationMeta(
+    'protectRecentApps',
+  );
+  @override
+  late final GeneratedColumn<bool> protectRecentApps = GeneratedColumn<bool>(
+    'protect_recent_apps',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("protect_recent_apps" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _protectSensitiveScreensMeta =
+      const VerificationMeta('protectSensitiveScreens');
+  @override
+  late final GeneratedColumn<bool> protectSensitiveScreens =
+      GeneratedColumn<bool>(
+        'protect_sensitive_screens',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("protect_sensitive_screens" IN (0, 1))',
+        ),
+        defaultValue: const Constant(true),
+      );
+  static const VerificationMeta _hideNotificationContentMeta =
+      const VerificationMeta('hideNotificationContent');
+  @override
+  late final GeneratedColumn<bool> hideNotificationContent =
+      GeneratedColumn<bool>(
+        'hide_notification_content',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("hide_notification_content" IN (0, 1))',
+        ),
+        defaultValue: const Constant(true),
+      );
+  static const VerificationMeta _allowDeviceRecoveryMeta =
+      const VerificationMeta('allowDeviceRecovery');
+  @override
+  late final GeneratedColumn<bool> allowDeviceRecovery = GeneratedColumn<bool>(
+    'allow_device_recovery',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("allow_device_recovery" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    appLockEnabled,
+    authenticationMethod,
+    biometricEnabled,
+    fallbackMethod,
+    autoLockSeconds,
+    protectRecentApps,
+    protectSensitiveScreens,
+    hideNotificationContent,
+    allowDeviceRecovery,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'security_preferences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SecurityPreferenceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('app_lock_enabled')) {
+      context.handle(
+        _appLockEnabledMeta,
+        appLockEnabled.isAcceptableOrUnknown(
+          data['app_lock_enabled']!,
+          _appLockEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('authentication_method')) {
+      context.handle(
+        _authenticationMethodMeta,
+        authenticationMethod.isAcceptableOrUnknown(
+          data['authentication_method']!,
+          _authenticationMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('biometric_enabled')) {
+      context.handle(
+        _biometricEnabledMeta,
+        biometricEnabled.isAcceptableOrUnknown(
+          data['biometric_enabled']!,
+          _biometricEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fallback_method')) {
+      context.handle(
+        _fallbackMethodMeta,
+        fallbackMethod.isAcceptableOrUnknown(
+          data['fallback_method']!,
+          _fallbackMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('auto_lock_seconds')) {
+      context.handle(
+        _autoLockSecondsMeta,
+        autoLockSeconds.isAcceptableOrUnknown(
+          data['auto_lock_seconds']!,
+          _autoLockSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('protect_recent_apps')) {
+      context.handle(
+        _protectRecentAppsMeta,
+        protectRecentApps.isAcceptableOrUnknown(
+          data['protect_recent_apps']!,
+          _protectRecentAppsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('protect_sensitive_screens')) {
+      context.handle(
+        _protectSensitiveScreensMeta,
+        protectSensitiveScreens.isAcceptableOrUnknown(
+          data['protect_sensitive_screens']!,
+          _protectSensitiveScreensMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hide_notification_content')) {
+      context.handle(
+        _hideNotificationContentMeta,
+        hideNotificationContent.isAcceptableOrUnknown(
+          data['hide_notification_content']!,
+          _hideNotificationContentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('allow_device_recovery')) {
+      context.handle(
+        _allowDeviceRecoveryMeta,
+        allowDeviceRecovery.isAcceptableOrUnknown(
+          data['allow_device_recovery']!,
+          _allowDeviceRecoveryMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId};
+  @override
+  SecurityPreferenceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SecurityPreferenceRow(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      appLockEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}app_lock_enabled'],
+      )!,
+      authenticationMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}authentication_method'],
+      )!,
+      biometricEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}biometric_enabled'],
+      )!,
+      fallbackMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fallback_method'],
+      ),
+      autoLockSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}auto_lock_seconds'],
+      )!,
+      protectRecentApps: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}protect_recent_apps'],
+      )!,
+      protectSensitiveScreens: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}protect_sensitive_screens'],
+      )!,
+      hideNotificationContent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hide_notification_content'],
+      )!,
+      allowDeviceRecovery: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}allow_device_recovery'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SecurityPreferencesTable createAlias(String alias) {
+    return $SecurityPreferencesTable(attachedDatabase, alias);
+  }
+}
+
+class SecurityPreferenceRow extends DataClass
+    implements Insertable<SecurityPreferenceRow> {
+  final String userId;
+  final bool appLockEnabled;
+  final String authenticationMethod;
+  final bool biometricEnabled;
+  final String? fallbackMethod;
+  final int autoLockSeconds;
+  final bool protectRecentApps;
+  final bool protectSensitiveScreens;
+  final bool hideNotificationContent;
+  final bool allowDeviceRecovery;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SecurityPreferenceRow({
+    required this.userId,
+    required this.appLockEnabled,
+    required this.authenticationMethod,
+    required this.biometricEnabled,
+    this.fallbackMethod,
+    required this.autoLockSeconds,
+    required this.protectRecentApps,
+    required this.protectSensitiveScreens,
+    required this.hideNotificationContent,
+    required this.allowDeviceRecovery,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['app_lock_enabled'] = Variable<bool>(appLockEnabled);
+    map['authentication_method'] = Variable<String>(authenticationMethod);
+    map['biometric_enabled'] = Variable<bool>(biometricEnabled);
+    if (!nullToAbsent || fallbackMethod != null) {
+      map['fallback_method'] = Variable<String>(fallbackMethod);
+    }
+    map['auto_lock_seconds'] = Variable<int>(autoLockSeconds);
+    map['protect_recent_apps'] = Variable<bool>(protectRecentApps);
+    map['protect_sensitive_screens'] = Variable<bool>(protectSensitiveScreens);
+    map['hide_notification_content'] = Variable<bool>(hideNotificationContent);
+    map['allow_device_recovery'] = Variable<bool>(allowDeviceRecovery);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SecurityPreferencesCompanion toCompanion(bool nullToAbsent) {
+    return SecurityPreferencesCompanion(
+      userId: Value(userId),
+      appLockEnabled: Value(appLockEnabled),
+      authenticationMethod: Value(authenticationMethod),
+      biometricEnabled: Value(biometricEnabled),
+      fallbackMethod: fallbackMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fallbackMethod),
+      autoLockSeconds: Value(autoLockSeconds),
+      protectRecentApps: Value(protectRecentApps),
+      protectSensitiveScreens: Value(protectSensitiveScreens),
+      hideNotificationContent: Value(hideNotificationContent),
+      allowDeviceRecovery: Value(allowDeviceRecovery),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SecurityPreferenceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SecurityPreferenceRow(
+      userId: serializer.fromJson<String>(json['userId']),
+      appLockEnabled: serializer.fromJson<bool>(json['appLockEnabled']),
+      authenticationMethod: serializer.fromJson<String>(
+        json['authenticationMethod'],
+      ),
+      biometricEnabled: serializer.fromJson<bool>(json['biometricEnabled']),
+      fallbackMethod: serializer.fromJson<String?>(json['fallbackMethod']),
+      autoLockSeconds: serializer.fromJson<int>(json['autoLockSeconds']),
+      protectRecentApps: serializer.fromJson<bool>(json['protectRecentApps']),
+      protectSensitiveScreens: serializer.fromJson<bool>(
+        json['protectSensitiveScreens'],
+      ),
+      hideNotificationContent: serializer.fromJson<bool>(
+        json['hideNotificationContent'],
+      ),
+      allowDeviceRecovery: serializer.fromJson<bool>(
+        json['allowDeviceRecovery'],
+      ),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'appLockEnabled': serializer.toJson<bool>(appLockEnabled),
+      'authenticationMethod': serializer.toJson<String>(authenticationMethod),
+      'biometricEnabled': serializer.toJson<bool>(biometricEnabled),
+      'fallbackMethod': serializer.toJson<String?>(fallbackMethod),
+      'autoLockSeconds': serializer.toJson<int>(autoLockSeconds),
+      'protectRecentApps': serializer.toJson<bool>(protectRecentApps),
+      'protectSensitiveScreens': serializer.toJson<bool>(
+        protectSensitiveScreens,
+      ),
+      'hideNotificationContent': serializer.toJson<bool>(
+        hideNotificationContent,
+      ),
+      'allowDeviceRecovery': serializer.toJson<bool>(allowDeviceRecovery),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SecurityPreferenceRow copyWith({
+    String? userId,
+    bool? appLockEnabled,
+    String? authenticationMethod,
+    bool? biometricEnabled,
+    Value<String?> fallbackMethod = const Value.absent(),
+    int? autoLockSeconds,
+    bool? protectRecentApps,
+    bool? protectSensitiveScreens,
+    bool? hideNotificationContent,
+    bool? allowDeviceRecovery,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => SecurityPreferenceRow(
+    userId: userId ?? this.userId,
+    appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+    authenticationMethod: authenticationMethod ?? this.authenticationMethod,
+    biometricEnabled: biometricEnabled ?? this.biometricEnabled,
+    fallbackMethod: fallbackMethod.present
+        ? fallbackMethod.value
+        : this.fallbackMethod,
+    autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+    protectRecentApps: protectRecentApps ?? this.protectRecentApps,
+    protectSensitiveScreens:
+        protectSensitiveScreens ?? this.protectSensitiveScreens,
+    hideNotificationContent:
+        hideNotificationContent ?? this.hideNotificationContent,
+    allowDeviceRecovery: allowDeviceRecovery ?? this.allowDeviceRecovery,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SecurityPreferenceRow copyWithCompanion(SecurityPreferencesCompanion data) {
+    return SecurityPreferenceRow(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      appLockEnabled: data.appLockEnabled.present
+          ? data.appLockEnabled.value
+          : this.appLockEnabled,
+      authenticationMethod: data.authenticationMethod.present
+          ? data.authenticationMethod.value
+          : this.authenticationMethod,
+      biometricEnabled: data.biometricEnabled.present
+          ? data.biometricEnabled.value
+          : this.biometricEnabled,
+      fallbackMethod: data.fallbackMethod.present
+          ? data.fallbackMethod.value
+          : this.fallbackMethod,
+      autoLockSeconds: data.autoLockSeconds.present
+          ? data.autoLockSeconds.value
+          : this.autoLockSeconds,
+      protectRecentApps: data.protectRecentApps.present
+          ? data.protectRecentApps.value
+          : this.protectRecentApps,
+      protectSensitiveScreens: data.protectSensitiveScreens.present
+          ? data.protectSensitiveScreens.value
+          : this.protectSensitiveScreens,
+      hideNotificationContent: data.hideNotificationContent.present
+          ? data.hideNotificationContent.value
+          : this.hideNotificationContent,
+      allowDeviceRecovery: data.allowDeviceRecovery.present
+          ? data.allowDeviceRecovery.value
+          : this.allowDeviceRecovery,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SecurityPreferenceRow(')
+          ..write('userId: $userId, ')
+          ..write('appLockEnabled: $appLockEnabled, ')
+          ..write('authenticationMethod: $authenticationMethod, ')
+          ..write('biometricEnabled: $biometricEnabled, ')
+          ..write('fallbackMethod: $fallbackMethod, ')
+          ..write('autoLockSeconds: $autoLockSeconds, ')
+          ..write('protectRecentApps: $protectRecentApps, ')
+          ..write('protectSensitiveScreens: $protectSensitiveScreens, ')
+          ..write('hideNotificationContent: $hideNotificationContent, ')
+          ..write('allowDeviceRecovery: $allowDeviceRecovery, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    userId,
+    appLockEnabled,
+    authenticationMethod,
+    biometricEnabled,
+    fallbackMethod,
+    autoLockSeconds,
+    protectRecentApps,
+    protectSensitiveScreens,
+    hideNotificationContent,
+    allowDeviceRecovery,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SecurityPreferenceRow &&
+          other.userId == this.userId &&
+          other.appLockEnabled == this.appLockEnabled &&
+          other.authenticationMethod == this.authenticationMethod &&
+          other.biometricEnabled == this.biometricEnabled &&
+          other.fallbackMethod == this.fallbackMethod &&
+          other.autoLockSeconds == this.autoLockSeconds &&
+          other.protectRecentApps == this.protectRecentApps &&
+          other.protectSensitiveScreens == this.protectSensitiveScreens &&
+          other.hideNotificationContent == this.hideNotificationContent &&
+          other.allowDeviceRecovery == this.allowDeviceRecovery &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SecurityPreferencesCompanion
+    extends UpdateCompanion<SecurityPreferenceRow> {
+  final Value<String> userId;
+  final Value<bool> appLockEnabled;
+  final Value<String> authenticationMethod;
+  final Value<bool> biometricEnabled;
+  final Value<String?> fallbackMethod;
+  final Value<int> autoLockSeconds;
+  final Value<bool> protectRecentApps;
+  final Value<bool> protectSensitiveScreens;
+  final Value<bool> hideNotificationContent;
+  final Value<bool> allowDeviceRecovery;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SecurityPreferencesCompanion({
+    this.userId = const Value.absent(),
+    this.appLockEnabled = const Value.absent(),
+    this.authenticationMethod = const Value.absent(),
+    this.biometricEnabled = const Value.absent(),
+    this.fallbackMethod = const Value.absent(),
+    this.autoLockSeconds = const Value.absent(),
+    this.protectRecentApps = const Value.absent(),
+    this.protectSensitiveScreens = const Value.absent(),
+    this.hideNotificationContent = const Value.absent(),
+    this.allowDeviceRecovery = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SecurityPreferencesCompanion.insert({
+    required String userId,
+    this.appLockEnabled = const Value.absent(),
+    this.authenticationMethod = const Value.absent(),
+    this.biometricEnabled = const Value.absent(),
+    this.fallbackMethod = const Value.absent(),
+    this.autoLockSeconds = const Value.absent(),
+    this.protectRecentApps = const Value.absent(),
+    this.protectSensitiveScreens = const Value.absent(),
+    this.hideNotificationContent = const Value.absent(),
+    this.allowDeviceRecovery = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<SecurityPreferenceRow> custom({
+    Expression<String>? userId,
+    Expression<bool>? appLockEnabled,
+    Expression<String>? authenticationMethod,
+    Expression<bool>? biometricEnabled,
+    Expression<String>? fallbackMethod,
+    Expression<int>? autoLockSeconds,
+    Expression<bool>? protectRecentApps,
+    Expression<bool>? protectSensitiveScreens,
+    Expression<bool>? hideNotificationContent,
+    Expression<bool>? allowDeviceRecovery,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (appLockEnabled != null) 'app_lock_enabled': appLockEnabled,
+      if (authenticationMethod != null)
+        'authentication_method': authenticationMethod,
+      if (biometricEnabled != null) 'biometric_enabled': biometricEnabled,
+      if (fallbackMethod != null) 'fallback_method': fallbackMethod,
+      if (autoLockSeconds != null) 'auto_lock_seconds': autoLockSeconds,
+      if (protectRecentApps != null) 'protect_recent_apps': protectRecentApps,
+      if (protectSensitiveScreens != null)
+        'protect_sensitive_screens': protectSensitiveScreens,
+      if (hideNotificationContent != null)
+        'hide_notification_content': hideNotificationContent,
+      if (allowDeviceRecovery != null)
+        'allow_device_recovery': allowDeviceRecovery,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SecurityPreferencesCompanion copyWith({
+    Value<String>? userId,
+    Value<bool>? appLockEnabled,
+    Value<String>? authenticationMethod,
+    Value<bool>? biometricEnabled,
+    Value<String?>? fallbackMethod,
+    Value<int>? autoLockSeconds,
+    Value<bool>? protectRecentApps,
+    Value<bool>? protectSensitiveScreens,
+    Value<bool>? hideNotificationContent,
+    Value<bool>? allowDeviceRecovery,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SecurityPreferencesCompanion(
+      userId: userId ?? this.userId,
+      appLockEnabled: appLockEnabled ?? this.appLockEnabled,
+      authenticationMethod: authenticationMethod ?? this.authenticationMethod,
+      biometricEnabled: biometricEnabled ?? this.biometricEnabled,
+      fallbackMethod: fallbackMethod ?? this.fallbackMethod,
+      autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+      protectRecentApps: protectRecentApps ?? this.protectRecentApps,
+      protectSensitiveScreens:
+          protectSensitiveScreens ?? this.protectSensitiveScreens,
+      hideNotificationContent:
+          hideNotificationContent ?? this.hideNotificationContent,
+      allowDeviceRecovery: allowDeviceRecovery ?? this.allowDeviceRecovery,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (appLockEnabled.present) {
+      map['app_lock_enabled'] = Variable<bool>(appLockEnabled.value);
+    }
+    if (authenticationMethod.present) {
+      map['authentication_method'] = Variable<String>(
+        authenticationMethod.value,
+      );
+    }
+    if (biometricEnabled.present) {
+      map['biometric_enabled'] = Variable<bool>(biometricEnabled.value);
+    }
+    if (fallbackMethod.present) {
+      map['fallback_method'] = Variable<String>(fallbackMethod.value);
+    }
+    if (autoLockSeconds.present) {
+      map['auto_lock_seconds'] = Variable<int>(autoLockSeconds.value);
+    }
+    if (protectRecentApps.present) {
+      map['protect_recent_apps'] = Variable<bool>(protectRecentApps.value);
+    }
+    if (protectSensitiveScreens.present) {
+      map['protect_sensitive_screens'] = Variable<bool>(
+        protectSensitiveScreens.value,
+      );
+    }
+    if (hideNotificationContent.present) {
+      map['hide_notification_content'] = Variable<bool>(
+        hideNotificationContent.value,
+      );
+    }
+    if (allowDeviceRecovery.present) {
+      map['allow_device_recovery'] = Variable<bool>(allowDeviceRecovery.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SecurityPreferencesCompanion(')
+          ..write('userId: $userId, ')
+          ..write('appLockEnabled: $appLockEnabled, ')
+          ..write('authenticationMethod: $authenticationMethod, ')
+          ..write('biometricEnabled: $biometricEnabled, ')
+          ..write('fallbackMethod: $fallbackMethod, ')
+          ..write('autoLockSeconds: $autoLockSeconds, ')
+          ..write('protectRecentApps: $protectRecentApps, ')
+          ..write('protectSensitiveScreens: $protectSensitiveScreens, ')
+          ..write('hideNotificationContent: $hideNotificationContent, ')
+          ..write('allowDeviceRecovery: $allowDeviceRecovery, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SecurityEventsTable extends SecurityEvents
+    with TableInfo<$SecurityEventsTable, SecurityEvent> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SecurityEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _eventTypeMeta = const VerificationMeta(
+    'eventType',
+  );
+  @override
+  late final GeneratedColumn<String> eventType = GeneratedColumn<String>(
+    'event_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _authenticationMethodMeta =
+      const VerificationMeta('authenticationMethod');
+  @override
+  late final GeneratedColumn<String> authenticationMethod =
+      GeneratedColumn<String>(
+        'authentication_method',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _successMeta = const VerificationMeta(
+    'success',
+  );
+  @override
+  late final GeneratedColumn<bool> success = GeneratedColumn<bool>(
+    'success',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("success" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    eventType,
+    authenticationMethod,
+    success,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'security_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SecurityEvent> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('event_type')) {
+      context.handle(
+        _eventTypeMeta,
+        eventType.isAcceptableOrUnknown(data['event_type']!, _eventTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventTypeMeta);
+    }
+    if (data.containsKey('authentication_method')) {
+      context.handle(
+        _authenticationMethodMeta,
+        authenticationMethod.isAcceptableOrUnknown(
+          data['authentication_method']!,
+          _authenticationMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('success')) {
+      context.handle(
+        _successMeta,
+        success.isAcceptableOrUnknown(data['success']!, _successMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_successMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SecurityEvent map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SecurityEvent(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      eventType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_type'],
+      )!,
+      authenticationMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}authentication_method'],
+      ),
+      success: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}success'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SecurityEventsTable createAlias(String alias) {
+    return $SecurityEventsTable(attachedDatabase, alias);
+  }
+}
+
+class SecurityEvent extends DataClass implements Insertable<SecurityEvent> {
+  final String id;
+  final String userId;
+  final String eventType;
+  final String? authenticationMethod;
+  final bool success;
+  final DateTime createdAt;
+  const SecurityEvent({
+    required this.id,
+    required this.userId,
+    required this.eventType,
+    this.authenticationMethod,
+    required this.success,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    map['event_type'] = Variable<String>(eventType);
+    if (!nullToAbsent || authenticationMethod != null) {
+      map['authentication_method'] = Variable<String>(authenticationMethod);
+    }
+    map['success'] = Variable<bool>(success);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  SecurityEventsCompanion toCompanion(bool nullToAbsent) {
+    return SecurityEventsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      eventType: Value(eventType),
+      authenticationMethod: authenticationMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(authenticationMethod),
+      success: Value(success),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SecurityEvent.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SecurityEvent(
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      eventType: serializer.fromJson<String>(json['eventType']),
+      authenticationMethod: serializer.fromJson<String?>(
+        json['authenticationMethod'],
+      ),
+      success: serializer.fromJson<bool>(json['success']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'eventType': serializer.toJson<String>(eventType),
+      'authenticationMethod': serializer.toJson<String?>(authenticationMethod),
+      'success': serializer.toJson<bool>(success),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  SecurityEvent copyWith({
+    String? id,
+    String? userId,
+    String? eventType,
+    Value<String?> authenticationMethod = const Value.absent(),
+    bool? success,
+    DateTime? createdAt,
+  }) => SecurityEvent(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    eventType: eventType ?? this.eventType,
+    authenticationMethod: authenticationMethod.present
+        ? authenticationMethod.value
+        : this.authenticationMethod,
+    success: success ?? this.success,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SecurityEvent copyWithCompanion(SecurityEventsCompanion data) {
+    return SecurityEvent(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      eventType: data.eventType.present ? data.eventType.value : this.eventType,
+      authenticationMethod: data.authenticationMethod.present
+          ? data.authenticationMethod.value
+          : this.authenticationMethod,
+      success: data.success.present ? data.success.value : this.success,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SecurityEvent(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('eventType: $eventType, ')
+          ..write('authenticationMethod: $authenticationMethod, ')
+          ..write('success: $success, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    userId,
+    eventType,
+    authenticationMethod,
+    success,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SecurityEvent &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.eventType == this.eventType &&
+          other.authenticationMethod == this.authenticationMethod &&
+          other.success == this.success &&
+          other.createdAt == this.createdAt);
+}
+
+class SecurityEventsCompanion extends UpdateCompanion<SecurityEvent> {
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String> eventType;
+  final Value<String?> authenticationMethod;
+  final Value<bool> success;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const SecurityEventsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.eventType = const Value.absent(),
+    this.authenticationMethod = const Value.absent(),
+    this.success = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SecurityEventsCompanion.insert({
+    required String id,
+    required String userId,
+    required String eventType,
+    this.authenticationMethod = const Value.absent(),
+    required bool success,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       userId = Value(userId),
+       eventType = Value(eventType),
+       success = Value(success),
+       createdAt = Value(createdAt);
+  static Insertable<SecurityEvent> custom({
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? eventType,
+    Expression<String>? authenticationMethod,
+    Expression<bool>? success,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (eventType != null) 'event_type': eventType,
+      if (authenticationMethod != null)
+        'authentication_method': authenticationMethod,
+      if (success != null) 'success': success,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SecurityEventsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String>? eventType,
+    Value<String?>? authenticationMethod,
+    Value<bool>? success,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SecurityEventsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      eventType: eventType ?? this.eventType,
+      authenticationMethod: authenticationMethod ?? this.authenticationMethod,
+      success: success ?? this.success,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (eventType.present) {
+      map['event_type'] = Variable<String>(eventType.value);
+    }
+    if (authenticationMethod.present) {
+      map['authentication_method'] = Variable<String>(
+        authenticationMethod.value,
+      );
+    }
+    if (success.present) {
+      map['success'] = Variable<bool>(success.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SecurityEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('eventType: $eventType, ')
+          ..write('authenticationMethod: $authenticationMethod, ')
+          ..write('success: $success, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -13870,6 +15084,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SyncQueueTable syncQueue = $SyncQueueTable(this);
   late final $ReportsTable reports = $ReportsTable(this);
   late final $ReportSharesTable reportShares = $ReportSharesTable(this);
+  late final $SecurityPreferencesTable securityPreferences =
+      $SecurityPreferencesTable(this);
+  late final $SecurityEventsTable securityEvents = $SecurityEventsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -13905,6 +15122,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncQueue,
     reports,
     reportShares,
+    securityPreferences,
+    securityEvents,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -22369,6 +23588,616 @@ typedef $$ReportSharesTableProcessedTableManager =
       ReportShare,
       PrefetchHooks Function({bool reportId})
     >;
+typedef $$SecurityPreferencesTableCreateCompanionBuilder =
+    SecurityPreferencesCompanion Function({
+      required String userId,
+      Value<bool> appLockEnabled,
+      Value<String> authenticationMethod,
+      Value<bool> biometricEnabled,
+      Value<String?> fallbackMethod,
+      Value<int> autoLockSeconds,
+      Value<bool> protectRecentApps,
+      Value<bool> protectSensitiveScreens,
+      Value<bool> hideNotificationContent,
+      Value<bool> allowDeviceRecovery,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SecurityPreferencesTableUpdateCompanionBuilder =
+    SecurityPreferencesCompanion Function({
+      Value<String> userId,
+      Value<bool> appLockEnabled,
+      Value<String> authenticationMethod,
+      Value<bool> biometricEnabled,
+      Value<String?> fallbackMethod,
+      Value<int> autoLockSeconds,
+      Value<bool> protectRecentApps,
+      Value<bool> protectSensitiveScreens,
+      Value<bool> hideNotificationContent,
+      Value<bool> allowDeviceRecovery,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$SecurityPreferencesTableFilterComposer
+    extends Composer<_$AppDatabase, $SecurityPreferencesTable> {
+  $$SecurityPreferencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get appLockEnabled => $composableBuilder(
+    column: $table.appLockEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get authenticationMethod => $composableBuilder(
+    column: $table.authenticationMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get biometricEnabled => $composableBuilder(
+    column: $table.biometricEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fallbackMethod => $composableBuilder(
+    column: $table.fallbackMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get autoLockSeconds => $composableBuilder(
+    column: $table.autoLockSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get protectRecentApps => $composableBuilder(
+    column: $table.protectRecentApps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get protectSensitiveScreens => $composableBuilder(
+    column: $table.protectSensitiveScreens,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hideNotificationContent => $composableBuilder(
+    column: $table.hideNotificationContent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get allowDeviceRecovery => $composableBuilder(
+    column: $table.allowDeviceRecovery,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SecurityPreferencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SecurityPreferencesTable> {
+  $$SecurityPreferencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get appLockEnabled => $composableBuilder(
+    column: $table.appLockEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get authenticationMethod => $composableBuilder(
+    column: $table.authenticationMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get biometricEnabled => $composableBuilder(
+    column: $table.biometricEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fallbackMethod => $composableBuilder(
+    column: $table.fallbackMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get autoLockSeconds => $composableBuilder(
+    column: $table.autoLockSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get protectRecentApps => $composableBuilder(
+    column: $table.protectRecentApps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get protectSensitiveScreens => $composableBuilder(
+    column: $table.protectSensitiveScreens,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hideNotificationContent => $composableBuilder(
+    column: $table.hideNotificationContent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get allowDeviceRecovery => $composableBuilder(
+    column: $table.allowDeviceRecovery,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SecurityPreferencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SecurityPreferencesTable> {
+  $$SecurityPreferencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<bool> get appLockEnabled => $composableBuilder(
+    column: $table.appLockEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get authenticationMethod => $composableBuilder(
+    column: $table.authenticationMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get biometricEnabled => $composableBuilder(
+    column: $table.biometricEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fallbackMethod => $composableBuilder(
+    column: $table.fallbackMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get autoLockSeconds => $composableBuilder(
+    column: $table.autoLockSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get protectRecentApps => $composableBuilder(
+    column: $table.protectRecentApps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get protectSensitiveScreens => $composableBuilder(
+    column: $table.protectSensitiveScreens,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get hideNotificationContent => $composableBuilder(
+    column: $table.hideNotificationContent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get allowDeviceRecovery => $composableBuilder(
+    column: $table.allowDeviceRecovery,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SecurityPreferencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SecurityPreferencesTable,
+          SecurityPreferenceRow,
+          $$SecurityPreferencesTableFilterComposer,
+          $$SecurityPreferencesTableOrderingComposer,
+          $$SecurityPreferencesTableAnnotationComposer,
+          $$SecurityPreferencesTableCreateCompanionBuilder,
+          $$SecurityPreferencesTableUpdateCompanionBuilder,
+          (
+            SecurityPreferenceRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SecurityPreferencesTable,
+              SecurityPreferenceRow
+            >,
+          ),
+          SecurityPreferenceRow,
+          PrefetchHooks Function()
+        > {
+  $$SecurityPreferencesTableTableManager(
+    _$AppDatabase db,
+    $SecurityPreferencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SecurityPreferencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SecurityPreferencesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SecurityPreferencesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<bool> appLockEnabled = const Value.absent(),
+                Value<String> authenticationMethod = const Value.absent(),
+                Value<bool> biometricEnabled = const Value.absent(),
+                Value<String?> fallbackMethod = const Value.absent(),
+                Value<int> autoLockSeconds = const Value.absent(),
+                Value<bool> protectRecentApps = const Value.absent(),
+                Value<bool> protectSensitiveScreens = const Value.absent(),
+                Value<bool> hideNotificationContent = const Value.absent(),
+                Value<bool> allowDeviceRecovery = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SecurityPreferencesCompanion(
+                userId: userId,
+                appLockEnabled: appLockEnabled,
+                authenticationMethod: authenticationMethod,
+                biometricEnabled: biometricEnabled,
+                fallbackMethod: fallbackMethod,
+                autoLockSeconds: autoLockSeconds,
+                protectRecentApps: protectRecentApps,
+                protectSensitiveScreens: protectSensitiveScreens,
+                hideNotificationContent: hideNotificationContent,
+                allowDeviceRecovery: allowDeviceRecovery,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                Value<bool> appLockEnabled = const Value.absent(),
+                Value<String> authenticationMethod = const Value.absent(),
+                Value<bool> biometricEnabled = const Value.absent(),
+                Value<String?> fallbackMethod = const Value.absent(),
+                Value<int> autoLockSeconds = const Value.absent(),
+                Value<bool> protectRecentApps = const Value.absent(),
+                Value<bool> protectSensitiveScreens = const Value.absent(),
+                Value<bool> hideNotificationContent = const Value.absent(),
+                Value<bool> allowDeviceRecovery = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SecurityPreferencesCompanion.insert(
+                userId: userId,
+                appLockEnabled: appLockEnabled,
+                authenticationMethod: authenticationMethod,
+                biometricEnabled: biometricEnabled,
+                fallbackMethod: fallbackMethod,
+                autoLockSeconds: autoLockSeconds,
+                protectRecentApps: protectRecentApps,
+                protectSensitiveScreens: protectSensitiveScreens,
+                hideNotificationContent: hideNotificationContent,
+                allowDeviceRecovery: allowDeviceRecovery,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SecurityPreferencesTable, SecurityPreferenceRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SecurityPreferencesTable,
+                    SecurityPreferenceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SecurityPreferencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SecurityPreferencesTable,
+      SecurityPreferenceRow,
+      $$SecurityPreferencesTableFilterComposer,
+      $$SecurityPreferencesTableOrderingComposer,
+      $$SecurityPreferencesTableAnnotationComposer,
+      $$SecurityPreferencesTableCreateCompanionBuilder,
+      $$SecurityPreferencesTableUpdateCompanionBuilder,
+      (
+        SecurityPreferenceRow,
+        BaseReferences<
+          _$AppDatabase,
+          $SecurityPreferencesTable,
+          SecurityPreferenceRow
+        >,
+      ),
+      SecurityPreferenceRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SecurityEventsTableCreateCompanionBuilder =
+    SecurityEventsCompanion Function({
+      required String id,
+      required String userId,
+      required String eventType,
+      Value<String?> authenticationMethod,
+      required bool success,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$SecurityEventsTableUpdateCompanionBuilder =
+    SecurityEventsCompanion Function({
+      Value<String> id,
+      Value<String> userId,
+      Value<String> eventType,
+      Value<String?> authenticationMethod,
+      Value<bool> success,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$SecurityEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $SecurityEventsTable> {
+  $$SecurityEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get eventType => $composableBuilder(
+    column: $table.eventType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get authenticationMethod => $composableBuilder(
+    column: $table.authenticationMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get success => $composableBuilder(
+    column: $table.success,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SecurityEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SecurityEventsTable> {
+  $$SecurityEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get eventType => $composableBuilder(
+    column: $table.eventType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get authenticationMethod => $composableBuilder(
+    column: $table.authenticationMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get success => $composableBuilder(
+    column: $table.success,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SecurityEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SecurityEventsTable> {
+  $$SecurityEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get eventType =>
+      $composableBuilder(column: $table.eventType, builder: (column) => column);
+
+  GeneratedColumn<String> get authenticationMethod => $composableBuilder(
+    column: $table.authenticationMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get success =>
+      $composableBuilder(column: $table.success, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$SecurityEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SecurityEventsTable,
+          SecurityEvent,
+          $$SecurityEventsTableFilterComposer,
+          $$SecurityEventsTableOrderingComposer,
+          $$SecurityEventsTableAnnotationComposer,
+          $$SecurityEventsTableCreateCompanionBuilder,
+          $$SecurityEventsTableUpdateCompanionBuilder,
+          (
+            SecurityEvent,
+            BaseReferences<_$AppDatabase, $SecurityEventsTable, SecurityEvent>,
+          ),
+          SecurityEvent,
+          PrefetchHooks Function()
+        > {
+  $$SecurityEventsTableTableManager(
+    _$AppDatabase db,
+    $SecurityEventsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SecurityEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SecurityEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SecurityEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> eventType = const Value.absent(),
+                Value<String?> authenticationMethod = const Value.absent(),
+                Value<bool> success = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SecurityEventsCompanion(
+                id: id,
+                userId: userId,
+                eventType: eventType,
+                authenticationMethod: authenticationMethod,
+                success: success,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String userId,
+                required String eventType,
+                Value<String?> authenticationMethod = const Value.absent(),
+                required bool success,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SecurityEventsCompanion.insert(
+                id: id,
+                userId: userId,
+                eventType: eventType,
+                authenticationMethod: authenticationMethod,
+                success: success,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SecurityEventsTable, SecurityEvent>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SecurityEventsTable,
+                    SecurityEvent
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SecurityEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SecurityEventsTable,
+      SecurityEvent,
+      $$SecurityEventsTableFilterComposer,
+      $$SecurityEventsTableOrderingComposer,
+      $$SecurityEventsTableAnnotationComposer,
+      $$SecurityEventsTableCreateCompanionBuilder,
+      $$SecurityEventsTableUpdateCompanionBuilder,
+      (
+        SecurityEvent,
+        BaseReferences<_$AppDatabase, $SecurityEventsTable, SecurityEvent>,
+      ),
+      SecurityEvent,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -22436,4 +24265,8 @@ class $AppDatabaseManager {
       $$ReportsTableTableManager(_db, _db.reports);
   $$ReportSharesTableTableManager get reportShares =>
       $$ReportSharesTableTableManager(_db, _db.reportShares);
+  $$SecurityPreferencesTableTableManager get securityPreferences =>
+      $$SecurityPreferencesTableTableManager(_db, _db.securityPreferences);
+  $$SecurityEventsTableTableManager get securityEvents =>
+      $$SecurityEventsTableTableManager(_db, _db.securityEvents);
 }

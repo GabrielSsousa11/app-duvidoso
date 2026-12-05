@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0-dev.3]
+### Corrigido
+- Bloqueio por biometria não desbloqueava: o prompt era aberto enquanto o app ainda voltava do segundo plano e o sistema o cancelava. Agora a autenticação espera o app estar em primeiro plano, usa prompt persistente (retoma se o sistema pausar o app) e trata cancelamentos e bloqueio por tentativas com mensagens claras.
+- Tema Android passou a herdar de `Theme.AppCompat` (exigência do BiometricPrompt).
+### Adicionado
+- Desbloqueio por reconhecimento facial quando o aparelho o oferece a apps (Face ID no iOS, com `NSFaceIDUsageDescription`), além de digital e PIN do aparelho.
+- Tela de bloqueio mostra os métodos disponíveis e pede de novo ao voltar ao app.
+
 ## [1.0.0‑dev] — 2026‑12‑04
 ### Adicionado
 - Banco local criptografado (30 tabelas), chaves no Keystore, arquivos AES‑GCM.

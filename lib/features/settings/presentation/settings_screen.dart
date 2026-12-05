@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
-import '../../../core/security/auth_guard.dart';
+import '../../../core/security/app_authenticator.dart';
 import '../../../core/settings/settings_repository.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
@@ -83,6 +82,7 @@ class SettingsScreen extends ConsumerWidget {
               value: prefs.biometricLock,
               onChanged: (v) => _toggleLock(context, ref, v),
               title: const Text('Bloquear o app com biometria ou PIN do aparelho'),
+              subtitle: const Text('Digital ou reconhecimento facial, conforme o que estiver cadastrado no aparelho.'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -134,18 +134,18 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Future<void> _toggleLock(BuildContext context, WidgetRef ref, bool enable) async {
-    final auth = LocalAuthentication();
-    if (enable && !await auth.isDeviceSupported()) {
+    final auth = AppAuthenticator();
+    final methods = await auth.methods();
+    if (enable && !methods.deviceSupported) {
       if (context.mounted) showSnack(context, 'Configure um bloqueio de tela no aparelho para usar este recurso.');
       return;
     }
-    try {
-      final ok = await AuthGuard.run(() => auth.authenticate(localizedReason: 'Confirme sua identidade para alterar o bloqueio'));
-      if (!ok) return;
-    } on Exception {
-      if (context.mounted) showSnack(context, 'Não foi possível autenticar.');
+    final r = await auth.authenticate('Confirme sua identidade para alterar o bloqueio');
+    if (!r.success) {
+      if (r.message != null && context.mounted) showSnack(context, r.message!);
       return;
     }
     await ref.read(settingsRepositoryProvider).setBool(SettingKeys.biometricLock, enable);
+    if (enable && context.mounted) showSnack(context, 'Bloqueio ativado: use ${methods.description}.');
   }
 }

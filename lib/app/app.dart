@@ -2,10 +2,10 @@ import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalization
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:local_auth/local_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/localization/generated/app_localizations.dart';
+import '../core/security/app_authenticator.dart';
 import '../core/security/auth_guard.dart';
 import '../core/theme/app_theme.dart';
 import 'bootstrap.dart';
@@ -99,58 +99,93 @@ class _OrthoLifeAppState extends ConsumerState<OrthoLifeApp> with WidgetsBinding
   }
 }
 
-/// Tela de bloqueio (biometria ou credencial do aparelho).
+/// Tela de bloqueio (biometria — digital ou rosto — ou credencial do aparelho).
 class LockScreen extends StatefulWidget {
-  const LockScreen({super.key, required this.onUnlocked});
+  const LockScreen({super.key, required this.onUnlocked, this.authenticator});
   final VoidCallback onUnlocked;
+  final AppAuthenticator? authenticator;
   @override
   State<LockScreen> createState() => _LockScreenState();
 }
 
 class _LockScreenState extends State<LockScreen> {
-  final _auth = LocalAuthentication();
+  late final AppAuthenticator _auth = widget.authenticator ?? AppAuthenticator();
+  late final AppLifecycleListener _lifecycle;
+  AuthMethods? _methods;
   String? _error;
+  bool _busy = false;
+  bool _done = false;
 
   @override
   void initState() {
     super.initState();
+    // Ao voltar do segundo plano com o app ainda bloqueado, pede de novo —
+    // mas não quando o "retorno" é o próprio prompt de biometria fechando.
+    _lifecycle = AppLifecycleListener(onResume: () {
+      if (!AuthGuard.active) _unlock();
+    });
+    _auth.methods().then((m) {
+      if (mounted) setState(() => _methods = m);
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) => _unlock());
   }
 
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
   Future<void> _unlock() async {
-    final l = AppLocalizations.of(context);
-    try {
-      final ok = await AuthGuard.run(() => _auth.authenticate(localizedReason: l.unlockReason));
-      if (ok) {
-        widget.onUnlocked();
-      } else if (mounted) {
-        setState(() => _error = 'Não foi possível confirmar. Tente novamente.');
-      }
-    } catch (_) {
-      if (mounted) setState(() => _error = 'Biometria indisponível. Use o bloqueio de tela do aparelho.');
+    if (_busy || _done || !mounted) return;
+    final reason = AppLocalizations.of(context).unlockReason;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final r = await _auth.authenticate(reason);
+    if (!mounted) return;
+    if (r.success) {
+      _done = true;
+      widget.onUnlocked();
+      return;
     }
+    setState(() {
+      _busy = false;
+      _error = r.message;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context);
+    final m = _methods;
+    final faceOnly = m != null && m.face && !m.fingerprint;
     return Material(
       color: t.colorScheme.surface,
       child: SafeArea(
         child: Center(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(32),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.lock_rounded, size: 64, color: t.colorScheme.primary),
               const SizedBox(height: 16),
               Text(l.unlockTitle, style: t.textTheme.titleLarge, textAlign: TextAlign.center),
+              if (m != null) ...[
+                const SizedBox(height: 8),
+                Text('Use ${m.description}.', textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 8),
                 Text(_error!, textAlign: TextAlign.center, style: TextStyle(color: t.colorScheme.error)),
               ],
               const SizedBox(height: 24),
-              FilledButton.icon(onPressed: _unlock, icon: const Icon(Icons.fingerprint), label: Text(l.unlockAction)),
+              FilledButton.icon(
+                onPressed: _busy ? null : _unlock,
+                icon: Icon(faceOnly ? Icons.face_rounded : Icons.fingerprint),
+                label: Text(l.unlockAction),
+              ),
             ]),
           ),
         ),

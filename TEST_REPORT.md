@@ -5,7 +5,7 @@
 | Verificação | Resultado |
 |---|---|
 | `flutter analyze` | **No issues found** |
-| `flutter test` | **133 testes, todos aprovados** |
+| `flutter test` | **139 testes, todos aprovados** |
 | `flutter build apk --debug` | **sucesso** (`app-debug.apk`) |
 | `flutter build apk --release` | **sucesso** com R8 (`app-release.apk`, 82,1 MB universal; assinado com chave de debug) |
 

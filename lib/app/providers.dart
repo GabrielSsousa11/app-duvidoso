@@ -14,7 +14,6 @@ import '../features/adherence/data/adherence_repository.dart';
 import '../features/adherence/data/adherence_service.dart';
 import '../features/calendar/data/appointment_repository.dart';
 import '../features/elastics/domain/challenge_engine.dart';
-import '../features/elastics/domain/elastic_schedule_engine.dart';
 import '../features/discomfort/data/discomfort_repository.dart';
 import '../features/evolution/data/photo_repository.dart';
 import '../features/gamification/data/gamification_repository.dart';
@@ -174,6 +173,7 @@ final _todayTriggerProvider = StreamProvider<int>((ref) {
         db.elasticReplacements,
         db.streakPauses,
         db.hygieneLogs,
+        db.deviceIncidents,
       ]))
       .map((_) => DateTime.now().microsecondsSinceEpoch);
 });
@@ -209,9 +209,9 @@ final todayAdherenceProvider = FutureProvider<DayAdherence>((ref) async {
 
 /// Estado do cartão de trocas. A contagem regressiva na tela é só exibição;
 /// a fonte da verdade são os horários persistidos.
-final elasticStatusProvider = FutureProvider<ElasticScheduleStatus>((ref) async {
+final elasticInputsProvider = FutureProvider<ElasticInputs>((ref) async {
   ref.watch(_todayTriggerProvider);
-  return ref.watch(routineEngineProvider).elasticStatus();
+  return ref.watch(routineEngineProvider).elasticInputs();
 });
 
 /// Desafio 7 Dias de Elásticos (semana atual, segunda a domingo).

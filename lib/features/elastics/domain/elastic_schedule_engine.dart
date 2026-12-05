@@ -82,10 +82,10 @@ class ElasticChangePlan {
 
   /// Quantidade de trocas programadas para um dia (0 = sem programação).
   int get scheduledPerDay => switch (protocol) {
-        ChangeProtocol.times || ChangeProtocol.moments => slots.length,
-        ChangeProtocol.free => changesPerDay ?? 0,
-        ChangeProtocol.interval => _intervalCount(),
-      };
+    ChangeProtocol.times || ChangeProtocol.moments => slots.length,
+    ChangeProtocol.free => changesPerDay ?? 0,
+    ChangeProtocol.interval => _intervalCount(),
+  };
 
   int _intervalCount() {
     if (changesPerDay != null && changesPerDay! > 0) return changesPerDay!;
@@ -179,23 +179,38 @@ abstract final class ElasticScheduleEngine {
   /// Tolerância após o horário antes de considerar "pendente".
   static const dueGrace = Duration(minutes: 60);
 
+  /// [acknowledged]: horários em que o paciente justificou uma troca pendente.
+  /// A justificativa resolve o alerta daquele horário, mas não conta como troca.
   static ElasticScheduleStatus evaluate({
     required ElasticChangePlan? plan,
     required List<DateTime> changes,
     required DateTime now,
+    List<DateTime> acknowledged = const [],
   }) {
     final sorted = [...changes]..sort();
     final window = localDayInterval(now);
-    final today = sorted.where((c) => !c.isBefore(window.start) && c.isBefore(window.end)).toList();
+    bool inToday(DateTime c) => !c.isBefore(window.start) && c.isBefore(window.end);
+    final today = sorted.where(inToday).toList();
+    final acksToday = acknowledged.where(inToday).length;
     final last = sorted.where((c) => !c.isAfter(now)).lastOrNull;
+    final acks = [...acknowledged.where((a) => !a.isAfter(now))]..sort();
+    final reference = [?last, ?acks.lastOrNull].fold<DateTime?>(null, (a, b) => a == null || b.isAfter(a) ? b : a);
     if (plan == null) {
       return ElasticScheduleStatus(
-          state: ElasticCardState.noRoutine, scheduledToday: 0, doneToday: today.length, lastChange: last);
+        state: ElasticCardState.noRoutine,
+        scheduledToday: 0,
+        doneToday: today.length,
+        lastChange: last,
+      );
     }
     final scheduled = plan.scheduledPerDay;
     if (plan.paused) {
       return ElasticScheduleStatus(
-          state: ElasticCardState.paused, scheduledToday: 0, doneToday: today.length, lastChange: last);
+        state: ElasticCardState.paused,
+        scheduledToday: 0,
+        doneToday: today.length,
+        lastChange: last,
+      );
     }
 
     DateTime? next;
@@ -203,9 +218,10 @@ abstract final class ElasticScheduleEngine {
     switch (plan.protocol) {
       case ChangeProtocol.times:
       case ChangeProtocol.moments:
-        // Cada troca registrada hoje cumpre o próximo horário em ordem.
-        if (today.length < plan.slots.length) {
-          final s = plan.slots[today.length];
+        // Cada troca (ou justificativa) registrada hoje cumpre o próximo horário em ordem.
+        final handled = today.length + acksToday;
+        if (handled < plan.slots.length) {
+          final s = plan.slots[handled];
           next = _at(now, s.minutes);
           label = s.label;
         } else if (plan.slots.isNotEmpty) {
@@ -216,8 +232,8 @@ abstract final class ElasticScheduleEngine {
         }
       case ChangeProtocol.interval:
         final h = plan.intervalHours;
-        if (last != null && h != null && h > 0) {
-          next = last.add(Duration(minutes: (h * 60).round()));
+        if (reference != null && h != null && h > 0) {
+          next = reference.add(Duration(minutes: (h * 60).round()));
         }
       case ChangeProtocol.free:
         next = null;
@@ -259,6 +275,7 @@ abstract final class ElasticScheduleEngine {
     required List<DateTime> changes,
     required DateTime now,
     int days = 2,
+    List<DateTime> acknowledged = const [],
   }) {
     if (plan == null || plan.paused) return const [];
     final out = <({DateTime at, String? label})>[];
@@ -269,14 +286,14 @@ abstract final class ElasticScheduleEngine {
         for (var d = 0; d < days; d++) {
           final day = DateTime(t.year, t.month, t.day + d);
           final w = localDayInterval(day);
-          final done = changes.where((c) => !c.isBefore(w.start) && c.isBefore(w.end)).length;
+          final done = [...changes, ...acknowledged].where((c) => !c.isBefore(w.start) && c.isBefore(w.end)).length;
           for (var i = done; i < plan.slots.length; i++) {
             final at = _at(day, plan.slots[i].minutes);
             if (at.isAfter(now)) out.add((at: at, label: plan.slots[i].label));
           }
         }
       case ChangeProtocol.interval:
-        final s = evaluate(plan: plan, changes: changes, now: now);
+        final s = evaluate(plan: plan, changes: changes, now: now, acknowledged: acknowledged);
         if (s.nextChange != null && s.nextChange!.isAfter(now)) out.add((at: s.nextChange!, label: null));
       case ChangeProtocol.free:
         break;

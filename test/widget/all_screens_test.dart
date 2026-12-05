@@ -7,7 +7,10 @@ import 'package:ortho_life/core/localization/generated/app_localizations.dart';
 import 'package:ortho_life/core/providers.dart';
 import 'package:ortho_life/core/security/key_manager.dart';
 import 'package:ortho_life/core/theme/app_theme.dart';
+import 'package:ortho_life/features/adherence/presentation/adherence_history_screen.dart';
 import 'package:ortho_life/features/assistant/presentation/assistant_screen.dart';
+import 'package:ortho_life/features/elastics/presentation/elastic_history_screen.dart';
+import 'package:ortho_life/features/notifications_center/presentation/notification_center_screen.dart';
 import 'package:ortho_life/features/calendar/presentation/appointment_form_screen.dart';
 import 'package:ortho_life/features/calendar/presentation/calendar_screen.dart';
 import 'package:ortho_life/features/dashboard/domain/missions.dart';
@@ -100,7 +103,14 @@ void main() {
     'recovery': () => const RecoveryScreen(),
     'lock screen': () => const AppLockScreen(),
     'step up': () => const StepUpScreen(reason: 'Confirme para exportar seus dados'),
+    'elastics center': () => const ElasticHistoryScreen(),
+    'adherence stats': () => const AdherenceHistoryScreen(),
+    'notification center': () => const NotificationCenterScreen(),
+    'dashboard dark': () => const DashboardScreen(),
+    'elastics center dark': () => const ElasticHistoryScreen(),
+    'adherence stats dark': () => const AdherenceHistoryScreen(),
   };
+  const darkKeys = {'dashboard dark', 'elastics center dark', 'adherence stats dark'};
 
   Future<Harness> seed() async {
     final h = await Harness.create(DateTime.now());
@@ -129,6 +139,8 @@ void main() {
     await h.discomfort.add(at: now, intensity: 6, regions: {'ur'}, symptoms: {'dor'}, notes: 'teste');
     await h.instructions.add(title: 'Usar elásticos', body: 'Conforme orientado', category: 'elastics', source: 'patient');
     await h.journey.seedTemplateIfEmpty();
+    await h.engine.logElasticChange();
+    await h.adherence.addInbox(kind: 'achievement', title: 'Nova medalha: Primeiros Passos', route: '/achievements', dedupeKey: 'seed');
     await h.engine.catchUp();
     return h;
   }
@@ -167,7 +179,9 @@ void main() {
         await tester.pumpWidget(UncontrolledProviderScope(
           container: container,
           child: MaterialApp.router(
-            theme: AppTheme.build(brightness: Brightness.light, seed: ThemeSeed.emerald),
+            theme: darkKeys.contains(entry.key)
+                ? AppTheme.build(brightness: Brightness.dark)
+                : AppTheme.build(brightness: Brightness.light, seed: ThemeSeed.emerald),
             locale: const Locale('pt', 'BR'),
             supportedLocales: const [Locale('pt', 'BR')],
             localizationsDelegates: const [

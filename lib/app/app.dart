@@ -76,7 +76,7 @@ class _OrthoLifeAppState extends ConsumerState<OrthoLifeApp> with WidgetsBinding
   Widget build(BuildContext context) {
     final prefs = ref.watch(appSettingsProvider).value;
     final lock = ref.watch(appLockProvider);
-    final seed = prefs?.seed ?? ThemeSeed.emerald;
+    final seed = prefs?.seed ?? ThemeSeed.turquoise;
     return MaterialApp.router(
       title: 'ORTHO LIFE',
       debugShowCheckedModeBanner: false,

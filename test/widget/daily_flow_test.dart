@@ -90,6 +90,9 @@ void main() {
     await tester.tap(find.text('Configurar depois'));
     await settle(tester);
     expect(find.text('Proteja seu sorriso'), findsNothing);
+    // O painel agora começa pela adesão de hoje; a missão fica mais abaixo.
+    await tester.dragUntilVisible(find.text('Escovação da manhã'), find.byType(Scrollable).first, const Offset(0, -200));
+    await settle(tester);
     await tester.tap(find.text('Escovação da manhã').first);
     await settle(tester);
     await tester.tap(find.text('Concluir').first);

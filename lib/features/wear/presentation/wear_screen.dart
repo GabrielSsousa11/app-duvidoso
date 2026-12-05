@@ -401,7 +401,7 @@ class _IncidentsCard extends ConsumerWidget {
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.circle, size: 10),
-                  title: Text(incidentKinds[i.kind] ?? i.kind),
+                  title: Text(incidentLabel(i.kind)),
                   subtitle: Text([DateFormat('dd/MM/yyyy HH:mm').format(i.at.toLocal()), if (i.note != null) i.note!].join(' · ')),
                 ),
             ]),

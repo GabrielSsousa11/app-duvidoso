@@ -56,4 +56,22 @@ void main() {
     expect(suggestReminderShift(times.take(3).toList(), 21 * 60), isNull);
     expect(suggestReminderShift(times, 23 * 60), isNull);
   });
+
+  test('trocas de elásticos: um lembrete por horário da agenda, sem duplicatas, respeitando silêncio e categoria', () {
+    const prefs = ReminderPrefs(quietStart: 23 * 60, quietEnd: 7 * 60);
+    final up = [
+      DateTime(2026, 6, 10, 13),
+      DateTime(2026, 6, 10, 13), // duplicado
+      DateTime(2026, 6, 10, 23, 30), // silencioso → adiado para 07:00
+      DateTime(2026, 6, 10, 8), // passado
+    ];
+    final r = planReminders(now: now, prefs: prefs, elasticUpcoming: up).where((x) => x.category == ReminderCategory.elastics).toList();
+    expect(r.map((x) => x.at), [DateTime(2026, 6, 10, 13), DateTime(2026, 6, 11, 7)]);
+    expect(r.first.actions, contains('done'));
+    expect(r.map((x) => x.id).toSet(), hasLength(2));
+    final off = planReminders(
+        now: now, prefs: const ReminderPrefs(disabledCategories: {ReminderCategory.elastics}), elasticUpcoming: up);
+    expect(off, isEmpty);
+    expect(discreet(r.first).body, isNot(contains('elástico')));
+  });
 }

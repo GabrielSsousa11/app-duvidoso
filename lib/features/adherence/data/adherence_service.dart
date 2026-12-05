@@ -20,11 +20,11 @@ class DayAdherence {
 }
 
 AdherenceCategory categoryOf(WearKind k) => switch (k) {
-      WearKind.elastics => AdherenceCategory.elastics,
-      WearKind.retainer => AdherenceCategory.retainer,
-      WearKind.removable => AdherenceCategory.removable,
-      WearKind.aligner => AdherenceCategory.aligner,
-    };
+  WearKind.elastics => AdherenceCategory.elastics,
+  WearKind.retainer => AdherenceCategory.retainer,
+  WearKind.removable => AdherenceCategory.removable,
+  WearKind.aligner => AdherenceCategory.aligner,
+};
 
 /// Plano de troca vigente em um dia (respeita versões e pausas).
 ElasticChangePlan? elasticPlanFor(Prescription? p) => p == null
@@ -73,10 +73,7 @@ class AdherenceService {
     for (final c in comps) {
       compsByDay.putIfAbsent(c.dayKey, () => {})[c.taskKey] = c.status;
     }
-    final kindsInUse = {
-      ...history.map((p) => p.kind),
-      ...sessions.map((s) => s.kind),
-    }.map(WearKind.byName).toSet();
+    final kindsInUse = {...history.map((p) => p.kind), ...sessions.map((s) => s.kind)}.map(WearKind.byName).toSet();
 
     final out = <DayAdherence>[];
     var d = start;
@@ -92,8 +89,9 @@ class AdherenceService {
         final cat = categoryOf(k);
         final spans = sessions.where((s) => s.kind == k.name).map((s) => WearSpan(start: s.startAt, end: s.endAt));
         final worn = wearForDay(spans, d, now: n).worn;
-        final hasRecords = sessions.any((s) =>
-            s.kind == k.name && s.startAt.isBefore(w.end) && (s.endAt == null || s.endAt!.isAfter(w.start)));
+        final hasRecords = sessions.any(
+          (s) => s.kind == k.name && s.startAt.isBefore(w.end) && (s.endAt == null || s.endAt!.isAfter(w.start)),
+        );
         final p = WearRepository.prescriptionForDay(history, k, d);
         var state = _stateFor(p, history, k, d, paused);
         var goal = state == GoalState.active ? p?.hoursPerDay : null;
@@ -106,14 +104,16 @@ class AdherenceService {
           version = fz.goalVersionId;
         }
         final hours = worn.inSeconds / 3600;
-        inputs.add(CategoryInput(
-          category: cat,
-          state: state,
-          goal: goal,
-          registered: hours,
-          hasRecords: hasRecords,
-          goalVersionId: version,
-        ));
+        inputs.add(
+          CategoryInput(
+            category: cat,
+            state: state,
+            goal: goal,
+            registered: hours,
+            hasRecords: hasRecords,
+            goalVersionId: version,
+          ),
+        );
         if (k == WearKind.elastics) {
           final plan = (p != null && p.status == 'active') ? elasticPlanFor(p) : null;
           final dayChanges = changes.where((c) => !c.at.isBefore(w.start) && c.at.isBefore(w.end)).length;
@@ -146,20 +146,24 @@ class AdherenceService {
           state = GoalState.parse(fz.goalState);
           g = fz.goalValue;
         }
-        inputs.add(CategoryInput(
-          category: AdherenceCategory.hygiene,
-          state: state,
-          goal: g,
-          registered: done.toDouble(),
-          hasRecords: c.values.isNotEmpty,
-        ));
+        inputs.add(
+          CategoryInput(
+            category: AdherenceCategory.hygiene,
+            state: state,
+            goal: g,
+            registered: done.toDouble(),
+            hasRecords: c.values.isNotEmpty,
+          ),
+        );
       }
 
-      out.add(DayAdherence(
-        day: d,
-        result: AdherenceEngine.compute(inputs),
-        elastic: elasticInput ?? ChallengeDayInput(day: d, paused: paused),
-      ));
+      out.add(
+        DayAdherence(
+          day: d,
+          result: AdherenceEngine.compute(inputs),
+          elastic: elasticInput ?? ChallengeDayInput(day: d, paused: paused),
+        ),
+      );
       d = DateTime(d.year, d.month, d.day + 1);
     }
     return out;

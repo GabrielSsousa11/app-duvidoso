@@ -13,10 +13,28 @@ abstract final class OrthoColors {
   static const blue = Color(0xFF60A5FA);
   static const flame = Color(0xFFFF7A2F);
   static const danger = Color(0xFFD64545);
+
+  // Identidade do painel de adesão e da central de elásticos.
+  static const turquoise = Color(0xFF0891B2); // higiene e navegação
+  static const ocean = Color(0xFF0284C7);
+  static const elasticOrange = Color(0xFFFF9900); // ações de elásticos
+  static const success = Color(0xFF00BF88); // conclusão
+  static const violet = Color(0xFF9333EA); // contenção
+  static const canvas = Color(0xFFF3F7FA);
+  static const textStrong = Color(0xFF111827);
+  static const textMuted = Color(0xFF64748B);
+
+  // Faixas de adesão (0–39, 40–69, 70–89, 90–99, 100).
+  static const bandCoral = Color(0xFFF87171);
+  static const bandYellow = Color(0xFFFACC15);
+  static const bandOrange = Color(0xFFFB923C);
+  static const bandGreen = Color(0xFF34D399);
+  static const bandEmerald = Color(0xFF059669);
 }
 
 /// Temas personalizados gratuitos.
 enum ThemeSeed {
+  turquoise('Turquesa', OrthoColors.turquoise),
   emerald('Esmeralda', OrthoColors.emerald),
   purple('Lavanda', OrthoColors.purple),
   blue('Céu', OrthoColors.blue),
@@ -25,11 +43,11 @@ enum ThemeSeed {
   const ThemeSeed(this.label, this.color);
   final String label;
   final Color color;
-  static ThemeSeed byName(String? n) => ThemeSeed.values.firstWhere((e) => e.name == n, orElse: () => emerald);
+  static ThemeSeed byName(String? n) => ThemeSeed.values.firstWhere((e) => e.name == n, orElse: () => turquoise);
 }
 
 class AppTheme {
-  static ThemeData build({required Brightness brightness, ThemeSeed seed = ThemeSeed.emerald}) {
+  static ThemeData build({required Brightness brightness, ThemeSeed seed = ThemeSeed.turquoise}) {
     final isDark = brightness == Brightness.dark;
     var scheme = ColorScheme.fromSeed(seedColor: seed.color, brightness: brightness);
     if (seed == ThemeSeed.emerald) {
@@ -42,9 +60,20 @@ class AppTheme {
         tertiary: OrthoColors.purple,
       );
     }
+    if (seed == ThemeSeed.turquoise) {
+      scheme = scheme.copyWith(
+        primary: isDark ? const Color(0xFF38BDF8) : OrthoColors.turquoise,
+        onPrimary: isDark ? const Color(0xFF00283A) : OrthoColors.white,
+        primaryContainer: isDark ? const Color(0xFF0C4A5E) : const Color(0xFFE0F5FA),
+        onPrimaryContainer: isDark ? const Color(0xFFCFF3FC) : const Color(0xFF064E63),
+        secondary: OrthoColors.elasticOrange,
+        tertiary: OrthoColors.violet,
+      );
+    }
     scheme = scheme.copyWith(
-      surface: isDark ? const Color(0xFF0F1B22) : OrthoColors.background,
-      onSurface: isDark ? const Color(0xFFE6EEF2) : OrthoColors.ink,
+      surface: isDark ? const Color(0xFF0F1B22) : (seed == ThemeSeed.turquoise ? OrthoColors.canvas : OrthoColors.background),
+      onSurface: isDark ? const Color(0xFFE6EEF2) : (seed == ThemeSeed.turquoise ? OrthoColors.textStrong : OrthoColors.ink),
+      onSurfaceVariant: isDark ? const Color(0xFF9FB3BF) : OrthoColors.textMuted,
       surfaceContainerLowest: isDark ? const Color(0xFF14232B) : OrthoColors.white,
       surfaceContainerLow: isDark ? const Color(0xFF172932) : OrthoColors.white,
       error: OrthoColors.danger,

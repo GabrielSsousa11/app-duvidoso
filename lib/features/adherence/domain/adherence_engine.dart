@@ -140,10 +140,7 @@ abstract final class AdherenceEngine {
     return p > 100 ? 100 : p;
   }
 
-  static AdherenceResult compute(
-    List<CategoryInput> inputs, {
-    Map<AdherenceCategory, double> weights = const {},
-  }) {
+  static AdherenceResult compute(List<CategoryInput> inputs, {Map<AdherenceCategory, double> weights = const {}}) {
     final results = <CategoryResult>[];
     var sum = 0.0, wsum = 0.0;
     for (final i in inputs) {

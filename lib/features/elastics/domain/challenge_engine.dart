@@ -59,11 +59,7 @@ class ChallengeDayInput {
 
 @immutable
 class WeeklyChallengeStatus {
-  const WeeklyChallengeStatus({
-    required this.weekStart,
-    required this.days,
-    required this.metCount,
-  });
+  const WeeklyChallengeStatus({required this.weekStart, required this.days, required this.metCount});
   final DateTime weekStart;
   final List<({DateTime day, ChallengeDayState state})> days;
   final int metCount;

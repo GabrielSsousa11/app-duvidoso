@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/localization/generated/app_localizations.dart';
+import '../features/adherence/presentation/adherence_history_screen.dart';
+import '../features/elastics/presentation/elastic_history_screen.dart';
+import '../features/notifications_center/presentation/notification_center_screen.dart';
 import '../features/assistant/presentation/assistant_screen.dart';
 import '../features/calendar/presentation/appointment_detail_screen.dart';
 import '../features/calendar/presentation/appointment_form_screen.dart';
@@ -83,6 +86,9 @@ GoRouter buildRouter(WidgetRef ref) {
       r('/wear/:kind', (s) => WearScreen(kind: WearKind.byName(s.pathParameters['kind']!))),
       r('/prescription/:kind', (s) => PrescriptionFormScreen(kind: WearKind.byName(s.pathParameters['kind']!))),
       r('/bedtime', (_) => const BedtimeScreen()),
+      r('/elastics', (_) => const ElasticHistoryScreen()),
+      r('/adherence', (_) => const AdherenceHistoryScreen()),
+      r('/notifications', (_) => const NotificationCenterScreen()),
       r('/instructions', (_) => const InstructionsScreen()),
       r('/instructions/new', (s) => InstructionFormScreen(reviseId: s.uri.queryParameters['revise'])),
       r('/instructions/:id', (s) => InstructionDetailScreen(id: s.pathParameters['id']!)),

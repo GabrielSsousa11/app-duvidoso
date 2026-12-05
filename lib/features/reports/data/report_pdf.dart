@@ -98,6 +98,27 @@ Future<Uint8List> buildReportPdf(ReportData r) async {
         if (r.treatmentStart != null) kv('Início do tratamento', df.format(r.treatmentStart!)),
         kv('Etapa atual (registrada)', r.currentStage ?? 'Não registrada'),
       ],
+      if (has(ReportSection.adherence)) ...[
+        title('Adesão geral'),
+        if (r.adherenceDays.every((d) => !d.$3)) line('Nenhuma meta ativa registrada no período.')
+        else ...[
+          kv('Adesão média (dias medidos)', r.adherenceAverage == null ? 'Sem registros' : '${r.adherenceAverage!.round()}%'),
+          kv('Dias com todas as metas registradas', '${r.adherenceGoalDays}'),
+          kv('Dias com registro abaixo da meta', '${r.adherenceIncompleteDays}'),
+          kv('Dias sem registro', '${r.adherenceNoDataDays} (não entram na média)'),
+          pw.SizedBox(height: 4),
+          pw.Text(_s('Médias semanais'), style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10, color: _ink)),
+          for (final w in r.weeklyAdherence) kv(w.$1, w.$2 == null ? 'sem registro' : '${w.$2!.round()}%'),
+          if (r.monthlyAdherence.length > 1) ...[
+            pw.SizedBox(height: 4),
+            pw.Text(_s('Médias mensais'), style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10, color: _ink)),
+            for (final m in r.monthlyAdherence) kv(m.$1, m.$2 == null ? 'sem registro' : '${m.$2!.round()}%'),
+          ],
+          pw.SizedBox(height: 2),
+          pw.Text(_s('Cálculo: média das metas ativas de cada dia (horas ou registros ÷ meta, limitado a 100%). '
+              'Metas pausadas, suspensas ou não cadastradas não entram no cálculo.'), style: const pw.TextStyle(fontSize: 7, color: _grey)),
+        ],
+      ],
       if (has(ReportSection.wear)) ...[
         title('Adesão aos dispositivos'),
         if (r.wear.isEmpty) line('Sem registros de uso no período.'),
@@ -119,7 +140,32 @@ Future<Uint8List> buildReportPdf(ReportData r) async {
         kv('Dias com rotina de higiene completa', '${r.hygieneDaysComplete} de ${r.hygieneDaysScheduled} dias programados'),
         for (final e in r.hygieneCounts.entries) kv(e.key, '${e.value} registro(s)'),
       ],
-      if (has(ReportSection.replacements)) ...[title('Trocas de elásticos'), kv('Trocas registradas', '${r.elasticReplacements}')],
+      if (has(ReportSection.replacements)) ...[
+        title('Trocas de elásticos'),
+        if (r.elasticPrescription != null) kv('Orientação vigente', r.elasticPrescription!),
+        kv('Trocas registradas', '${r.elasticReplacements}'),
+        if (r.elasticDaily.any((d) => d.$3 > 0))
+          kv('Dias com todas as trocas programadas',
+              '${r.elasticDaily.where((d) => d.$3 > 0 && d.$2 >= d.$3).length} de ${r.elasticDaily.where((d) => d.$3 > 0).length}'),
+        if (r.justifiedChanges > 0) kv('Trocas pendentes justificadas', '${r.justifiedChanges}'),
+        if (r.elasticDaily.isNotEmpty) ...[
+          pw.SizedBox(height: 4),
+          pw.Text(_s('Registradas x programadas por dia'), style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10, color: _ink)),
+          pw.Wrap(spacing: 10, runSpacing: 2, children: [
+            for (final d in r.elasticDaily.length > 62 ? r.elasticDaily.sublist(r.elasticDaily.length - 62) : r.elasticDaily)
+              pw.Text(_s('${DateFormat('dd/MM').format(d.$1)}: ${d.$2}${d.$3 > 0 ? '/${d.$3}' : ''}'), style: const pw.TextStyle(fontSize: 8)),
+          ]),
+        ],
+        if (r.elasticChanges.isNotEmpty) ...[
+          pw.SizedBox(height: 4),
+          pw.Text(_s('Histórico de trocas${r.elasticChanges.length > 60 ? ' (últimas 60)' : ''}'),
+              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10, color: _ink)),
+          pw.Wrap(spacing: 10, runSpacing: 2, children: [
+            for (final c in r.elasticChanges.length > 60 ? r.elasticChanges.sublist(r.elasticChanges.length - 60) : r.elasticChanges)
+              pw.Text(_s('${dtf.format(c.$1)} (${c.$2})'), style: const pw.TextStyle(fontSize: 8)),
+          ]),
+        ],
+      ],
       if (has(ReportSection.appointments)) ...[
         title('Consultas'),
         if (r.appointments.isEmpty) line('Nenhuma consulta no período.'),

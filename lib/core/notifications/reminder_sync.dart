@@ -7,6 +7,7 @@ import '../../features/hygiene/data/routine_repository.dart';
 import '../../features/adherence/data/adherence_service.dart';
 import '../../features/elastics/domain/elastic_schedule_engine.dart';
 import '../../features/wear/data/wear_repository.dart';
+import '../../features/wear/domain/incidents.dart';
 import '../../features/wear/domain/wear_calculator.dart';
 import '../database/app_database.dart';
 import '../settings/settings_repository.dart';
@@ -45,6 +46,7 @@ class ReminderSync {
           db.prescriptions,
           db.appointments,
           db.elasticReplacements,
+          db.deviceIncidents,
           db.appSettings,
           db.progressPhotos,
           db.securityPreferences,
@@ -98,10 +100,16 @@ class ReminderSync {
     final appts = (await appointments.all()).where((a) => a.status == 'scheduled' && a.startAt.isAfter(n.toUtc()));
     final pres = WearRepository.prescriptionForDay(await wear.allPrescriptions(), WearKind.elastics, n);
     final last = await wear.lastReplacement();
-    final recent = await wear.replacements(DateTime(n.year, n.month, n.day - 1), n.add(const Duration(days: 2)));
+    final from = DateTime(n.year, n.month, n.day - 1);
+    final recent = await wear.replacements(from, n.add(const Duration(days: 2)));
+    final acks = (await wear.incidents(from, n.add(const Duration(days: 2))))
+        .where((i) => i.deviceKind == WearKind.elastics.name && i.kind == justifiedChangeKind)
+        .map((i) => i.at.toLocal())
+        .toList();
     final upcoming = ElasticScheduleEngine.upcoming(
       plan: elasticPlanFor(pres),
       changes: {...recent.map((r) => r.at.toLocal()), if (last != null) last.at.toLocal()}.toList(),
+      acknowledged: acks,
       now: n,
     );
     final allPhotos = await photos.all();

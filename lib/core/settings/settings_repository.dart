@@ -25,7 +25,7 @@ class SettingsRepository {
 /// Chaves de preferências.
 abstract final class SettingKeys {
   static const themeMode = 'ui.theme_mode'; // system | light | dark
-  static const themeSeed = 'ui.theme_seed'; // emerald | purple | blue | gold
+  static const themeSeed = 'ui.theme_seed'; // turquoise | emerald | purple | blue | gold
   static const reduceMotion = 'ui.reduce_motion';
   static const haptics = 'ui.haptics';
   static const mascotEnabled = 'ui.mascot_enabled';

@@ -11,6 +11,7 @@ import '../../hygiene/data/routine_repository.dart';
 import '../../instructions/data/instruction_repository.dart';
 import '../../mascot/domain/mascot_catalog.dart';
 import '../../wear/data/wear_repository.dart';
+import '../../wear/domain/incidents.dart';
 import '../../wear/domain/wear_calculator.dart';
 import '../domain/achievements.dart';
 import '../domain/levels.dart';
@@ -247,16 +248,34 @@ class RoutineEngine {
     return revoked;
   }
 
-  /// Estado atual do cartão de trocas (calculado de timestamps persistidos).
-  Future<ElasticScheduleStatus> elasticStatus() async {
+  /// Entradas do motor de agenda: plano vigente e trocas/justificativas
+  /// persistidas (a contagem regressiva na tela é recalculada a partir delas).
+  Future<ElasticInputs> elasticInputs() async {
     final n = now();
     final p = await activeElasticPrescription();
-    final plan = elasticPlanFor(p);
-    final recent = await wear.replacements(DateTime(n.year, n.month, n.day - 2), n.add(const Duration(minutes: 1)));
+    final from = DateTime(n.year, n.month, n.day - 2);
+    final to = DateTime(n.year, n.month, n.day + 2);
+    final recent = await wear.replacements(from, to);
     final last = await wear.lastReplacement();
-    final changes = {...recent.map((r) => r.at.toLocal()), if (last != null) last.at.toLocal()}.toList();
-    return ElasticScheduleEngine.evaluate(plan: plan, changes: changes, now: n);
+    final acks = (await wear.incidents(from, to))
+        .where((i) => i.deviceKind == WearKind.elastics.name && i.kind == justifiedChangeKind)
+        .map((i) => i.at.toLocal())
+        .toList();
+    return ElasticInputs(
+      prescription: p,
+      plan: elasticPlanFor(p),
+      changes: {...recent.map((r) => r.at.toLocal()), if (last != null) last.at.toLocal()}.toList()..sort(),
+      acknowledged: acks,
+      recent: recent,
+    );
   }
+
+  /// Estado atual do cartão de trocas (calculado de timestamps persistidos).
+  Future<ElasticScheduleStatus> elasticStatus() async => (await elasticInputs()).evaluate(now());
+
+  /// Justifica uma troca pendente (sem XP): resolve o alerta do horário.
+  Future<void> justifyElasticChange(String reason) =>
+      wear.logIncident(WearKind.elastics, justifiedChangeKind, note: reason);
 
   /// Avalia os desafios de elásticos (semana atual e sequência de 30 dias).
   Future<EngineOutcome> evaluateElasticChallenges(DateTime day) async {
@@ -445,6 +464,24 @@ class RoutineEngine {
     final y = await checkDay(DateTime(n.year, n.month, n.day - 1));
     return y.merge(await checkDay(n));
   }
+}
+
+class ElasticInputs {
+  const ElasticInputs({
+    required this.prescription,
+    required this.plan,
+    required this.changes,
+    required this.acknowledged,
+    required this.recent,
+  });
+  final Prescription? prescription;
+  final ElasticChangePlan? plan;
+  final List<DateTime> changes;
+  final List<DateTime> acknowledged;
+  final List<ElasticReplacement> recent;
+
+  ElasticScheduleStatus evaluate(DateTime now) =>
+      ElasticScheduleEngine.evaluate(plan: plan, changes: changes, now: now, acknowledged: acknowledged);
 }
 
 extension<T> on Iterable<T> {

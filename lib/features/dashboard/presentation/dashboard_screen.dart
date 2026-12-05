@@ -24,6 +24,8 @@ import '../../profile/presentation/avatar.dart';
 import '../../treatment_journey/data/journey_repository.dart';
 import '../../wear/domain/wear_calculator.dart';
 import '../../security/widgets/protect_smile_card.dart';
+import '../../adherence/presentation/adherence_widgets.dart';
+import '../../elastics/presentation/elastic_widgets.dart';
 import '../domain/missions.dart';
 import 'dashboard_widgets.dart';
 
@@ -71,8 +73,14 @@ class DashboardScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
             children: [
               const _Header(),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
+              const _ModuleQuickNav(),
+              const SizedBox(height: 12),
               const ProtectSmileCard(),
+              const DailyAdherenceCard(),
+              const SizedBox(height: 16),
+              const ElasticReplacementCard(bottomSpacing: 16),
+              const WeeklyElasticChallengeCard(bottomSpacing: 16),
               const _TreatmentHero(),
               const SizedBox(height: 16),
               const _SuggestionCard(),
@@ -148,8 +156,7 @@ class DashboardScreen extends ConsumerWidget {
               title: const Text('Troquei os elásticos'),
               onTap: () async {
                 Navigator.pop(c);
-                final o = await ref.read(routineEngineProvider).logElasticChange();
-                if (context.mounted) await celebrate(context, ref, o);
+                await registerElasticChange(context, ref);
               },
             ),
           ListTile(
@@ -166,6 +173,7 @@ class DashboardScreen extends ConsumerWidget {
   }
 }
 
+/// Cabeçalho inteligente: marca, saudação, sequência, notificações e perfil.
 class _Header extends ConsumerWidget {
   const _Header();
   @override
@@ -175,6 +183,7 @@ class _Header extends ConsumerWidget {
     final profile = ref.watch(profileProvider).value;
     final level = ref.watch(levelProvider);
     final streak = ref.watch(hygieneStreakProvider).value;
+    final unread = ref.watch(unreadInboxProvider).value ?? 0;
     final now = ref.watch(clockProvider)();
     final name = profile?.displayName ?? '';
     final greeting = now.hour < 12
@@ -182,30 +191,112 @@ class _Header extends ConsumerWidget {
         : now.hour < 18
             ? l.greetingAfternoon(name)
             : l.greetingEvening(name);
-    return Row(children: [
-      GestureDetector(onTap: () => context.go('/profile'), child: ProfileAvatar(profile: profile, size: 52)),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(greeting, style: t.textTheme.titleLarge, overflow: TextOverflow.ellipsis),
-          const SizedBox(height: 4),
-          InkWell(
-            onTap: () => context.go('/achievements'),
-            child: Row(children: [
-              Flexible(child: InfoPill(label: 'Nível ${level.level} · ${levelTitle(level.level)}', icon: Icons.bolt_rounded)),
-            ]),
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        const OrthoLogo(size: 34),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text('ORTHO LIFE',
+              overflow: TextOverflow.ellipsis,
+              style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: 1.2, color: t.colorScheme.primary)),
+        ),
+        Tooltip(
+          message: 'Consistência e conquistas',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(30),
+            onTap: () => context.push('/adherence'),
+            child: FlameBadge(days: streak?.current ?? 0, milestoneIndex: streak?.milestoneIndex ?? -1, size: 42),
           ),
+        ),
+        IconButton(
+          tooltip: unread == 0 ? 'Notificações' : 'Notificações: $unread não lida(s)',
+          onPressed: () => context.push('/notifications'),
+          icon: Badge(
+            isLabelVisible: unread > 0,
+            label: Text(unread > 99 ? '99+' : '$unread'),
+            child: const Icon(Icons.notifications_rounded),
+          ),
+        ),
+        Semantics(
+          button: true,
+          label: 'Abrir perfil',
+          child: GestureDetector(onTap: () => context.go('/profile'), child: ProfileAvatar(profile: profile, size: 40)),
+        ),
+      ]),
+      const SizedBox(height: 10),
+      Text(greeting, style: t.textTheme.titleLarge, overflow: TextOverflow.ellipsis, maxLines: 2),
+      const SizedBox(height: 4),
+      InkWell(
+        onTap: () => context.go('/achievements'),
+        child: Row(children: [
+          Flexible(child: InfoPill(label: 'Nível ${level.level} · ${levelTitle(level.level)}', icon: Icons.bolt_rounded)),
         ]),
       ),
-      Tooltip(
-        message: 'Sequência de higiene',
-        child: InkWell(
-          borderRadius: BorderRadius.circular(30),
-          onTap: () => context.push('/hygiene'),
-          child: FlameBadge(days: streak?.current ?? 0, milestoneIndex: streak?.milestoneIndex ?? -1, size: 52),
-        ),
-      ),
     ]);
+  }
+}
+
+/// Logotipo vetorial (sem imagem externa).
+class OrthoLogo extends StatelessWidget {
+  const OrthoLogo({super.key, this.size = 36});
+  final double size;
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(size * .3),
+          gradient: const LinearGradient(
+            colors: [OrthoColors.turquoise, OrthoColors.ocean],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Icon(Icons.sentiment_very_satisfied_rounded, color: Colors.white, size: size * .66),
+      );
+}
+
+/// Acesso rápido aos módulos (rolagem horizontal, sem estouro em telas pequenas).
+class _ModuleQuickNav extends StatelessWidget {
+  const _ModuleQuickNav();
+  static const _items = <(IconData, String, String, Color)>[
+    (Icons.dashboard_rounded, 'Painel', '/adherence', OrthoColors.turquoise),
+    (Icons.all_inclusive_rounded, 'Elásticos', '/elastics', OrthoColors.elasticOrange),
+    (Icons.clean_hands_rounded, 'Higiene', '/hygiene', OrthoColors.turquoise),
+    (Icons.shield_moon_rounded, 'Contenção', '/wear/retainer', OrthoColors.violet),
+    (Icons.nightlight_round, 'Aparelho móvel', '/wear/removable', OrthoColors.ocean),
+    (Icons.layers_rounded, 'Alinhadores', '/wear/aligner', OrthoColors.success),
+    (Icons.event_rounded, 'Consultas', '/calendar', OrthoColors.ocean),
+    (Icons.photo_library_rounded, 'Evolução', '/evolution', OrthoColors.violet),
+    (Icons.emoji_events_rounded, 'Conquistas', '/achievements', OrthoColors.gold),
+    (Icons.description_rounded, 'Relatórios', '/reports', OrthoColors.textMuted),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    // Row dentro de rolagem horizontal: a altura acompanha o tamanho da fonte.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (final (icon, label, route, color) in _items)
+          SizedBox(
+            width: 80,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () => route == '/evolution' || route == '/achievements' ? context.go(route) : context.push(route),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+                child: Column(children: [
+                  CircleAvatar(radius: 22, backgroundColor: color.withValues(alpha: .14), child: Icon(icon, color: color)),
+                  const SizedBox(height: 4),
+                  Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: t.textTheme.labelSmall),
+                ]),
+              ),
+            ),
+          ),
+      ]),
+    );
   }
 }
 

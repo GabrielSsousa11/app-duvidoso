@@ -23,6 +23,11 @@ void main() {
     expect(w.daysBelowGoal, 1);
     expect(w.daysWithoutRecord, 2);
     expect(data.discomfort.single.$2, 4);
+    // Adesão geral: dias sem registro sinalizados e fora da média.
+    expect(data.adherenceDays, hasLength(4));
+    expect(data.adherenceAverage, closeTo((100 + 40) / 2, .01));
+    expect(data.adherenceNoDataDays, 2);
+    expect(data.weeklyAdherence, isNotEmpty);
     final pdf = await buildReportPdf(data);
     expect(String.fromCharCodes(pdf.sublist(0, 4)), '%PDF');
     expect(pdf.length, greaterThan(2000));

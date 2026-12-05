@@ -1,4 +1,5 @@
 import '../../../core/utils/time_utils.dart';
+import '../../adherence/data/adherence_service.dart';
 import '../../calendar/data/appointment_repository.dart';
 import '../../dashboard/domain/missions.dart';
 import '../../discomfort/domain/safety_rules.dart';
@@ -94,6 +95,24 @@ class ReportService {
     final disc = await discomfort.range(start, end);
     final inc = await wear.incidents(start, end);
 
+    // Adesão geral e trocas de elásticos (mesmo motor do painel).
+    final adherenceSvc = AdherenceService(wear: wear, routine: routine, gamification: gamification, now: now);
+    final lastDay = endDay.isAfter(n) ? startOfLocalDay(n) : endDay;
+    final adh = lastDay.isBefore(start) ? const <DayAdherence>[] : await adherenceSvc.range(start, lastDay);
+    final changesList = await wear.replacements(start, end);
+    const originLabels = {'button': 'botão', 'notification': 'notificação', 'routine': 'rotina', 'manual': 'registro manual'};
+    final elasticPres = WearRepository.prescriptionForDay(presAll, WearKind.elastics, lastDay);
+    String? elasticSummary;
+    if (elasticPres != null) {
+      final plan = elasticPlanFor(elasticPres);
+      elasticSummary = [
+        [elasticPres.elasticClass, elasticPres.elasticSize, elasticPres.elasticForce].whereType<String>().join(' '),
+        if (elasticPres.positioning != null) 'posicionamento: ${elasticPres.positioning}',
+        if (plan != null) '${plan.scheduledPerDay} troca(s)/dia (${plan.protocol.label.toLowerCase()})',
+        PrescriptionSource.label(elasticPres.source),
+      ].where((x) => x.trim().isNotEmpty).join(' - ');
+    }
+
     final selectedPhotos = <(String, DateTime, dynamic)>[];
     if (sections.contains(ReportSection.photos)) {
       final inPeriod = (await photos.all()).where((x) => !x.takenAt.isBefore(start.toUtc()) && x.takenAt.isBefore(end.toUtc()));
@@ -139,9 +158,19 @@ class ReportService {
             ].join(' - ')
           ),
       ],
-      incidents: [for (final i in inc) (i.at.toLocal(), WearKind.byName(i.deviceKind).label, incidentKinds[i.kind] ?? i.kind)],
+      incidents: [for (final i in inc) (i.at.toLocal(), WearKind.byName(i.deviceKind).label, incidentLabel(i.kind))],
       photos: [for (final x in selectedPhotos) (x.$1, x.$2, x.$3)],
       notes: notes,
+      adherenceDays: [
+        for (final d in adh) (d.day, d.summary.measured ? d.result.overall : null, d.result.hasGoals),
+      ],
+      elasticChanges: [for (final c in changesList) (c.at.toLocal(), originLabels[c.origin] ?? c.origin)],
+      elasticDaily: [
+        for (final d in adh)
+          if (d.elastic.scheduledChanges > 0 || d.elastic.changes > 0) (d.day, d.elastic.changes, d.elastic.scheduledChanges),
+      ],
+      elasticPrescription: elasticSummary,
+      justifiedChanges: inc.where((i) => i.kind == justifiedChangeKind).length,
     );
   }
 }

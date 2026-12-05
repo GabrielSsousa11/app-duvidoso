@@ -60,3 +60,12 @@ configurado. Autorização real fica no servidor (RLS em `supabase/migrations`).
   `workmanager` (desnecessário com agendamento do sistema + catch‑up na abertura),
   `lottie` (animações desenhadas com CustomPainter, sem assets de terceiros).
 - Supabase/FCM: interface `RemoteGateway` pronta; cliente não incluído até haver credenciais.
+
+## Adesão e Elásticos (v1.0.0-dev.5)
+- Domínio puro: `adherence/domain/adherence_engine.dart`, `elastics/domain/elastic_schedule_engine.dart`,
+  `elastics/domain/challenge_engine.dart` (testes em `test/unit/adherence_elastics_test.dart`).
+- `AdherenceService` monta entradas em lote (uma consulta por tabela por período) e persiste
+  `daily_adherence_records`; `RoutineEngine` continua sendo o único ponto de XP
+  (`logElasticChange`, `undoElasticChange`, `evaluateElasticChallenges` dentro de `checkDay`).
+- UI: `ElasticReplacementCard` recalcula o estado a cada segundo a partir de `elasticInputsProvider`
+  (timestamps); `todayAdherenceProvider`, `elasticWeekProvider`, `adherenceRangeProvider(n)`.

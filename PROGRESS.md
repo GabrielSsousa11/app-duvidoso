@@ -14,4 +14,10 @@
 | 9 Android | manifesto, gradle, R8, ícones, splash | ✅ APK debug e release (R8) gerados |
 | 10 Documentação | 12 documentos + materiais da loja | ✅ |
 | 12 Central de Segurança | PIN/senha Argon2id, biometria forte nativa (Kotlin/Swift), bloqueio automático, recuperação, áreas sensíveis, histórico, notificações discretas | ✅ Android compilado · ⏳ iOS requer Xcode · ⏳ aparelhos reais |
+| 13 Adesão e Elásticos | AdherenceEngine, ElasticScheduleEngine, ChallengeEngine, cartões do painel, Central de Elásticos, estatísticas, central de notificações, banco v3, relatório | ✅ Android compilado · ⏳ imagens de referência não recebidas · ⏳ aparelhos reais |
 | 11 Publicação | assinatura, Play Console, revisões | ⏳ ação humana |
+
+## Pendências da fase 13
+- Ajustes visuais finos quando as imagens de referência forem enviadas.
+- Pesos por categoria configuráveis na interface (o motor já aceita pesos).
+- Integração do portal profissional remoto com os novos campos (esquema local pronto).

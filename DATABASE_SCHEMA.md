@@ -400,3 +400,19 @@ Retenção: 90 dias e no máximo 500 linhas.
 
 ## Backend opcional
 Ver `supabase/migrations/20261204000000_init.sql`: `profiles`, `professional_verifications`, `care_links` (escopos), `remote_prescriptions`, `remote_instructions`, `shared_reports`, `messages`, `access_audit`, todas com RLS.
+
+## v3 — Adesão e Elásticos (migração não destrutiva e idempotente)
+- `prescriptions` + `elastic_type`, `elastic_class`, `elastic_size`, `elastic_force`, `positioning`,
+  `change_protocol` (interval|times|moments|free), `change_slots` ("rótulo@minutos;…"),
+  `changes_per_day`, `status` (active|paused|suspended|completed, padrão active), `end_date`.
+- `elastic_replacements` + `origin` (button|notification|routine|manual), `xp_key`,
+  `prescription_id`, `deleted_at` (exclusão lógica).
+- `notification_history` + `body`, `route`, `read_at` (event = 'inbox' para a central do app).
+- `daily_adherence_records` (day_key, category, goal_state, goal_value, registered_value,
+  percent, goal_version_id, has_records, finalized) — único (day_key, category).
+- `challenge_progress` (challenge_id, period_key, start/end_day, days_met, days_required,
+  status, completed_at) — único (challenge_id, period_key).
+- Equivalências do pedido: elastic_prescriptions/adherence_goal_versions/treatment_device_status
+  → `prescriptions` versionada; elastic_wear_sessions → `wear_sessions`; elastic_reminder_schedules
+  → protocolo da prescrição + planejador; weekly_challenges → `challenge_progress`;
+  achievement_unlocks → `user_achievements`; xp_transactions (existente).

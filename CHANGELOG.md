@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.0.0-dev.5] — 2026‑12‑05
+### Adicionado — Dashboard de Adesão e Central Inteligente de Elásticos
+- Cabeçalho inteligente (logo, sequência, notificações com contador, perfil) e acesso rápido
+  aos módulos com rolagem horizontal.
+- Cartão **Adesão de Hoje**: indicador circular animado, faixas de cor, mensagens sem culpa,
+  linhas por módulo; média ponderada só das metas ativas; "Nenhuma meta cadastrada para hoje".
+- Cartão **Troca dos Elásticos** com 6 estados, contagem regressiva baseada em horários
+  persistidos, botão "Troquei os Elásticos Agora (+15 XP)" com desfazer, proteção a toque
+  duplo, troca extra sem XP e justificativa de troca pendente.
+- **Desafio 7 Dias de Elásticos** (seg.–dom., horas + trocas, +150 XP uma vez, medalha
+  "Mestre dos Elásticos") e desafio de 30 dias (+500 XP, medalha "Constância Elástica").
+- Telas: Central de Elásticos (`/elastics`), Estatísticas de adesão (`/adherence`),
+  Central de notificações (`/notifications`).
+- Orientação dos elásticos: tipo, classe, tamanho, força, posicionamento, protocolo de troca
+  (intervalo, horários, momentos da rotina, quantidade), situação (ativa/pausada/suspensa/
+  concluída) e término. Origem sempre indicada ("Informado por você" ≠ profissional verificado).
+- Lembretes de troca por horário da agenda, com ação "Concluir" e respeito ao silêncio.
+- Relatório: adesão geral (médias semanais/mensais), trocas registradas × programadas,
+  histórico de trocas e justificativas.
+- Tema padrão turquesa (#0891B2) com fundo #F3F7FA, adaptado ao modo escuro.
+- Banco v3 (não destrutivo): colunas novas em `prescriptions`, `elastic_replacements` e
+  `notification_history`; tabelas `daily_adherence_records` e `challenge_progress`.
+
 ## [1.0.0-dev.4] — 2026‑12‑05
 ### Adicionado — Central de Segurança Biométrica e Controle de Acesso
 - Perfil > Configurações > **Segurança e acesso**: bloqueio do app com PIN (4 ou 6 dígitos,

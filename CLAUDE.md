@@ -22,6 +22,12 @@
   verificador Argon2id no cofre (`PlatformSecretStore.credentials()`); nunca no banco,
   em SharedPreferences, em logs ou em mensagens de erro. Biometria só pelos mecanismos do
   sistema (canal `com.ortholife.app/security`); nunca câmera/reconhecimento próprio.
+- Adesão/elásticos (`features/adherence`, `features/elastics`): só dados reais. Sem meta ativa
+  → "Nenhuma meta cadastrada para hoje" (nunca 0%/100% automáticos); metas pausadas/suspensas/
+  concluídas não entram no cálculo; dias sem registro ficam fora das médias. Próxima troca vem
+  de timestamps persistidos (`ElasticScheduleEngine`), nunca de Timer; "3 trocas/dia" ≠ "a cada
+  8 h". Registrar troca só por `RoutineEngine.logElasticChange` (anti‑duplicidade, XP limitado
+  às trocas programadas, desfazer remove o XP). Registros retroativos não pontuam.
 - Rotas com fotos/relatórios: envolver em `SensitiveGate`. Exportar, compartilhar,
   imprimir ou excluir registros: chamar `confirmIdentity(context, reason: ...)` antes.
 - Nunca apagar dados clínicos por tentativas erradas; o bloqueio visual não substitui a
@@ -31,5 +37,7 @@
 - `features/<módulo>/{domain,data,presentation}`; regras puras em `domain` com testes unitários.
 - Repositórios recebem `DateTime Function() now` para testes determinísticos (`FakeClock`).
 - Textos de UI em pt‑BR; chaves de l10n em `lib/core/localization/arb`.
+- Banco v3: migrações idempotentes (`_addColumnIfMissing`); meta e versão da prescrição ficam
+  congeladas em `daily_adherence_records` ao finalizar o dia (não retroativo).
 - Testes que montam telas/app usam `...securityOverrides()` (`test/helpers/security_fakes.dart`):
   cofre em memória, Argon2id de custo baixo e `FakePlatformSecurity`.

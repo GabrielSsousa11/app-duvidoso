@@ -25,6 +25,29 @@ catch‑up nunca dupliquem XP. Medalhas são avaliadas a partir de `AchievementS
 consultas e preferências; `NotificationService.applyPlan()` aplica o diff com IDs estáveis
 (FNV‑1a). Horário silencioso: diários dentro da janela são omitidos; únicos são adiados.
 
+## Segurança e acesso (`features/security`)
+- **domain**: `security_policy.dart` (tentativas, PIN/senha, recuperação, bloqueio
+  automático) e `security_models.dart` (`SecurityPrefs`, eventos).
+- **data**: `SecureCredentialService` (Argon2id, cofre do sistema),
+  `AuthenticationAttemptLimiter` (persistido no cofre), `SecurityPreferencesRepository`
+  (tabelas `security_preferences`/`security_events`, migração do bloqueio antigo).
+- **services**: `PlatformSecurity` (canal nativo; fallback `local_auth`),
+  `BiometricAuthService`, `AppLockController` (= AppLockService, `appLockProvider`),
+  `AppLifecycleSecurityObserver`, `SecurityRecoveryService`, `sensitive_route_guard.dart`
+  (`SensitiveGate` + `confirmIdentity`).
+- **presentation/widgets**: `SecuritySettingsScreen`, `AppLockScreen`/`AppLockOverlay`,
+  `PinSetupScreen`, `PasswordSetupScreen`, `RecoveryScreen`, `RecoveryCodeScreen`,
+  `SecurityHistoryScreen`, `AuthPanel`, `PinPad`, `ProtectSmileCard`.
+- **Proteção global**: `OrthoLifeApp` só mostra conteúdo após saber o estado do bloqueio;
+  bloqueado, o navegador fica `Offstage` (sem pintura, toques nem semântica, mas vivo para
+  cronômetros) sob o `AppLockOverlay`. O observer do app raiz é registrado antes do roteador
+  e consome o "voltar". Deep links e notificações navegam por baixo; rotas sensíveis passam
+  por `SensitiveGate`.
+- **Nativo**: Android `MainActivity.kt` (BiometricPrompt `BIOMETRIC_STRONG` + chave AES‑GCM
+  do Keystore com `setInvalidatedByBiometricEnrollment`, credencial do aparelho,
+  `FLAG_SECURE` configurável); iOS `AppDelegate.swift` (`OrthoSecurityPlugin`:
+  `LAContext`, `evaluatedPolicyDomainState`, camada de privacidade, `isCaptured`).
+
 ## Sincronização (opcional)
 `SyncService` mantém fila com backoff exponencial (30 s·2ⁿ, máx. 6 h), coalescência por
 registro e lista branca de entidades. Só envia com autorização explícita e gateway

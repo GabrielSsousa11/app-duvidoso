@@ -18,8 +18,18 @@
 - Ícones devem ser `const IconData` (tree‑shaking de release).
 - Datas no banco em UTC; dias calculados em horário local (`time_utils.dart`).
 - XP sempre com `idempotencyKey` único.
+- Segurança de acesso (`features/security`): PIN/senha/código de recuperação só como
+  verificador Argon2id no cofre (`PlatformSecretStore.credentials()`); nunca no banco,
+  em SharedPreferences, em logs ou em mensagens de erro. Biometria só pelos mecanismos do
+  sistema (canal `com.ortholife.app/security`); nunca câmera/reconhecimento próprio.
+- Rotas com fotos/relatórios: envolver em `SensitiveGate`. Exportar, compartilhar,
+  imprimir ou excluir registros: chamar `confirmIdentity(context, reason: ...)` antes.
+- Nunca apagar dados clínicos por tentativas erradas; o bloqueio visual não substitui a
+  criptografia (banco e arquivos já são cifrados independentemente).
 
 ## Convenções
 - `features/<módulo>/{domain,data,presentation}`; regras puras em `domain` com testes unitários.
 - Repositórios recebem `DateTime Function() now` para testes determinísticos (`FakeClock`).
 - Textos de UI em pt‑BR; chaves de l10n em `lib/core/localization/arb`.
+- Testes que montam telas/app usam `...securityOverrides()` (`test/helpers/security_fakes.dart`):
+  cofre em memória, Argon2id de custo baixo e `FakePlatformSecurity`.

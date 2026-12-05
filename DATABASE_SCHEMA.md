@@ -362,5 +362,41 @@ Restrição única: `{taskKey, dayKey},`
 | channel | text | native_share / email / whatsapp / internal |
 | at | datetime |  |
 
+## `security_preferences` (v2)
+
+Sem PIN, senha, código de recuperação ou dados biométricos (verificadores ficam no cofre do sistema).
+
+| coluna | tipo | detalhes |
+|---|---|---|
+| user_id | text | PK (`local` no modo offline) |
+| app_lock_enabled | bool | padrão false |
+| authentication_method | text | biometric / pin / password / device / none |
+| biometric_enabled | bool | padrão false |
+| fallback_method | text | nulo · pin / password / device |
+| auto_lock_seconds | int | padrão 0 (imediato) |
+| protect_recent_apps | bool | padrão true |
+| protect_sensitive_screens | bool | padrão true |
+| hide_notification_content | bool | padrão true |
+| allow_device_recovery | bool | padrão false |
+| created_at | datetime |  |
+| updated_at | datetime |  |
+
+## `security_events` (v2)
+
+Retenção: 90 dias e no máximo 500 linhas.
+
+| coluna | tipo | detalhes |
+|---|---|---|
+| id | text | PK (UUID v4) |
+| user_id | text |  |
+| event_type | text | lockEnabled / lockDisabled / methodChanged / authSuccess / authFailure / temporaryLockout / recovery / biometricInvalidated |
+| authentication_method | text | nulo · biometric / pin / password / device / recoveryCode |
+| success | bool |  |
+| created_at | datetime | índice |
+
+## Migrações
+- v1 → v2: cria `security_preferences` e `security_events`; nenhuma tabela existente é
+  alterada. As preferências antigas `security.*` são convertidas na primeira leitura.
+
 ## Backend opcional
 Ver `supabase/migrations/20261204000000_init.sql`: `profiles`, `professional_verifications`, `care_links` (escopos), `remote_prescriptions`, `remote_instructions`, `shared_reports`, `messages`, `access_audit`, todas com RLS.

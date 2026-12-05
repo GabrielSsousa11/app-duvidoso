@@ -13,4 +13,5 @@
 | 8 Backend opcional | fila de sync + migrações com RLS | ✅ esquema · ⏳ cliente (credenciais) |
 | 9 Android | manifesto, gradle, R8, ícones, splash | ✅ APK debug e release (R8) gerados |
 | 10 Documentação | 12 documentos + materiais da loja | ✅ |
+| 12 Central de Segurança | PIN/senha Argon2id, biometria forte nativa (Kotlin/Swift), bloqueio automático, recuperação, áreas sensíveis, histórico, notificações discretas | ✅ Android compilado · ⏳ iOS requer Xcode · ⏳ aparelhos reais |
 | 11 Publicação | assinatura, Play Console, revisões | ⏳ ação humana |

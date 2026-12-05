@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.0.0-dev.4] — 2026‑12‑05
+### Adicionado — Central de Segurança Biométrica e Controle de Acesso
+- Perfil > Configurações > **Segurança e acesso**: bloqueio do app com PIN (4 ou 6 dígitos,
+  6 recomendado), senha personalizada ou credencial do aparelho, com biometria opcional
+  (Face ID, Touch ID, impressão digital, reconhecimento facial forte ou "biometria do
+  aparelho" quando o Android não distingue).
+- Detecção do aparelho: classe da biometria no Android (fraca não é aceita), Face ID/Touch ID
+  no iOS, credencial configurada, bloqueio pelo sistema.
+- PIN e senha protegidos por Argon2id no Keystore/Keychain; PINs previsíveis e senhas comuns
+  recusados; indicador de qualidade; compatível com gerenciadores de senha.
+- Limite de tentativas persistente (30 s / 5 min / 30 min) com oferta de recuperação.
+- Código de recuperação (mostrado uma vez), recuperação opcional pelo bloqueio de tela do
+  aparelho e opção explícita de apagar dados como último recurso.
+- Bloqueio automático (imediato, 30 s, 1, 2, 5, 10, 15 ou 30 min), "Bloquear agora",
+  bloqueio sempre ao abrir o app.
+- Tela de desbloqueio com teclado numérico acessível, sem dados pessoais.
+- Áreas sensíveis (fotos, comparação, relatórios) e confirmação de identidade para
+  exportar, compartilhar, imprimir e excluir registros.
+- Proteção de tela configurável (FLAG_SECURE / camada de privacidade no iOS) e conteúdo
+  oculto durante gravação de tela no iOS.
+- Notificações discretas por padrão.
+- Histórico local de acesso (90 dias) e sugestão opcional "Proteja seu sorriso".
+- Banco v2: tabelas `security_preferences` e `security_events` (migração não destrutiva;
+  o bloqueio da versão anterior é preservado como "credencial do aparelho").
+### Corrigido
+- Botão "voltar" com o app bloqueado podia fechar a tela protegida por baixo.
+
 ## [1.0.0-dev.3]
 ### Corrigido
 - Bloqueio por biometria não desbloqueava: o prompt era aberto enquanto o app ainda voltava do segundo plano e o sistema o cancelava. Agora a autenticação espera o app estar em primeiro plano, usa prompt persistente (retoma se o sistema pausar o app) e trata cancelamentos e bloqueio por tentativas com mensagens claras.

@@ -10,6 +10,7 @@ import '../../gamification/presentation/celebration.dart';
 import '../../wear/data/wear_repository.dart';
 import '../data/instruction_repository.dart';
 import 'instructions_screen.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final _one = StreamProvider.family<Instruction?, String>((ref, id) => ref.watch(instructionRepositoryProvider).watchOne(id));
 final _versions = StreamProvider.family<List<Instruction>, String>((ref, s) => ref.watch(instructionRepositoryProvider).watchVersions(s));
@@ -30,7 +31,9 @@ class InstructionDetailScreen extends ConsumerWidget {
             if (v == 'edit') {
               context.push('/instructions/new?revise=$id');
             } else if (v == 'delete') {
-              if (await confirmDialog(context, title: 'Excluir orientação?', message: 'Esta ação não pode ser desfeita.', destructive: true)) {
+              if (await confirmDialog(context, title: 'Excluir orientação?', message: 'Esta ação não pode ser desfeita.', destructive: true) &&
+                  context.mounted &&
+                  await confirmIdentity(context, reason: 'Confirme para excluir a orientação')) {
                 await repo.delete(id);
                 if (context.mounted) context.pop();
               }

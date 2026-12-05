@@ -10,6 +10,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../domain/safety_rules.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final _logs = StreamProvider((ref) {
   final now = ref.watch(clockProvider)();
@@ -100,6 +101,11 @@ class DiscomfortScreen extends ConsumerWidget {
                   subtitle: Text(describeLog(l).split('\n').skip(3).join(' · '), maxLines: 2, overflow: TextOverflow.ellipsis),
                   trailing: PopupMenuButton<String>(
                     onSelected: (v) async {
+                      if (!await confirmIdentity(context,
+                          reason: v == 'share' ? 'Confirme para compartilhar o registro' : 'Confirme para excluir o registro')) {
+                        return;
+                      }
+                      if (!context.mounted) return;
                       if (v == 'share') {
                         await SharePlus.instance.share(ShareParams(text: describeLog(l), subject: 'Registro de desconforto'));
                       } else if (await confirmDialog(context, title: 'Excluir registro?', message: 'Esta ação não pode ser desfeita.', destructive: true)) {

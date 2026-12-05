@@ -7,6 +7,7 @@ import '../../../app/providers.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final _stagesProvider = StreamProvider((ref) => ref.watch(journeyRepositoryProvider).watchStages());
 
@@ -151,7 +152,11 @@ class _StageTile extends ConsumerWidget {
                           case 'milestone':
                             await repo.update(s.id, TreatmentStagesCompanion(isMilestone: Value(!s.isMilestone)));
                           case 'delete':
-                            if (await confirmDialog(context, title: 'Remover etapa?', message: s.name, destructive: true)) await repo.delete(s.id);
+                            if (await confirmDialog(context, title: 'Remover etapa?', message: s.name, destructive: true) &&
+                                context.mounted &&
+                                await confirmIdentity(context, reason: 'Confirme para remover a etapa')) {
+                              await repo.delete(s.id);
+                            }
                         }
                       },
                       itemBuilder: (_) => [

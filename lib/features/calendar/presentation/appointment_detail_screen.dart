@@ -18,6 +18,7 @@ import '../../instructions/presentation/instructions_screen.dart';
 import '../data/appointment_repository.dart';
 import '../domain/ics.dart';
 import 'calendar_screen.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final _appt = StreamProvider.family<Appointment?, String>((ref, id) => ref.watch(appointmentRepositoryProvider).watchOne(id));
 final _hist = StreamProvider.family<List<AppointmentHistoryEntry>, String>((ref, id) => ref.watch(appointmentRepositoryProvider).watchHistory(id));
@@ -100,7 +101,9 @@ class AppointmentDetailScreen extends ConsumerWidget {
                 label: const Text('Cancelar consulta'),
               ),
             OutlinedButton.icon(
-              onPressed: () => _exportIcs(a),
+              onPressed: () async {
+                if (await confirmIdentity(context, reason: 'Confirme para exportar a consulta')) await _exportIcs(a);
+              },
               icon: const Icon(Icons.ios_share),
               label: const Text('Exportar para calendário externo'),
             ),
@@ -132,7 +135,9 @@ class AppointmentDetailScreen extends ConsumerWidget {
             TextButton.icon(
               style: TextButton.styleFrom(foregroundColor: t.colorScheme.error),
               onPressed: () async {
-                if (await confirmDialog(context, title: 'Excluir registro?', message: 'O histórico desta consulta será apagado.', destructive: true)) {
+                if (await confirmDialog(context, title: 'Excluir registro?', message: 'O histórico desta consulta será apagado.', destructive: true) &&
+                    context.mounted &&
+                    await confirmIdentity(context, reason: 'Confirme para excluir a consulta')) {
                   await ref.read(appointmentRepositoryProvider).delete(a.id);
                   if (context.mounted) context.pop();
                 }

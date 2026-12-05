@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Value;
@@ -15,6 +16,7 @@ import '../../../shared/widgets/widgets.dart';
 import '../data/report_pdf.dart';
 import '../data/report_service.dart';
 import '../domain/report_data.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final reportServiceProvider = Provider((ref) => ReportService(
       profile: ref.watch(profileRepositoryProvider),
@@ -86,11 +88,18 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
             canChangeOrientation: false,
             canChangePageFormat: false,
             canDebug: false,
-            allowPrinting: true,
+            allowPrinting: false,
             allowSharing: false,
             pdfFileName: 'relatorio_ortholife.pdf',
             actions: [
               PdfPreviewAction(icon: const Icon(Icons.share), onPressed: (ctx, build, fmt) => _share(id, bytes, 'native_share')),
+              PdfPreviewAction(
+                icon: const Icon(Icons.print_outlined),
+                onPressed: (ctx, build, fmt) async {
+                  if (!await confirmIdentity(ctx, reason: 'Confirme para imprimir o relatório')) return;
+                  await Printing.layoutPdf(onLayout: (_) async => Uint8List.fromList(bytes), name: 'relatorio_ortholife.pdf');
+                },
+              ),
             ],
           ),
           bottomNavigationBar: SafeArea(
@@ -117,6 +126,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   /// Compartilhamento sempre iniciado pelo usuário. O arquivo temporário é
   /// removido em seguida.
   Future<void> _share(String reportId, List<int> bytes, String channel) async {
+    if (!mounted || !await confirmIdentity(context, reason: 'Confirme para compartilhar o relatório')) return;
     final dir = await getTemporaryDirectory();
     final f = File(p.join(dir.path, 'relatorio_ortholife_${DateFormat('yyyyMMdd').format(DateTime.now())}.pdf'));
     await f.writeAsBytes(bytes, flush: true);

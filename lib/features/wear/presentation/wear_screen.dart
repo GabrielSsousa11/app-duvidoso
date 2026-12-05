@@ -15,6 +15,7 @@ import '../data/wear_repository.dart';
 import '../domain/incidents.dart';
 import '../domain/wear_calculator.dart';
 import 'aligner_section.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final _activePrescription = StreamProvider.family<Prescription?, WearKind>(
     (ref, k) => ref.watch(wearRepositoryProvider).watchActivePrescription(k));
@@ -123,6 +124,7 @@ class WearScreen extends ConsumerWidget {
                 if (editing != null)
                   TextButton.icon(
                     onPressed: () async {
+                      if (!await confirmIdentity(c, reason: 'Confirme para excluir o registro de uso')) return;
                       await ref.read(wearRepositoryProvider).remove(editing.id);
                       if (c.mounted) Navigator.pop(c);
                     },

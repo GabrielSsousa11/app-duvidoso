@@ -9,10 +9,13 @@ import '../../../core/security/secure_file_store.dart';
 
 /// Direitos do titular (LGPD art. 18): portabilidade e eliminação.
 class PrivacyService {
-  PrivacyService({required this.db, required this.files, required this.keys});
+  PrivacyService({required this.db, required this.files, required this.keys, this.wipeCredentials});
   final AppDatabase db;
   final SecureFileStore files;
   final KeyManager keys;
+
+  /// Apaga verificadores de PIN/senha, contadores e a chave biométrica.
+  final Future<void> Function()? wipeCredentials;
 
   /// Exporta todos os dados em JSON legível por máquina. Caminhos internos de
   /// arquivos criptografados são omitidos; as fotos podem ser exportadas à
@@ -50,5 +53,6 @@ class PrivacyService {
     }
     await files.wipeAll();
     await keys.destroyAll();
+    await wipeCredentials?.call();
   }
 }

@@ -17,10 +17,24 @@ import '../../../core/database/database_opener.dart';
 import '../../../core/settings/settings_repository.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/legal_texts.dart';
+import '../../security/data/attempt_limiter.dart';
+import '../../security/services/app_lock_service.dart';
 import '../data/privacy_service.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final privacyServiceProvider = Provider((ref) => PrivacyService(
-    db: ref.watch(databaseProvider), files: ref.watch(secureFileStoreProvider), keys: ref.watch(keyManagerProvider)));
+      db: ref.watch(databaseProvider),
+      files: ref.watch(secureFileStoreProvider),
+      keys: ref.watch(keyManagerProvider),
+      wipeCredentials: () async {
+        await ref.read(credentialServiceProvider).clearAll();
+        final store = ref.read(credentialStoreProvider);
+        for (final scope in AuthenticationAttemptLimiter.allScopes) {
+          await store.delete(AuthenticationAttemptLimiter.keyFor(scope));
+        }
+        await ref.read(biometricServiceProvider).disable();
+      },
+    ));
 
 final _consents = StreamProvider((ref) {
   final db = ref.watch(databaseProvider);
@@ -177,6 +191,7 @@ class PrivacyScreen extends ConsumerWidget {
   }
 
   Future<void> _export(BuildContext context, WidgetRef ref) async {
+    if (!await confirmIdentity(context, reason: 'Confirme para exportar seus dados') || !context.mounted) return;
     final withPhotos = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -231,6 +246,7 @@ class PrivacyScreen extends ConsumerWidget {
       ),
     );
     if (typed != true || !context.mounted) return;
+    if (!await confirmIdentity(context, reason: 'Confirme para excluir a conta e todos os dados') || !context.mounted) return;
     await ref.read(notificationServiceProvider).cancelAll();
     await ref.read(privacyServiceProvider).deleteEverything(databaseFile: await databaseFile());
     if (!context.mounted) return;

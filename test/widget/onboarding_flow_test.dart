@@ -15,6 +15,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalization
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 
 import '../helpers/harness.dart';
+import '../helpers/security_fakes.dart';
 
 class _FakeNotifications extends NotificationService {
   @override
@@ -33,6 +34,7 @@ void main() {
       databaseProvider.overrideWithValue(h.db),
       keyManagerProvider.overrideWithValue(KeyManager(InMemorySecretStore())),
       secureFileStoreProvider.overrideWithValue(h.files),
+      ...securityOverrides(),
       notificationServiceProvider.overrideWithValue(_FakeNotifications()),
     ]);
     await tester.pumpWidget(UncontrolledProviderScope(

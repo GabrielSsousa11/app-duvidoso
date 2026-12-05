@@ -20,6 +20,7 @@ import 'package:ortho_life/features/wear/presentation/wear_screen.dart';
 import 'package:drift/drift.dart' show Value;
 
 import '../helpers/harness.dart';
+import '../helpers/security_fakes.dart';
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -42,6 +43,7 @@ void main() {
       databaseProvider.overrideWithValue(h.db),
       keyManagerProvider.overrideWithValue(KeyManager(InMemorySecretStore())),
       secureFileStoreProvider.overrideWithValue(h.files),
+      ...securityOverrides(),
       notificationServiceProvider.overrideWithValue(NotificationService()),
     ]);
     await tester.pumpWidget(UncontrolledProviderScope(
@@ -83,6 +85,11 @@ void main() {
   testWidgets('concluir missão de escovação pelo painel registra tarefa, higiene e XP', (tester) async {
     await pumpApp(tester, const DashboardScreen());
     await settle(tester);
+    // Sugestão "Proteja seu sorriso" aparece no painel e pode ser adiada.
+    expect(find.text('Proteja seu sorriso'), findsOneWidget);
+    await tester.tap(find.text('Configurar depois'));
+    await settle(tester);
+    expect(find.text('Proteja seu sorriso'), findsNothing);
     await tester.tap(find.text('Escovação da manhã').first);
     await settle(tester);
     await tester.tap(find.text('Concluir').first);

@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/providers.dart';
-import '../../../core/security/app_authenticator.dart';
 import '../../../core/settings/settings_repository.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
@@ -76,30 +75,14 @@ class SettingsScreen extends ConsumerWidget {
         SectionCard(
           title: 'Segurança',
           icon: Icons.lock_outline,
-          child: Column(children: [
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: prefs.biometricLock,
-              onChanged: (v) => _toggleLock(context, ref, v),
-              title: const Text('Bloquear o app com biometria ou PIN do aparelho'),
-              subtitle: const Text('Digital ou reconhecimento facial, conforme o que estiver cadastrado no aparelho.'),
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              enabled: prefs.biometricLock,
-              title: const Text('Bloquear após'),
-              trailing: DropdownButton<int>(
-                value: [0, 1, 5, 15].contains(prefs.autoLockMinutes) ? prefs.autoLockMinutes : 5,
-                onChanged: prefs.biometricLock ? (v) => s.set(SettingKeys.autoLockMinutes, '$v') : null,
-                items: const [
-                  DropdownMenuItem(value: 0, child: Text('Imediatamente')),
-                  DropdownMenuItem(value: 1, child: Text('1 minuto')),
-                  DropdownMenuItem(value: 5, child: Text('5 minutos')),
-                  DropdownMenuItem(value: 15, child: Text('15 minutos')),
-                ],
-              ),
-            ),
-          ]),
+          padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
+          child: ListTile(
+            leading: const Icon(Icons.shield_outlined),
+            title: const Text('Segurança e acesso'),
+            subtitle: const Text('Biometria, PIN, senha, bloqueio automático e privacidade da tela'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/security'),
+          ),
         ),
         const SizedBox(height: 12),
         SectionCard(
@@ -133,19 +116,4 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _toggleLock(BuildContext context, WidgetRef ref, bool enable) async {
-    final auth = AppAuthenticator();
-    final methods = await auth.methods();
-    if (enable && !methods.deviceSupported) {
-      if (context.mounted) showSnack(context, 'Configure um bloqueio de tela no aparelho para usar este recurso.');
-      return;
-    }
-    final r = await auth.authenticate('Confirme sua identidade para alterar o bloqueio');
-    if (!r.success) {
-      if (r.message != null && context.mounted) showSnack(context, r.message!);
-      return;
-    }
-    await ref.read(settingsRepositoryProvider).setBool(SettingKeys.biometricLock, enable);
-    if (enable && context.mounted) showSnack(context, 'Bloqueio ativado: use ${methods.description}.');
-  }
 }

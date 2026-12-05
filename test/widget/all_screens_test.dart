@@ -44,7 +44,17 @@ import 'package:ortho_life/features/treatment/domain/device_type.dart';
 import 'package:ortho_life/core/notifications/notification_service.dart';
 import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 
+import 'package:ortho_life/features/security/presentation/app_lock_screen.dart';
+import 'package:ortho_life/features/security/presentation/password_setup_screen.dart';
+import 'package:ortho_life/features/security/presentation/pin_setup_screen.dart';
+import 'package:ortho_life/features/security/presentation/recovery_code_screen.dart';
+import 'package:ortho_life/features/security/presentation/recovery_screen.dart';
+import 'package:ortho_life/features/security/presentation/security_history_screen.dart';
+import 'package:ortho_life/features/security/presentation/security_settings_screen.dart';
+import 'package:ortho_life/features/security/services/sensitive_route_guard.dart';
+
 import '../helpers/harness.dart';
+import '../helpers/security_fakes.dart';
 
 /// Abre cada tela com banco real (em memória) e dados de exemplo. Pega erros
 /// de execução e overflow de layout em tela pequena e com fonte ampliada.
@@ -82,6 +92,14 @@ void main() {
     'settings': () => const SettingsScreen(),
     'notification settings': () => const NotificationSettingsScreen(),
     'onboarding': () => const OnboardingScreen(),
+    'security settings': () => const SecuritySettingsScreen(),
+    'security history': () => const SecurityHistoryScreen(),
+    'pin setup': () => const PinSetupScreen(),
+    'password setup': () => const PasswordSetupScreen(),
+    'recovery code': () => const RecoveryCodeScreen(code: 'ABCDE12345FGHJK67890'),
+    'recovery': () => const RecoveryScreen(),
+    'lock screen': () => const AppLockScreen(),
+    'step up': () => const StepUpScreen(reason: 'Confirme para exportar seus dados'),
   };
 
   Future<Harness> seed() async {
@@ -139,6 +157,7 @@ void main() {
           databaseProvider.overrideWithValue(h.db),
           keyManagerProvider.overrideWithValue(KeyManager(InMemorySecretStore())),
           secureFileStoreProvider.overrideWithValue(h.files),
+      ...securityOverrides(),
           notificationServiceProvider.overrideWithValue(NotificationService()),
         ]);
         final router = GoRouter(routes: [

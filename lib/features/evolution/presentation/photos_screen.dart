@@ -17,6 +17,7 @@ import '../../../core/utils/time_utils.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../gamification/presentation/celebration.dart';
 import '../data/photo_repository.dart';
+import '../../security/services/sensitive_route_guard.dart';
 
 final photosProvider = StreamProvider((ref) => ref.watch(photoRepositoryProvider).watchAll());
 
@@ -158,6 +159,7 @@ class PhotosScreen extends ConsumerWidget {
                       message: 'Uma cópia sem metadados será enviada pelo aplicativo que você escolher. Depois disso ela segue as regras desse aplicativo.')) {
                     return;
                   }
+                  if (!c.mounted || !await confirmIdentity(c, reason: 'Confirme para compartilhar a fotografia')) return;
                   final bytes = await ref.read(photoRepositoryProvider).bytes(ph);
                   final dir = await getTemporaryDirectory();
                   final f = File(p.join(dir.path, 'ortholife_${ph.angle}.jpg'));
@@ -173,7 +175,9 @@ class PhotosScreen extends ConsumerWidget {
                 tooltip: 'Excluir',
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () async {
-                  if (await confirmDialog(c, title: 'Excluir fotografia?', message: 'O arquivo criptografado será apagado.', destructive: true)) {
+                  if (await confirmDialog(c, title: 'Excluir fotografia?', message: 'O arquivo criptografado será apagado.', destructive: true) &&
+                      c.mounted &&
+                      await confirmIdentity(c, reason: 'Confirme para excluir a fotografia')) {
                     await ref.read(photoRepositoryProvider).delete(ph);
                     if (c.mounted) Navigator.pop(c);
                   }

@@ -29,6 +29,9 @@ import '../features/professional/presentation/professional_screen.dart';
 import '../features/profile/presentation/profile_edit_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
+import '../features/security/presentation/security_history_screen.dart';
+import '../features/security/presentation/security_settings_screen.dart';
+import '../features/security/services/sensitive_route_guard.dart';
 import '../features/settings/presentation/notification_settings_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/treatment/presentation/treatment_screen.dart';
@@ -90,17 +93,20 @@ GoRouter buildRouter(WidgetRef ref) {
       r('/appointment/:id', (s) => AppointmentDetailScreen(id: s.pathParameters['id']!)),
       r('/discomfort', (_) => const DiscomfortScreen()),
       r('/discomfort/new', (_) => const DiscomfortFormScreen()),
-      r('/photos', (_) => const PhotosScreen()),
+      // Áreas sensíveis: exigem autenticação recente (inclusive via deep link/notificação).
+      r('/photos', (_) => const SensitiveGate(title: 'Fotografias', child: PhotosScreen())),
       r('/photos/capture', (s) => CaptureScreen(angle: s.uri.queryParameters['angle'] ?? 'front')),
-      r('/photos/compare', (_) => const CompareScreen()),
+      r('/photos/compare', (_) => const SensitiveGate(title: 'Comparar fotos', child: CompareScreen())),
       r('/journey', (_) => const JourneyScreen()),
-      r('/reports', (_) => const ReportsScreen()),
+      r('/reports', (_) => const SensitiveGate(title: 'Relatórios', child: ReportsScreen())),
       r('/mascot', (_) => const MascotScreen()),
       r('/assistant', (_) => const AssistantScreen()),
       r('/privacy', (_) => const PrivacyScreen()),
       r('/legal/:doc', (s) => LegalScreen(doc: s.pathParameters['doc']!)),
       r('/settings', (_) => const SettingsScreen()),
       r('/settings/notifications', (_) => const NotificationSettingsScreen()),
+      r('/settings/security', (_) => const SecuritySettingsScreen()),
+      r('/settings/security/history', (_) => const SecurityHistoryScreen()),
       r('/profile/edit', (_) => const ProfileEditScreen()),
       r('/professional', (_) => const ProfessionalScreen()),
     ],

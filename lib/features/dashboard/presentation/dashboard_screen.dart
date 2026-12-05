@@ -23,6 +23,7 @@ import '../../mascot/presentation/mascot_painter.dart';
 import '../../profile/presentation/avatar.dart';
 import '../../treatment_journey/data/journey_repository.dart';
 import '../../wear/domain/wear_calculator.dart';
+import '../../security/widgets/protect_smile_card.dart';
 import '../domain/missions.dart';
 import 'dashboard_widgets.dart';
 
@@ -71,6 +72,7 @@ class DashboardScreen extends ConsumerWidget {
             children: [
               const _Header(),
               const SizedBox(height: 16),
+              const ProtectSmileCard(),
               const _TreatmentHero(),
               const SizedBox(height: 16),
               const _SuggestionCard(),

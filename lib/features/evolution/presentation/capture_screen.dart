@@ -9,6 +9,7 @@ import '../../../shared/widgets/widgets.dart';
 import '../../gamification/presentation/celebration.dart';
 import '../data/photo_repository.dart';
 import 'photos_screen.dart';
+import '../../../core/security/auth_guard.dart';
 
 final _previous = FutureProvider.family<ProgressPhoto?, String>((ref, angle) => ref.watch(photoRepositoryProvider).latestForAngle(angle));
 
@@ -36,11 +37,12 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
 
   Future<void> _init() async {
     try {
-      final cams = await availableCameras();
+      // A permissão da câmera abre um diálogo do sistema: não deve rebloquear o app.
+      final cams = await AuthGuard.external(availableCameras);
       if (cams.isEmpty) throw CameraException('none', 'Nenhuma câmera');
       final cam = cams.firstWhere((c) => c.lensDirection == CameraLensDirection.front, orElse: () => cams.first);
       final c = CameraController(cam, ResolutionPreset.high, enableAudio: false, imageFormatGroup: ImageFormatGroup.jpeg);
-      await c.initialize();
+      await AuthGuard.external(c.initialize);
       if (!mounted) {
         await c.dispose();
         return;

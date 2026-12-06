@@ -211,8 +211,13 @@ bool shouldAutoLock({required bool enabled, required int autoLockSeconds, requir
     enabled && away.inMilliseconds >= autoLockSeconds * 1000;
 
 /// Janela em que uma autenticação recente dispensa nova confirmação para
-/// *visualizar* áreas sensíveis. Operações críticas sempre pedem de novo.
+/// *visualizar* áreas sensíveis. A janela se renova enquanto a pessoa usa as
+/// áreas sensíveis e termina quando o app é bloqueado.
 const sensitiveViewGrace = Duration(minutes: 2);
+
+/// Uma ação crítica (compartilhar, exportar, imprimir, excluir) logo após uma
+/// autenticação não pede outra em seguida. Alterar a segurança sempre pede.
+const criticalActionGrace = Duration(seconds: 30);
 
 /// Retenção do histórico local de segurança.
 const securityEventRetention = Duration(days: 90);

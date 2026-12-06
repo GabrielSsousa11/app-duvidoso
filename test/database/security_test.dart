@@ -313,16 +313,42 @@ void main() {
       expect(platform.keyEnrolled, isFalse);
     });
 
-    test('confirmação reforçada: visualização usa janela curta, críticas sempre pedem', () async {
+    test('confirmação reforçada: visualização usa janela curta, críticas só logo após autenticar', () async {
       await ctrl().setMethod(SecretKind.pin, '739104');
       expect(ctrl().canSkipConfirmation(Sensitivity.view), isTrue, reason: 'acabou de autenticar');
-      expect(ctrl().canSkipConfirmation(Sensitivity.critical), isFalse);
+      expect(ctrl().canSkipConfirmation(Sensitivity.critical), isTrue, reason: 'sem pedir duas vezes seguidas');
       expect(ctrl().canSkipConfirmation(Sensitivity.security), isFalse);
+      h.clock.advance(const Duration(seconds: 31));
+      expect(ctrl().canSkipConfirmation(Sensitivity.critical), isFalse);
       h.clock.advance(const Duration(minutes: 3));
       expect(ctrl().canSkipConfirmation(Sensitivity.view), isFalse);
       await ctrl().updatePrefs((p) => p.copyWith(protectSensitiveScreens: false));
       expect(ctrl().canSkipConfirmation(Sensitivity.critical), isTrue);
       expect(ctrl().canSkipConfirmation(Sensitivity.security), isFalse, reason: 'segurança sempre exige');
+    });
+
+    test('sessão sensível: navegar entre áreas protegidas não pede biometria de novo; bloqueio encerra', () async {
+      await ctrl().setMethod(SecretKind.pin, '739104');
+      // Abre Fotografias logo após autenticar e fica usando por 10 minutos.
+      ctrl().sensitiveScreenShown();
+      expect(ctrl().canSkipConfirmation(Sensitivity.view), isTrue);
+      ctrl().sensitiveAccessGranted();
+      h.clock.advance(const Duration(minutes: 10));
+      // Abre a comparação por cima: continua liberado.
+      expect(ctrl().canSkipConfirmation(Sensitivity.view), isTrue);
+      // Fecha as fotos e volta em seguida: ainda liberado.
+      ctrl().sensitiveAccessEnded();
+      ctrl().sensitiveScreenHidden();
+      h.clock.advance(const Duration(minutes: 1));
+      expect(ctrl().canSkipConfirmation(Sensitivity.view), isTrue);
+      // Muito tempo depois: pede de novo.
+      h.clock.advance(const Duration(minutes: 5));
+      expect(ctrl().canSkipConfirmation(Sensitivity.view), isFalse);
+      // Com área aberta, um bloqueio sempre exige nova autenticação.
+      ctrl().sensitiveAccessGranted();
+      ctrl().lockNow();
+      expect(ctrl().canSkipConfirmation(Sensitivity.view), isFalse);
+      expect(ctrl().canSkipConfirmation(Sensitivity.critical), isFalse);
     });
 
     test('proteção de tela: FLAG_SECURE global ou só em telas sensíveis', () async {

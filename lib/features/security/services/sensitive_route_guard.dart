@@ -74,14 +74,21 @@ class _SensitiveGateState extends ConsumerState<SensitiveGate> {
 
   @override
   void dispose() {
+    if (_authorized) _lock.sensitiveAccessEnded();
     _lock.sensitiveScreenHidden();
     super.dispose();
+  }
+
+  void _grant() {
+    if (_authorized) return;
+    _authorized = true;
+    _lock.sensitiveAccessGranted();
   }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(appLockProvider);
-    if (!_authorized && state.ready && !state.locked && _lock.canSkipConfirmation(Sensitivity.view)) _authorized = true;
+    if (!_authorized && state.ready && !state.locked && _lock.canSkipConfirmation(Sensitivity.view)) _grant();
     final Widget body;
     if (_authorized) {
       body = widget.child;
@@ -106,7 +113,7 @@ class _SensitiveGateState extends ConsumerState<SensitiveGate> {
                     AuthPanel(
                       reason: 'Confirme para acessar: ${widget.title}',
                       unlock: false,
-                      onSuccess: () => setState(() => _authorized = true),
+                      onSuccess: () => setState(_grant),
                     ),
                 ],
               ),

@@ -11,6 +11,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../domain/safety_rules.dart';
 import '../../security/services/sensitive_route_guard.dart';
+import '../../../core/security/auth_guard.dart';
 
 final _logs = StreamProvider((ref) {
   final now = ref.watch(clockProvider)();
@@ -107,7 +108,7 @@ class DiscomfortScreen extends ConsumerWidget {
                       }
                       if (!context.mounted) return;
                       if (v == 'share') {
-                        await SharePlus.instance.share(ShareParams(text: describeLog(l), subject: 'Registro de desconforto'));
+                        await AuthGuard.external(() => SharePlus.instance.share(ShareParams(text: describeLog(l), subject: 'Registro de desconforto')));
                       } else if (await confirmDialog(context, title: 'Excluir registro?', message: 'Esta ação não pode ser desfeita.', destructive: true)) {
                         final atts = await ref.read(discomfortRepositoryProvider).attachments(l.id);
                         for (final a in atts) {

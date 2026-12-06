@@ -5,7 +5,7 @@
 | Verificação | Resultado |
 |---|---|
 | `flutter analyze` | **No issues found** |
-| `flutter test` | **233 testes, todos aprovados** |
+| `flutter test` | **239 testes, todos aprovados** (inclui `test/unit/lifecycle_guard_test.dart`: atividades externas não rebloqueiam; sessão sensível deslizante) |
 | `flutter build apk --debug` | **sucesso** (`app-debug.apk`) |
 | `flutter build apk --release` | **sucesso** com R8 (`app-release.apk`, 84,1 MB universal; assinado com chave de debug) — v1.0.0-dev.5 |
 | iOS (`AppDelegate.swift`) | **não compilado** — requer macOS + Xcode |

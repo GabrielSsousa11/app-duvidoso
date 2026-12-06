@@ -19,6 +19,7 @@ import '../data/appointment_repository.dart';
 import '../domain/ics.dart';
 import 'calendar_screen.dart';
 import '../../security/services/sensitive_route_guard.dart';
+import '../../../core/security/auth_guard.dart';
 
 final _appt = StreamProvider.family<Appointment?, String>((ref, id) => ref.watch(appointmentRepositoryProvider).watchOne(id));
 final _hist = StreamProvider.family<List<AppointmentHistoryEntry>, String>((ref, id) => ref.watch(appointmentRepositoryProvider).watchHistory(id));
@@ -164,6 +165,6 @@ class AppointmentDetailScreen extends ConsumerWidget {
     final dir = await getTemporaryDirectory();
     final f = File(p.join(dir.path, 'consulta.ics'));
     await f.writeAsBytes(utf8.encode(ics));
-    await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'text/calendar')], subject: 'Consulta ortodôntica'));
+    await AuthGuard.external(() => SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'text/calendar')], subject: 'Consulta ortodôntica')));
   }
 }

@@ -21,6 +21,7 @@ import '../../security/data/attempt_limiter.dart';
 import '../../security/services/app_lock_service.dart';
 import '../data/privacy_service.dart';
 import '../../security/services/sensitive_route_guard.dart';
+import '../../../core/security/auth_guard.dart';
 
 final privacyServiceProvider = Provider((ref) => PrivacyService(
       db: ref.watch(databaseProvider),
@@ -219,7 +220,7 @@ class PrivacyScreen extends ConsumerWidget {
       }
     }
     await ref.read(auditProvider).log('privacy.export', 'all', detail: withPhotos ? 'with_photos' : 'data_only');
-    await SharePlus.instance.share(ShareParams(files: files, subject: 'Exportação de dados ORTHO LIFE'));
+    await AuthGuard.external(() => SharePlus.instance.share(ShareParams(files: files, subject: 'Exportação de dados ORTHO LIFE')));
     Future<void>.delayed(const Duration(minutes: 2), () async {
       if (await dir.exists()) await dir.delete(recursive: true);
     });

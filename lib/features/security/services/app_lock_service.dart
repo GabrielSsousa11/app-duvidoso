@@ -220,12 +220,40 @@ class AppLockController extends Notifier<AppLockState> {
     final p = state.prefs;
     if (!p.effective) return true;
     if (s == Sensitivity.security) return false;
-    if (!p.protectSensitiveScreens) return true;
+    if (state.locked) return false;
+    final last = state.lastAuthAt;
+    final now = _now();
     if (s == Sensitivity.view) {
-      final last = state.lastAuthAt;
-      return last != null && _now().difference(last) < sensitiveViewGrace;
+      if (!p.protectSensitiveScreens) return true;
+      // Sessão sensível: enquanto há área sensível aberta, ou até
+      // [sensitiveViewGrace] depois da última, não pede de novo.
+      if (_authorizedVisible > 0 && _sensitiveSessionValid) return true;
+      final touch = _sensitiveTouchedAt;
+      if (_sensitiveSessionValid && touch != null && now.difference(touch) < sensitiveViewGrace) return true;
+      return last != null && now.difference(last) < sensitiveViewGrace;
     }
-    return false;
+    if (!p.protectSensitiveScreens) return true;
+    return last != null && now.difference(last) < criticalActionGrace;
+  }
+
+  DateTime? _sensitiveTouchedAt;
+
+  /// A sessão sensível só vale depois de uma autenticação feita após o último
+  /// bloqueio.
+  bool get _sensitiveSessionValid => !state.locked && state.lastAuthAt != null;
+
+  int _authorizedVisible = 0;
+
+  /// Uma área sensível foi liberada (após autenticação ou dentro da janela).
+  void sensitiveAccessGranted() {
+    _authorizedVisible++;
+    _sensitiveTouchedAt = _now();
+  }
+
+  /// A área sensível liberada foi fechada: a janela conta a partir daqui.
+  void sensitiveAccessEnded() {
+    if (_authorizedVisible > 0) _authorizedVisible--;
+    _sensitiveTouchedAt = _now();
   }
 
   // ---------------- Recuperação ----------------

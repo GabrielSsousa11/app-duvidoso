@@ -16,6 +16,7 @@ ao OWASP MASVS v2, e os riscos residuais conhecidos.
 | AUTH‑2 | PIN/senha/código de recuperação como verificador Argon2id (m=19 MiB, t=2, p=1, salt 16 B) no Keystore/Keychain; comparação em tempo constante | `security/data/secure_credential_service.dart` |
 | AUTH‑2 | Limite persistente de tentativas (5→30 s, 10→5 min, 15+→30 min), não zera ao reabrir o app nem ao atrasar o relógio | `security/data/attempt_limiter.dart` |
 | AUTH‑2 | Biometria só pelo sistema; Android exige classe 3 e chave do Keystore invalidada por novo cadastro; iOS compara `evaluatedPolicyDomainState` | `MainActivity.kt`, `AppDelegate.swift` |
+| AUTH‑2 | Reconfirmação: telas sensíveis em sessão deslizante (2 min após sair; encerra ao bloquear); ações críticas dispensam por 30 s após autenticar; atividades externas pedidas pelo usuário (galeria, câmera, compartilhar, imprimir) toleram até 5 min sem rebloquear | `security_policy.dart`, `auth_guard.dart` |
 | AUTH‑3 | Confirmação reforçada para exportar, compartilhar, imprimir, excluir e alterar segurança; fotos e relatórios atrás de `SensitiveGate` | `security/services/sensitive_route_guard.dart` |
 | NETWORK‑1 | `usesCleartextTraffic=false`; nenhuma chamada de rede no modo local | manifesto |
 | PLATFORM‑1 | Componentes não exportados (receivers de notificação `exported=false`) | manifesto |

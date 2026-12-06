@@ -11,6 +11,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../domain/safety_rules.dart';
 import 'mouth_map.dart';
+import '../../../core/security/auth_guard.dart';
 
 class DiscomfortFormScreen extends ConsumerStatefulWidget {
   const DiscomfortFormScreen({super.key});
@@ -43,7 +44,7 @@ class _DiscomfortFormScreenState extends ConsumerState<DiscomfortFormScreen> {
 
   Future<void> _addPhoto(ImageSource source) async {
     try {
-      final x = await ImagePicker().pickImage(source: source, maxWidth: 2400);
+      final x = await AuthGuard.external(() => ImagePicker().pickImage(source: source, maxWidth: 2400));
       if (x == null) return;
       final bytes = await x.readAsBytes();
       await deleteTempFile(x.path); // cópia em texto claro do cache

@@ -17,6 +17,7 @@ import '../data/report_pdf.dart';
 import '../data/report_service.dart';
 import '../domain/report_data.dart';
 import '../../security/services/sensitive_route_guard.dart';
+import '../../../core/security/auth_guard.dart';
 
 final reportServiceProvider = Provider((ref) => ReportService(
       profile: ref.watch(profileRepositoryProvider),
@@ -97,7 +98,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 icon: const Icon(Icons.print_outlined),
                 onPressed: (ctx, build, fmt) async {
                   if (!await confirmIdentity(ctx, reason: 'Confirme para imprimir o relatório')) return;
-                  await Printing.layoutPdf(onLayout: (_) async => Uint8List.fromList(bytes), name: 'relatorio_ortholife.pdf');
+                  await AuthGuard.external(() => Printing.layoutPdf(onLayout: (_) async => Uint8List.fromList(bytes), name: 'relatorio_ortholife.pdf'));
                 },
               ),
             ],
@@ -130,11 +131,11 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     final dir = await getTemporaryDirectory();
     final f = File(p.join(dir.path, 'relatorio_ortholife_${DateFormat('yyyyMMdd').format(DateTime.now())}.pdf'));
     await f.writeAsBytes(bytes, flush: true);
-    final res = await SharePlus.instance.share(ShareParams(
+    final res = await AuthGuard.external(() => SharePlus.instance.share(ShareParams(
       files: [XFile(f.path, mimeType: 'application/pdf')],
       subject: 'Relatório de acompanhamento ortodôntico',
       text: 'Relatório gerado pelo ORTHO LIFE (dados autorrelatados).',
-    ));
+    )));
     if (res.status == ShareResultStatus.success) {
       final db = ref.read(databaseProvider);
       await db.into(db.reportShares).insert(ReportSharesCompanion.insert(

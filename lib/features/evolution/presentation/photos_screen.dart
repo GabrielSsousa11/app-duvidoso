@@ -18,6 +18,7 @@ import '../../../shared/widgets/widgets.dart';
 import '../../gamification/presentation/celebration.dart';
 import '../data/photo_repository.dart';
 import '../../security/services/sensitive_route_guard.dart';
+import '../../../core/security/auth_guard.dart';
 
 final photosProvider = StreamProvider((ref) => ref.watch(photoRepositoryProvider).watchAll());
 
@@ -51,7 +52,7 @@ class PhotosScreen extends ConsumerWidget {
     );
     if (angle == null || !context.mounted) return;
     try {
-      final x = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final x = await AuthGuard.external(() => ImagePicker().pickImage(source: ImageSource.gallery));
       if (x == null) return;
       final bytes = await x.readAsBytes();
       await deleteTempFile(x.path); // cópia em texto claro do cache
@@ -165,7 +166,7 @@ class PhotosScreen extends ConsumerWidget {
                   final f = File(p.join(dir.path, 'ortholife_${ph.angle}.jpg'));
                   try {
                     await f.writeAsBytes(bytes, flush: true);
-                    await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'image/jpeg')]));
+                    await AuthGuard.external(() => SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'image/jpeg')])));
                   } finally {
                     await deleteTempFile(f.path);
                   }

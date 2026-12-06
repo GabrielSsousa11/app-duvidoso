@@ -7,6 +7,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'reminder_planner.dart';
+import '../security/auth_guard.dart';
 
 const _channelId = 'ortholife_reminders';
 const _channelName = 'Lembretes da rotina';
@@ -113,9 +114,9 @@ class NotificationService {
 
   Future<bool> requestPermission() async {
     final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
-    if (android != null) return await android.requestNotificationsPermission() ?? false;
+    if (android != null) return await AuthGuard.external<bool?>(android.requestNotificationsPermission) ?? false;
     final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
-    return await ios?.requestPermissions(alert: true, badge: true, sound: true) ?? false;
+    return await AuthGuard.external<bool?>(() async => await ios?.requestPermissions(alert: true, badge: true, sound: true)) ?? false;
   }
 
   Future<bool> permissionGranted() async {

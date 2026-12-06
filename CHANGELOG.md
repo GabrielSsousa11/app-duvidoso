@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0-dev.6] — 2026‑12‑06
+### Corrigido — biometria pedida repetidamente
+- Voltar da galeria, câmera/permissão da câmera, compartilhar, imprimir/PDF ou da permissão de
+  notificações não bloqueia mais o app (atividades externas abertas pelo usuário, via
+  `AuthGuard.external`, toleram até 5 min fora; acima disso o bloqueio volta a valer).
+- Áreas protegidas (Fotos, Comparar, Relatórios): a sessão sensível agora é deslizante —
+  enquanto uma tela protegida autorizada estiver aberta não há nova confirmação; ao sair, vale
+  por mais 2 min. Bloquear o app encerra a sessão.
+- Ações críticas (compartilhar, exportar, excluir) dispensam nova confirmação por 30 s após
+  uma autenticação. Configurações de segurança continuam pedindo sempre.
+
 ## [1.0.0-dev.5] — 2026‑12‑05
 ### Adicionado — Dashboard de Adesão e Central Inteligente de Elásticos
 - Cabeçalho inteligente (logo, sequência, notificações com contador, perfil) e acesso rápido

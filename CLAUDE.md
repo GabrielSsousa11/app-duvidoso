@@ -28,6 +28,9 @@
   de timestamps persistidos (`ElasticScheduleEngine`), nunca de Timer; "3 trocas/dia" ≠ "a cada
   8 h". Registrar troca só por `RoutineEngine.logElasticChange` (anti‑duplicidade, XP limitado
   às trocas programadas, desfazer remove o XP). Registros retroativos não pontuam.
+- Telas externas abertas a pedido do usuário (galeria, câmera/permissões, compartilhar,
+  imprimir, permissão de notificação) devem ser chamadas dentro de `AuthGuard.external`
+  (senão o app rebloqueia e pede biometria de novo ao voltar).
 - Rotas com fotos/relatórios: envolver em `SensitiveGate`. Exportar, compartilhar,
   imprimir ou excluir registros: chamar `confirmIdentity(context, reason: ...)` antes.
 - Nunca apagar dados clínicos por tentativas erradas; o bloqueio visual não substitui a
